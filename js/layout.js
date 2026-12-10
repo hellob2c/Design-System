@@ -163,9 +163,9 @@
                 <span class="md:hidden w-7 h-7 rounded-lg bg-[#0d2847] text-white flex items-center justify-center font-extrabold text-[11px] tracking-tight shadow-sm">DS</span>
                 <span class="font-bold text-sm text-[var(--ds-brand-navy)] tracking-tight hidden sm:inline">Enterprise Design System</span>
               </a>
-              <span class="h-4 w-px bg-slate-200 hidden md:inline-block"></span>
-              <span class="text-[11.5px] text-slate-400 font-medium hidden md:inline">Workspace</span>
-              <div class="relative ds-dropdown-wrap hidden md:block">
+              <span class="h-4 w-px bg-slate-200 hidden lg:inline-block"></span>
+              <span class="text-[11.5px] text-slate-400 font-medium hidden lg:inline">Workspace</span>
+              <div class="relative ds-dropdown-wrap hidden lg:block">
                 <button type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition" onclick="window.DSLayout.toggleDropdown('dd-workspace', event)">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                   <span>Platform Engineering / Multi-Tenant</span>

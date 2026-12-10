@@ -1,0 +1,7 @@
+npm error Lifecycle script `start` failed with error:
+npm error code 4294967295
+npm error path D:\xampp\htdocs\Design-System\projects\shared\runtime
+npm error workspace @enterprise/runtime@1.0.0
+npm error location D:\xampp\htdocs\Design-System\projects\shared\runtime
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c next start -p 3100
