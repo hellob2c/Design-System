@@ -1,0 +1,13 @@
+.canvas {
+  position: relative;
+  height: 90px;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 10px;
+  width: 100%;
+}
+.hint { font-size: 11px; color: #64748b; }
+.cursor { position: absolute; display: flex; align-items: center; gap: 4px; }
+.pointer { font-size: 12px; transform: rotate(-45deg); display: inline-block; }
+.tag { color: #fff; font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; white-space: nowrap; }

@@ -1,0 +1,9 @@
+.toast { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-left: 4px solid; background: #ffffff; min-width: 260px; }
+.success { border-left-color: #10b981; }
+.error { border-left-color: #ef4444; }
+.info { border-left-color: #3b82f6; }
+.body { display: flex; flex-direction: column; gap: 0.15rem; }
+.title { font-size: 0.85rem; color: #111827; }
+.msg { margin: 0; font-size: 0.75rem; color: #6b7280; }
+.closeBtn { background: none; border: none; cursor: pointer; color: #9ca3af; font-size: 0.75rem; padding: 0; }
+.closeBtn:hover { color: #111827; }

@@ -1,0 +1,6 @@
+.btn { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.5rem 0.85rem; border: 1px solid #d1d5db; border-radius: 6px; background: #ffffff; cursor: pointer; text-align: left; transition: all 0.15s; }
+.btn:hover { border-color: #f47920; background: rgba(244, 121, 32, 0.04); }
+.icon { font-size: 1.1rem; }
+.textWrap { display: flex; flex-direction: column; gap: 0.1rem; }
+.name { font-size: 0.825rem; font-weight: 600; color: #111827; }
+.size { font-size: 0.7rem; color: #6b7280; }

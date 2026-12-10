@@ -1,0 +1,14 @@
+.tableBox {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+  overflow-x: auto;
+}
+.header { font-size: 13px; font-weight: 600; color: #93c5fd; margin-bottom: 8px; }
+.table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: center; }
+.table th { color: #64748b; padding: 4px 6px; font-weight: 500; }
+.weekName { text-align: left; color: #e2e8f0; font-weight: 500; }
+.size { color: #94a3b8; }
+.cell { padding: 4px 6px; border-radius: 4px; font-weight: 600; }

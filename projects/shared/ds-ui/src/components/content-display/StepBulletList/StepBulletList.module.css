@@ -1,0 +1,6 @@
+.container { display: flex; flex-direction: column; gap: 0.65rem; width: 100%; }
+.step { display: flex; align-items: flex-start; gap: 0.65rem; }
+.badge { width: 22px; height: 22px; border-radius: 50%; background: #1f2937; color: #ffffff; font-size: 0.725rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.body { display: flex; flex-direction: column; gap: 0.1rem; }
+.title { margin: 0; font-size: 0.85rem; font-weight: 600; color: #111827; }
+.detail { margin: 0; font-size: 0.75rem; color: #6b7280; line-height: 1.35; }

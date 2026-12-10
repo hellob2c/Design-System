@@ -1,0 +1,43 @@
+.wrapper {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+  width: 100%;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.table th {
+  background: #f8fafc;
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+}
+.table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.bold {
+  font-weight: 600;
+  color: #0f172a;
+}
+.editableCell {
+  cursor: pointer;
+  color: #2563eb;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+.editableCell:hover {
+  background: #eff6ff;
+}
+.inlineInput {
+  font-size: 11px;
+  padding: 2px 4px;
+  border: 1px solid #3b82f6;
+  border-radius: 3px;
+  outline: none;
+  width: 80px;
+}

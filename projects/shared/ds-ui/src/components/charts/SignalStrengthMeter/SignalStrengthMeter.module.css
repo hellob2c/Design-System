@@ -1,0 +1,37 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  width: 100%;
+}
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 24px;
+}
+.bar {
+  width: 4px;
+  background: #cbd5e1;
+  border-radius: 1px;
+}
+.active {
+  background: #10b981;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+}
+.name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0f172a;
+}
+.dbm {
+  font-size: 9px;
+  color: #64748b;
+}

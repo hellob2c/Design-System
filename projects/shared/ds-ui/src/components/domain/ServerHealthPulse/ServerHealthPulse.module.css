@@ -1,0 +1,23 @@
+.box {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.pulseContainer { position: relative; width: 10px; height: 10px; }
+.dot { position: absolute; width: 10px; height: 10px; background: #10b981; border-radius: 50%; }
+.ping {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #10b981;
+  border-radius: 50%;
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+.text { display: flex; flex-direction: column; }
+.region { font-size: 12px; font-weight: 600; color: #f1f5f9; }
+.latency { font-size: 10px; color: #94a3b8; font-family: monospace; }

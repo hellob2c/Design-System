@@ -1,0 +1,68 @@
+.gaugeBox {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.title { font-size: 11px; font-weight: 600; color: #475569; }
+.badgeOk { background: rgba(16, 185, 129, 0.15); color: #059669; font-size: 9px; padding: 1px 5px; border-radius: 4px; font-weight: 600; }
+.badgeWarn { background: rgba(245, 158, 11, 0.15); color: #fbbf24; font-size: 9px; padding: 1px 5px; border-radius: 4px; font-weight: 600; }
+.badgeCrit { background: rgba(239, 68, 68, 0.15); color: #f87171; font-size: 9px; padding: 1px 5px; border-radius: 4px; font-weight: 600; }
+.dialWrap {
+  position: relative;
+  width: 120px;
+  height: 60px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.dialArc {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 8px solid #1e293b;
+  border-top-color: #0284c7;
+  border-left-color: #10b981;
+  border-right-color: #ef4444;
+  box-sizing: border-box;
+}
+.needle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  height: 50px;
+  background: #f8fafc;
+  transform-origin: bottom center;
+  transition: transform 0.4s ease;
+  border-radius: 2px;
+}
+.centerPivot {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background: #38bdf8;
+  border-radius: 50%;
+  border: 2px solid #0f172a;
+}
+.valueRow {
+  margin-top: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 2px;
+}
+.number { font-size: 18px; font-weight: 700; color: #0f172a; font-family: monospace; }
+.unit { font-size: 11px; color: #475569; }

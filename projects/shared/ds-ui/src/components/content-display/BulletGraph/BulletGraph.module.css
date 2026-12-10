@@ -1,0 +1,9 @@
+.wrapper { display: flex; flex-direction: column; gap: 0.3rem; width: 100%; }
+.header { display: flex; justify-content: space-between; font-size: 0.775rem; }
+.title { font-weight: 600; color: #1e293b; }
+.vals { font-family: monospace; font-weight: 700; color: #f47920; }
+.track { position: relative; height: 16px; background: #f1f5f9; border-radius: 4px; overflow: hidden; display: flex; align-items: center; }
+.range1 { position: absolute; left: 0; width: 60%; height: 100%; background: #e2e8f0; }
+.range2 { position: absolute; left: 60%; width: 40%; height: 100%; background: #cbd5e1; }
+.bar { position: absolute; left: 0; height: 8px; background: #0f172a; border-radius: 2px; z-index: 2; }
+.targetMark { position: absolute; width: 3px; height: 100%; background: #dc2626; z-index: 3; }

@@ -1,0 +1,4 @@
+.tag { display: inline-flex; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.admin { background: #fee2e2; color: #991b1b; }
+.dispatcher { background: #fef3c7; color: #92400e; }
+.viewer { background: #f1f5f9; color: #475569; }

@@ -1,0 +1,15 @@
+.container {
+  background: #18181b;
+  border: 1px solid #7f1d1d;
+  border-radius: 12px;
+  padding: 14px;
+  width: 100%;
+}
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.serviceName { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; color: #fca5a5; }
+.badgeDanger { background: #ef4444; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+.badgeNormal { background: #10b981; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+.metrics { display: flex; gap: 16px; font-size: 11px; }
+.lbl { color: #9ca3af; }
+.val { color: #f87171; font-weight: 700; font-family: monospace; }
+.baseVal { color: #6ee7b7; font-family: monospace; }

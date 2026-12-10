@@ -1,0 +1,41 @@
+.wrapper {
+  background: #1e1e1e;
+  border-radius: 6px;
+  padding: 8px;
+  font-family: monospace;
+  font-size: 11px;
+  width: 100%;
+}
+.terminal {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #a3e635;
+}
+.output {
+  color: #94a3b8;
+  font-size: 10px;
+}
+.promptRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.prompt {
+  color: #f47920;
+  font-weight: 700;
+}
+.input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 11px;
+  flex: 1;
+}

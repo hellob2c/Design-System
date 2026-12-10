@@ -1,0 +1,12 @@
+.container {
+  background: #09090b;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  width: 100%;
+}
+.header { color: #f4f4f5; font-weight: 600; cursor: pointer; }
+.sub { margin-left: 12px; margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+.item { color: #a1a1aa; cursor: pointer; }
+.item:hover { color: #38bdf8; }

@@ -1,0 +1,20 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  border-radius: 20px;
+  padding: 6px 12px;
+  color: #f4f4f5;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+.icon {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sun { transform: rotate(180deg) scale(1.1); }
+.moon { transform: rotate(0deg) scale(1); }
+.label { color: #d4d4d8; }

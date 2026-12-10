@@ -1,0 +1,30 @@
+.container {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 14px;
+  width: 100%;
+}
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.title { font-size: 13px; font-weight: 600; color: #e11d48; }
+.schema { font-size: 11px; color: #71717a; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.badge, .activeBadge {
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  border: 1px solid #3f3f46;
+  background: #27272a;
+  color: #a1a1aa;
+}
+.activeBadge { background: rgba(225, 29, 72, 0.2); border-color: #e11d48; color: #fda4af; }
+.codeBlock {
+  background: #09090b;
+  padding: 8px;
+  border-radius: 6px;
+  color: #f43f5e;
+  font-family: monospace;
+  font-size: 11px;
+  margin: 0;
+}

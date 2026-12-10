@@ -1,0 +1,5 @@
+.select { padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.775rem; font-weight: 700; border: 1px solid transparent; outline: none; cursor: pointer; }
+.draft { background: #f3f4f6; color: #4b5563; border-color: #d1d5db; }
+.in_progress { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.completed { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.cancelled { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }

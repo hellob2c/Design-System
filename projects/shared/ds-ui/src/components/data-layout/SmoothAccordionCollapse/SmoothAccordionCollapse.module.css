@@ -1,0 +1,43 @@
+.wrap {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  color: #f4f4f5;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.icon {
+  font-size: 8px;
+  color: #a1a1aa;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.iconOpen {
+  transform: rotate(180deg);
+  color: #38bdf8;
+}
+.content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #09090b;
+}
+.contentOpen {
+  max-height: 60px;
+}
+.content p {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 10px;
+  color: #94a3b8;
+  line-height: 1.4;
+}

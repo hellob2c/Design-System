@@ -1,0 +1,21 @@
+.bubble {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 14px;
+  width: 100%;
+}
+.header { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.avatar { font-size: 14px; }
+.model { font-size: 11px; font-weight: 600; color: #a1a1aa; }
+.content { font-size: 12px; line-height: 1.5; color: #f4f4f5; }
+.cursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  background: #38bdf8;
+  margin-left: 4px;
+  vertical-align: middle;
+  animation: blink 0.8s infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }

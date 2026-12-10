@@ -1,0 +1,50 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  padding: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #27272a;
+  position: relative;
+  overflow: hidden;
+}
+.lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.lineLong {
+  height: 8px;
+  width: 80%;
+  background: #27272a;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.lineShort {
+  height: 8px;
+  width: 50%;
+  background: #27272a;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.avatar::after, .lineLong::after, .lineShort::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  animation: shimmerWave 1.5s infinite;
+}
+@keyframes shimmerWave {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}

@@ -1,0 +1,11 @@
+.box {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  padding: 10px;
+  width: 100%;
+}
+.table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: center; }
+.table th { color: #71717a; padding: 4px; }
+.table td { color: #e4e4e7; padding: 4px; border-top: 1px solid #27272a; }
+.table td:first-child { text-align: left; font-weight: 600; color: #38bdf8; }

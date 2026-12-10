@@ -1,0 +1,6 @@
+.bar { display: flex; border-bottom: 2px solid #e5e7eb; gap: 1.5rem; overflow-x: auto; }
+.tab { background: none; border: none; padding: 0.65rem 0; font-size: 0.875rem; font-weight: 500; color: #6b7280; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; position: relative; margin-bottom: -2px; border-bottom: 2px solid transparent; transition: all 0.15s; }
+.tab:hover { color: #111827; }
+.active { color: #f47920; font-weight: 700; border-bottom-color: #f47920; }
+.badge { background: #f3f4f6; color: #4b5563; font-size: 0.7rem; padding: 0.1rem 0.35rem; border-radius: 999px; }
+.active .badge { background: rgba(244, 121, 32, 0.12); color: #f47920; }

@@ -1,0 +1,23 @@
+{
+  "name": "@enterprise/ds-ui",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./hooks": "./src/hooks/useDebounce.ts",
+    "./utils": "./src/utils/cn.ts",
+    "./forms-inputs": "./src/components/forms-inputs/index.ts",
+    "./actions-controls": "./src/components/actions-controls/index.ts",
+    "./content-display": "./src/components/content-display/index.ts",
+    "./feedback-status": "./src/components/feedback-status/index.ts",
+    "./navigation": "./src/components/navigation/index.ts",
+    "./data-layout": "./src/components/data-layout/index.ts",
+    "./typography": "./src/components/typography/index.ts",
+    "./charts": "./src/components/charts/index.ts",
+    "./media": "./src/components/media/index.ts",
+    "./effects": "./src/components/effects/index.ts",
+    "./domain": "./src/components/domain/index.ts"
+  }
+}

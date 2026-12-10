@@ -1,0 +1,8 @@
+.banner { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.dot { width: 6px; height: 6px; border-radius: 50%; }
+.operational { background: #ecfdf5; color: #065f46; }
+.operational .dot { background: #10b981; }
+.degraded { background: #fffbeb; color: #92400e; }
+.degraded .dot { background: #f59e0b; }
+.maintenance { background: #eff6ff; color: #1e40af; }
+.maintenance .dot { background: #3b82f6; }

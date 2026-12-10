@@ -1,0 +1,25 @@
+.node {
+  background: #ffffff;
+  border-left: 2px solid #3b82f6;
+  border-radius: 0 8px 8px 0;
+  padding: 8px 12px;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+.header { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.avatar { font-size: 13px; }
+.author { font-size: 11px; font-weight: 600; color: #0f172a; }
+.time { font-size: 9px; color: #475569; }
+.body { margin: 0 0 6px 0; font-size: 11px; color: #d4d4d8; line-height: 1.4; }
+.actions { display: flex; gap: 8px; }
+.likeBtn, .replyBtn {
+  background: transparent;
+  border: none;
+  color: #475569;
+  font-size: 10px;
+  cursor: pointer;
+  padding: 0;
+}
+.likeBtn:hover { color: #f43f5e; }
+.replyBtn:hover { color: #0284c7; }

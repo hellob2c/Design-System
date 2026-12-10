@@ -1,0 +1,5 @@
+.box { display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.85rem; border: 1px solid #e5e7eb; border-radius: 8px; background: #ffffff; min-width: 180px; }
+.info { display: flex; flex-direction: column; }
+.label { font-size: 0.7rem; color: #6b7280; text-transform: uppercase; font-weight: 500; }
+.val { font-size: 1.1rem; font-weight: 700; color: #111827; font-family: monospace; }
+.svg { flex-shrink: 0; }

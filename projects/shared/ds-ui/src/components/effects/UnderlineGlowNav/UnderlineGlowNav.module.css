@@ -1,0 +1,29 @@
+.nav {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 6px;
+}
+.link {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding-bottom: 6px;
+  transition: color 0.2s;
+}
+.link:hover { color: #f8fafc; }
+.linkActive { color: #38bdf8; }
+.glowLine {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+  border-radius: 2px;
+}

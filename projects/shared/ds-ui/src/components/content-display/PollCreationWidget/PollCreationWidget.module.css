@@ -1,0 +1,41 @@
+.card {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #f4f4f5;
+  width: 100%;
+  box-sizing: border-box;
+}
+.badge { font-size: 9px; font-weight: 700; color: #38bdf8; letter-spacing: 0.5px; }
+.q { margin: 4px 0 10px 0; font-size: 12px; font-weight: 600; color: #f4f4f5; }
+.list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.optRow {
+  position: relative;
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 6px 10px;
+}
+.optActive { border-color: #38bdf8; }
+.fillBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background: rgba(56, 189, 248, 0.2);
+  transition: width 0.3s ease;
+}
+.optContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+.optLabel { font-weight: 500; }
+.pct { font-weight: 700; font-family: monospace; color: #38bdf8; }
+.footer { font-size: 10px; color: #71717a; display: flex; gap: 4px; }

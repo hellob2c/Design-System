@@ -1,0 +1,15 @@
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+.top { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 8px; }
+.title { font-weight: 600; color: #0f172a; }
+.step { color: #0284c7; font-weight: 500; }
+.steps { display: flex; flex-direction: column; gap: 4px; font-size: 10px; font-family: monospace; }
+.done { color: #10b981; }
+.curr { color: #fbbf24; font-weight: 600; }

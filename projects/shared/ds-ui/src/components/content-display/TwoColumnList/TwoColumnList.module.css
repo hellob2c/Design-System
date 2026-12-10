@@ -1,0 +1,4 @@
+.list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 1rem; width: 100%; font-size: 0.775rem; }
+.item { display: flex; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.2rem; }
+.lbl { color: #64748b; }
+.val { font-weight: 700; color: #0f172a; font-family: monospace; }

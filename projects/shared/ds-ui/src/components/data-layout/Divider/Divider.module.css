@@ -1,0 +1,31 @@
+.divider {
+  border: none;
+  border-top: 1px solid var(--color-border-subtle, #e5e7eb);
+  margin: 1rem 0;
+  width: 100%;
+}
+
+.withLabel {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1.25rem 0;
+  border: none;
+}
+
+.withLabel::before,
+.withLabel::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--color-border-subtle, #e5e7eb);
+}
+
+.label {
+  padding: 0 0.75rem;
+  font-size: 0.775rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-tertiary, #9ca3af);
+}
+

@@ -1,0 +1,41 @@
+.wrapper {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+}
+.barcodeLines {
+  font-family: monospace;
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.inputRow {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+}
+.input {
+  flex: 1;
+  font-size: 11px;
+  padding: 4px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  outline: none;
+}
+.btn {
+  font-size: 11px;
+  font-weight: 600;
+  background: #f47920;
+  color: #fff;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}

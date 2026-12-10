@@ -1,0 +1,2 @@
+.bar { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.75rem; color: #64748b; font-family: monospace; }
+.item { display: inline-flex; align-items: center; gap: 0.25rem; }

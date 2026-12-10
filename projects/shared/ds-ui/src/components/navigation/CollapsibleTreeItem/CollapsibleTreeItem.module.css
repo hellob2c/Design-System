@@ -1,0 +1,5 @@
+.tree { display: flex; flex-direction: column; width: 100%; font-size: 0.8rem; }
+.toggle { display: flex; align-items: center; gap: 0.35rem; background: none; border: none; font-size: inherit; font-weight: 600; color: #334155; cursor: pointer; padding: 0.25rem 0; text-align: left; }
+.icon { font-size: 0.7rem; transition: transform 0.15s; color: #f47920; }
+.open { transform: rotate(90deg); }
+.content { padding-left: 1rem; border-left: 1px dashed #cbd5e1; margin-left: 4px; display: flex; flex-direction: column; gap: 0.25rem; }

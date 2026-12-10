@@ -1,0 +1,6 @@
+.widget { border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.75rem; background: #ffffff; width: 220px; }
+.header { font-size: 0.825rem; color: #111827; margin-bottom: 0.5rem; text-align: center; }
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.dayHead { font-size: 0.65rem; font-weight: 700; color: #9ca3af; padding-bottom: 4px; }
+.cell { font-size: 0.7rem; padding: 4px 0; border-radius: 4px; color: #374151; }
+.selected { background: #f47920; color: #ffffff; font-weight: 700; }

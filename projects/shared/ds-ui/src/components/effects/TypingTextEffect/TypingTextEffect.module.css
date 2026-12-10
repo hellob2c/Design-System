@@ -1,0 +1,29 @@
+.box {
+  display: inline-flex;
+  align-items: center;
+  background: #090d16;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  color: #38bdf8;
+  max-width: 100%;
+}
+.terminalPrompt {
+  color: #a855f7;
+  font-weight: 700;
+  margin-right: 8px;
+}
+.text {
+  color: #f1f5f9;
+}
+.caret {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  background: #38bdf8;
+  margin-left: 4px;
+  animation: blink 0.8s infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }

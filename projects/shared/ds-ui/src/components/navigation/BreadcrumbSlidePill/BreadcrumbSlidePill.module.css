@@ -1,0 +1,30 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 11px;
+}
+.crumb { color: #a1a1aa; cursor: pointer; }
+.sep { color: #52525b; }
+.expandableCrumb {
+  display: inline-flex;
+  align-items: center;
+  color: #38bdf8;
+  cursor: pointer;
+  font-weight: 600;
+}
+.extra {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #9ca3af;
+  transition: max-width 0.3s ease;
+}
+.expandableCrumb:hover .extra {
+  max-width: 80px;
+}
+.active { color: #fff; font-weight: 700; }

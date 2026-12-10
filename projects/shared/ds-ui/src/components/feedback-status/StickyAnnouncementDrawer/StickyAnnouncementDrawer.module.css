@@ -1,0 +1,14 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1e1b4b;
+  border: 1px solid #3730a3;
+  padding: 8px 12px;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 11px;
+}
+.sparkle { font-size: 13px; }
+.text { color: #c7d2fe; flex: 1; }
+.close { background: transparent; border: none; color: #a5b4fc; cursor: pointer; font-size: 11px; }

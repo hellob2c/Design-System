@@ -1,0 +1,25 @@
+.wrap {
+  display: inline-flex;
+  background: #09090b;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  padding: 3px;
+  gap: 4px;
+}
+.btn {
+  background: transparent;
+  border: none;
+  color: #71717a;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn:hover { color: #f4f4f5; }
+.btnActive {
+  background: #27272a;
+  color: #38bdf8;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}

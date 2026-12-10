@@ -1,0 +1,32 @@
+.box {
+  position: relative;
+  padding: 1.5px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1e293b;
+  width: 100%;
+  box-sizing: border-box;
+}
+.beam {
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: conic-gradient(from 0deg, transparent 0 330deg, #38bdf8 360deg);
+  animation: rotateBeam 3s linear infinite;
+}
+@keyframes rotateBeam {
+  to { transform: rotate(360deg); }
+}
+.inner {
+  position: relative;
+  background: #09090b;
+  padding: 10px 14px;
+  border-radius: 9px;
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  z-index: 2;
+}

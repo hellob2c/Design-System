@@ -1,0 +1,9 @@
+.card { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.85rem 1rem; border: 1px solid #e5e7eb; border-radius: 8px; cursor: pointer; background: #ffffff; transition: all 0.15s ease; }
+.card:hover { border-color: #f47920; }
+.checked { border-color: #f47920; background: rgba(244, 121, 32, 0.04); }
+.checkbox { margin-top: 3px; accent-color: #f47920; cursor: pointer; }
+.body { display: flex; flex-direction: column; gap: 0.2rem; }
+.titleRow { display: flex; align-items: center; gap: 0.5rem; }
+.title { font-size: 0.875rem; font-weight: 600; color: #111827; }
+.badge { font-size: 0.65rem; background: #f3f4f6; padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: 600; }
+.desc { margin: 0; font-size: 0.775rem; color: #6b7280; }

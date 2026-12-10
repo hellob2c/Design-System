@@ -1,0 +1,15 @@
+.diffBox {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+.top { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 6px; }
+.title { font-weight: 600; color: #e4e4e7; }
+.stats { font-family: monospace; color: #10b981; font-size: 10px; }
+.codeBlock { font-family: monospace; font-size: 10px; display: flex; flex-direction: column; gap: 2px; }
+.del { background: rgba(239, 68, 68, 0.15); color: #fca5a5; padding: 2px 4px; border-radius: 4px; }
+.add { background: rgba(34, 197, 94, 0.15); color: #86efac; padding: 2px 4px; border-radius: 4px; }

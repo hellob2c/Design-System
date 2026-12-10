@@ -1,0 +1,29 @@
+.box {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #09090b;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.text {
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  color: #4ade80;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.btn {
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  color: #38bdf8;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn:hover {
+  background: #27272a;
+}

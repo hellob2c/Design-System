@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "currency": "USD",
+  "plans": [
+    {
+      "id": "free",
+      "name": "Starter",
+      "monthlyPrice": 0,
+      "allowedStacks": ["html"],
+      "allowedSizes": ["mini"],
+      "maxActiveTools": 3,
+      "features": ["Pure HTML mini utilities", "Standard DS tokens"]
+    },
+    {
+      "id": "pro",
+      "name": "Pro Creator",
+      "monthlyPrice": 19,
+      "allowedStacks": ["html", "react"],
+      "allowedSizes": ["mini", "standard"],
+      "maxActiveTools": 15,
+      "features": ["All HTML & React mini/standard tools", "Dynamic Header & Footer templates", "Custom tenant themes"]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise Suite",
+      "monthlyPrice": 79,
+      "allowedStacks": ["html", "react"],
+      "allowedSizes": ["mini", "standard", "suite"],
+      "maxActiveTools": -1,
+      "features": ["Unlimited HTML & React suites", "Multi-tenant export & white-label", "Priority governance & custom presets"]
+    }
+  ]
+}

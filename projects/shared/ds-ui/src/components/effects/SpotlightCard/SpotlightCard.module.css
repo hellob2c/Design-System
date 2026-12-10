@@ -1,0 +1,27 @@
+.card {
+  position: relative;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 16px;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  color: #f8fafc;
+}
+.spotlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.content {
+  position: relative;
+  z-index: 2;
+}
+.icon { font-size: 20px; margin-bottom: 8px; }
+.title { font-size: 13px; font-weight: 700; color: #f1f5f9; margin: 0 0 4px 0; }
+.desc { font-size: 11px; color: #94a3b8; line-height: 1.4; margin: 0; }

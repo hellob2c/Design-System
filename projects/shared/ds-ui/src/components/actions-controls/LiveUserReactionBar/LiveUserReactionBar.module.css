@@ -1,0 +1,25 @@
+.bar {
+  display: inline-flex;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 4px 8px;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+}
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  border-radius: 14px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.btn:hover { border-color: #0284c7; background: #f8fafc; }
+.count { font-size: 10px; font-weight: 600; color: #0284c7; font-family: monospace; }

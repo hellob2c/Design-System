@@ -1,0 +1,75 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: #0f172a;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #1e293b;
+  width: 100%;
+  max-width: 480px;
+}
+
+.sectionTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.65rem;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 9999px;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.badgeHost {
+  color: #f59e0b;
+}
+
+.badgeCoHost {
+  color: #38bdf8;
+}
+
+.badgeMod {
+  color: #a855f7;
+}
+
+.badgeSpeaker {
+  color: #10b981;
+}

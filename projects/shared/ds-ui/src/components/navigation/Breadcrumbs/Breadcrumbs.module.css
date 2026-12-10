@@ -1,0 +1,39 @@
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-secondary, #6b7280);
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.link:hover {
+  color: var(--color-brand-primary, #f47920);
+}
+
+.separator {
+  color: var(--color-text-tertiary, #9ca3af);
+  display: flex;
+  align-items: center;
+}
+
+.current {
+  color: var(--color-text-primary, #111827);
+  font-weight: 600;
+}
+

@@ -1,0 +1,4 @@
+.badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.55rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.725rem; }
+.action { font-weight: 600; color: #0f172a; }
+.user { color: #f47920; font-weight: 500; }
+.time { color: #94a3b8; font-family: monospace; }

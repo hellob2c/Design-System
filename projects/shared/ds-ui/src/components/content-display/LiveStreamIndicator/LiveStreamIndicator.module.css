@@ -1,0 +1,25 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #18181b;
+  border: 1px solid #27272a;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+.dotWrap { position: relative; width: 10px; height: 10px; }
+.dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #ef4444; }
+.pingRing {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: ping 1.2s infinite;
+}
+@keyframes ping {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.text { font-size: 11px; font-weight: 800; color: #ef4444; letter-spacing: 0.5px; }
+.viewers { font-size: 10px; color: #a1a1aa; }

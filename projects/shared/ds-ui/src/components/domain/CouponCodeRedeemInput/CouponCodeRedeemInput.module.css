@@ -1,0 +1,29 @@
+.box {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  padding: 10px;
+  width: 100%;
+}
+.inputRow { display: flex; gap: 6px; }
+.input {
+  background: #09090b;
+  border: 1px solid #3f3f46;
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: #fff;
+  font-size: 11px;
+  flex: 1;
+  text-transform: uppercase;
+}
+.btn {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 11px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.badge { margin-top: 6px; color: #4ade80; font-size: 11px; font-weight: 500; }

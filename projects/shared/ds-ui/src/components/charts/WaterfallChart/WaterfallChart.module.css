@@ -1,0 +1,50 @@
+.wrapper {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+}
+.title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+.chartRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 95px;
+  padding-bottom: 4px;
+  gap: 4px;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+}
+.amount {
+  font-size: 10px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.bar {
+  width: 20px;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+.base { background: #3b82f6; }
+.add { background: #10b981; }
+.subtract { background: #ef4444; }
+.total { background: #f47920; }
+.stepLabel {
+  font-size: 9px;
+  color: #64748b;
+  text-align: center;
+  white-space: nowrap;
+}

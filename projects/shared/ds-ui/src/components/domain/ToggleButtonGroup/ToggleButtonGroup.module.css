@@ -1,0 +1,5 @@
+.group { display: inline-flex; border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden; background: #ffffff; }
+.btn { padding: 0.4rem 0.85rem; border: none; background: transparent; font-size: 0.8rem; font-weight: 500; color: #4b5563; cursor: pointer; border-right: 1px solid #e5e7eb; transition: all 0.15s; }
+.btn:last-child { border-right: none; }
+.btn:hover { background: #f9fafb; color: #111827; }
+.active { background: #f47920 !important; color: #ffffff !important; font-weight: 700; }

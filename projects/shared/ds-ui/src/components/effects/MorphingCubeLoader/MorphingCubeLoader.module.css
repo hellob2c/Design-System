@@ -1,0 +1,18 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+.cube {
+  width: 20px;
+  height: 20px;
+  background: #6366f1;
+  animation: tumbleCube 1.6s infinite ease-in-out;
+  border-radius: 4px;
+}
+@keyframes tumbleCube {
+  0% { transform: perspective(100px) rotateX(0deg) rotateY(0deg); }
+  50% { transform: perspective(100px) rotateX(-180deg) rotateY(0deg); background: #38bdf8; }
+  100% { transform: perspective(100px) rotateX(-180deg) rotateY(-180deg); background: #ec4899; }
+}

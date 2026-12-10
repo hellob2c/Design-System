@@ -1,0 +1,6 @@
+.wrapper { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.775rem; font-weight: 600; }
+.positive { background: #ecfdf5; color: #059669; }
+.negative { background: #fef2f2; color: #dc2626; }
+.arrow { font-size: 0.9rem; }
+.val { font-family: monospace; }
+.label { font-weight: 400; opacity: 0.85; }

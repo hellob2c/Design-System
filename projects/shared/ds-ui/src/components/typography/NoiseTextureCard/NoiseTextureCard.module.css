@@ -1,0 +1,31 @@
+.card {
+  position: relative;
+  background: rgba(24, 24, 27, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px;
+  overflow: hidden;
+  color: #f4f4f5;
+  width: 100%;
+  box-sizing: border-box;
+}
+.noiseOverlay {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background-image: repeating-radial-gradient(circle at 17% 32%, rgba(255,255,255,0.06) 0px, transparent 1px, transparent 4px);
+  animation: noiseJitter 0.5s steps(2) infinite;
+  pointer-events: none;
+}
+@keyframes noiseJitter {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-2%, 2%); }
+  100% { transform: translate(2%, -2%); }
+}
+.content { position: relative; z-index: 2; }
+.tag { font-size: 9px; font-weight: 700; color: #f59e0b; }
+.title { font-size: 13px; font-weight: 700; margin: 4px 0 2px 0; }
+.text { font-size: 11px; color: #a1a1aa; margin: 0; }

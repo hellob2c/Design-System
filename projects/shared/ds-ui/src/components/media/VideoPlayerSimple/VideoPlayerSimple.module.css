@@ -1,0 +1,2 @@
+.wrap { position: relative; width: 100%; border-radius: 8px; overflow: hidden; background: #000000; }
+.video { width: 100%; height: auto; display: block; max-height: 180px; object-fit: cover; }

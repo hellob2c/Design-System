@@ -1,0 +1,29 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.chart {
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+}
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+.legendRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+.metricName {
+  color: #475569;
+}
+.metricScore {
+  font-weight: 600;
+  color: #0f172a;
+}

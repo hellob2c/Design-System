@@ -1,0 +1,5 @@
+.nav { display: inline-flex; align-items: center; font-size: 0.775rem; color: #6b7280; }
+.item { display: inline-flex; align-items: center; }
+.sep { margin: 0 0.35rem; color: #d1d5db; }
+.text { color: #6b7280; }
+.current { font-weight: 600; color: #111827; }

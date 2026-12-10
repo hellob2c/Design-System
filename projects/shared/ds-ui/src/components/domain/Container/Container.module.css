@@ -1,0 +1,39 @@
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--page-gutter-mobile);
+  padding-right: var(--page-gutter-mobile);
+}
+
+@media (min-width: 600px) {
+  .container {
+    padding-left: var(--page-gutter-desktop);
+    padding-right: var(--page-gutter-desktop);
+  }
+}
+
+.sizeSm {
+  max-width: var(--container-sm);
+}
+
+.sizeMd {
+  max-width: var(--container-md);
+}
+
+.sizeLg {
+  max-width: var(--container-lg);
+}
+
+.sizeXl {
+  max-width: var(--container-xl);
+}
+
+.size2xl {
+  max-width: var(--container-2xl);
+}
+
+.sizeFluid {
+  max-width: 100%;
+}

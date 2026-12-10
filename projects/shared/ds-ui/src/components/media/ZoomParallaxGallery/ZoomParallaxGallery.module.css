@@ -1,0 +1,26 @@
+.gallery {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+.item {
+  flex: 1;
+  height: 60px;
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #94a3b8;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s;
+}
+.item:hover {
+  transform: scale(1.1);
+  background: #27272a;
+  color: #38bdf8;
+  z-index: 2;
+}

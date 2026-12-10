@@ -1,0 +1,6 @@
+.wrapper { display: flex; flex-direction: column; gap: 0.35rem; width: 100%; }
+.row { display: flex; justify-content: space-between; font-size: 0.8rem; }
+.label { font-weight: 500; color: #4b5563; }
+.stat { font-weight: 700; color: #111827; font-family: monospace; font-size: 0.75rem; }
+.bar { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; background: #f47920; border-radius: 999px; }

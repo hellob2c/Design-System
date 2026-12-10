@@ -1,0 +1,7 @@
+.wrapper { display: flex; flex-direction: column; gap: 0.4rem; width: 100%; }
+.title { font-size: 0.8rem; font-weight: 600; color: #111827; }
+.row { display: flex; flex-direction: column; gap: 0.15rem; }
+.tag { font-size: 0.7rem; color: #6b7280; font-family: monospace; }
+.track { height: 6px; background: #f3f4f6; border-radius: 999px; overflow: hidden; }
+.fillA { height: 100%; background: #9ca3af; border-radius: 999px; }
+.fillB { height: 100%; background: #f47920; border-radius: 999px; }

@@ -1,0 +1,18 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.step { display: flex; align-items: center; gap: 6px; position: relative; }
+.circleDone { width: 18px; height: 18px; border-radius: 50%; background: #10b981; color: #0f172a; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.circleActive { width: 18px; height: 18px; border-radius: 50%; background: #0284c7; color: #0f172a; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #38bdf8; }
+.circleWait { width: 18px; height: 18px; border-radius: 50%; background: #f8fafc; color: #475569; font-size: 10px; display: flex; align-items: center; justify-content: center; }
+.label { font-size: 10px; color: #475569; }
+.labelActive { font-size: 10px; color: #0284c7; font-weight: 600; }
+.line { width: 16px; height: 1px; background: #e2e8f0; margin-left: 6px; }

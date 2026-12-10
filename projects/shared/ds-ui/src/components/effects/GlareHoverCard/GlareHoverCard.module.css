@@ -1,0 +1,24 @@
+.card {
+  position: relative;
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
+  border: 1px solid #4338ca;
+  border-radius: 12px;
+  padding: 16px;
+  overflow: hidden;
+  color: #f1f5f9;
+  width: 100%;
+  box-sizing: border-box;
+}
+.glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  transition: background 0.1s;
+}
+.inner { position: relative; z-index: 2; }
+.tag { font-size: 9px; font-weight: 700; color: #f43f5e; letter-spacing: 1px; }
+.title { font-size: 13px; font-weight: 700; margin: 4px 0 2px 0; }
+.sub { font-size: 11px; color: #c7d2fe; }

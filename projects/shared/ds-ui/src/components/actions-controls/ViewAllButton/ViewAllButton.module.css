@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Independent View All / CTA Button Component Styles
+   Supports: variant="filled" | variant="bordered"
+   ========================================================================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-poppins), var(--font-family-sans, sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 11px 24px;
+  border-radius: 4px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Filled Variant (Image 1): Solid Brand Orange Background
+   -------------------------------------------------------------------------- */
+.filled {
+  background-color: #f47920;
+  color: #ffffff;
+  border: 1.5px solid #f47920;
+  box-shadow: 0 4px 14px rgba(244, 121, 32, 0.35);
+}
+
+.filled:hover:not(:disabled) {
+  background-color: #e0650d;
+  border-color: #e0650d;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(244, 121, 32, 0.45);
+}
+
+.filled:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Bordered Variant (Image 2): Orange Border with White Background
+   -------------------------------------------------------------------------- */
+.bordered {
+  background-color: #ffffff;
+  color: #f47920;
+  border: 1.5px solid #f47920;
+  box-shadow: none;
+}
+
+.bordered:hover:not(:disabled) {
+  background-color: #f47920;
+  color: #ffffff;
+  border-color: #f47920;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(244, 121, 32, 0.35);
+}
+
+.bordered:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Disabled state
+   -------------------------------------------------------------------------- */
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Arrow Icon Animation
+   -------------------------------------------------------------------------- */
+.arrowIcon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.button:hover:not(:disabled) .arrowIcon {
+  transform: translate(2px, -2px);
+}
+

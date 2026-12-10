@@ -1,0 +1,41 @@
+.card {
+  position: relative;
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  height: 90px;
+  overflow: hidden;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+}
+.base {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #f4f4f5;
+}
+.icon { font-size: 20px; margin-bottom: 2px; }
+.label { font-size: 11px; color: #a1a1aa; font-weight: 600; }
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.overlayIn {
+  transform: translateY(0);
+}
+.overTitle { font-size: 12px; font-weight: 700; }
+.overSub { font-size: 10px; opacity: 0.9; }

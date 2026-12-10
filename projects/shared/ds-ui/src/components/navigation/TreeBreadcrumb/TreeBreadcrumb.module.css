@@ -1,0 +1,5 @@
+.breadcrumb { display: inline-flex; align-items: center; font-size: 0.775rem; }
+.item { display: inline-flex; align-items: center; }
+.chevron { margin: 0 0.35rem; color: #94a3b8; font-size: 0.9rem; }
+.seg { color: #64748b; }
+.current { color: #0f172a; font-weight: 700; }

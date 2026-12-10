@@ -1,0 +1,22 @@
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.title { font-size: 12px; font-weight: 600; color: #0f172a; }
+.badge { background: #f8fafc; color: #f59e0b; font-size: 10px; padding: 1px 6px; border-radius: 4px; font-weight: 500; }
+.claims { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-family: monospace; }
+.row { display: flex; justify-content: space-between; background: #ffffff; padding: 4px 8px; border-radius: 4px; }
+.row span { color: #64748b; }
+.row strong { color: #0f172a; font-weight: 500; }
+.role { color: #059669 !important; font-weight: 700 !important; }

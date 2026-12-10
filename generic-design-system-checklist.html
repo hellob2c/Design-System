@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Design System & UI/UX Engineering Standard (Master Template)</title>
+  <style>
+    :root {
+      --primary: #009b4d;
+      --primary-dark: #007a3d;
+      --primary-light: #eaf8f0;
+      --primary-border: #bbf7d0;
+      --navy: #0d2847;
+      --navy-light: #173b64;
+      --navy-subtle: #eaf0f6;
+      --navy-border: #d4e0ec;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 20px rgba(13, 40, 71, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 24px 20px 80px 20px;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* Top Sticky Controller */
+    .top-controller {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .project-header-input {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 2px 6px;
+      border-radius: 6px;
+      outline: none;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      max-width: 480px;
+      letter-spacing: -0.3px;
+    }
+
+    .project-header-input:hover,
+    .project-header-input:focus {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      cursor: text;
+    }
+
+    .title-block p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding-left: 6px;
+    }
+
+    /* Progress Center */
+    .progress-center {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      max-width: 520px;
+      min-width: 270px;
+    }
+
+    .progress-track-bg {
+      flex: 1;
+      height: 11px;
+      background-color: #e2e8f0;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #009b4d 0%, #10b981 50%, #0284c7 100%);
+      border-radius: 9999px;
+      width: 0%;
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .progress-stats-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .progress-pill-badge {
+      padding: 4px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      white-space: nowrap;
+    }
+
+    /* Actions */
+    .actions-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid var(--border-color);
+      background-color: #ffffff;
+      color: #334155;
+    }
+
+    .btn:hover {
+      background-color: #f8fafc;
+      color: var(--navy);
+      border-color: #cbd5e1;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .cat-btn {
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background-color: #ffffff;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: #cbd5e1;
+      color: var(--navy);
+    }
+
+    .cat-btn.active {
+      background-color: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .search-input {
+      padding: 7px 15px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      background-color: #ffffff;
+      font-size: 12.5px;
+      color: var(--text-main);
+      width: 250px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Master Table Container */
+    .master-table-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .master-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    /* Signature Soft Header Scheme */
+    .master-table thead th {
+      background-color: var(--navy-subtle);
+      color: var(--navy);
+      padding: 13px 15px;
+      font-size: 12px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--navy-border);
+      border-top: none;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .master-table tbody tr {
+      border-bottom: 1px solid #f1f5f9;
+      transition: background-color 0.15s ease;
+    }
+
+    .master-table tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .master-table tbody tr.row-done {
+      background-color: #fcfdfd;
+    }
+
+    .master-table tbody tr.row-done .task-name {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .master-table td {
+      padding: 12px 14px;
+      vertical-align: middle;
+      color: #334155;
+    }
+
+    .chk-col {
+      width: 44px;
+      text-align: center;
+    }
+
+    .master-chk {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    /* Category Badges */
+    .cat-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cb-tokens   { background-color: #ede9fe; color: #6d28d9; }
+    .cb-layout   { background-color: #e0f2fe; color: #0369a1; }
+    .cb-tables   { background-color: #eaf0f6; color: #0d2847; }
+    .cb-buttons  { background-color: #ecfdf5; color: #047857; }
+    .cb-forms    { background-color: #fef3c7; color: #b45309; }
+    .cb-feedback { background-color: #fee2e2; color: #b91c1c; }
+    .cb-assets   { background-color: #f1f5f9; color: #475569; }
+
+    .p-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .p-crit { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .p-high { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+    .p-norm { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+    .task-name {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+
+    .task-desc {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    .spec-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: #f1f5f9;
+      padding: 3px 6px;
+      border-radius: 4px;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      display: inline-block;
+      max-width: 250px;
+      word-break: break-all;
+    }
+
+    /* Live Preview Column Container */
+    .preview-cell {
+      min-width: 180px;
+      max-width: 220px;
+    }
+
+    .preview-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Micro Preview Component Snippets */
+    .mini-th-preview {
+      width: 100%;
+      background: #eaf0f6;
+      border: 1px solid #d4e0ec;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0d2847;
+      text-align: center;
+    }
+
+    .mini-avatar-preview {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-avatar-img {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      object-fit: cover;
+      border: 1.5px solid #009b4d;
+    }
+    .mini-avatar-initials {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: #effcf4;
+      color: #009b4d;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #bbf7d0;
+    }
+
+    .mini-btn-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mini-btn-preview:hover {
+      background: #009b4d;
+      border-color: #009b4d;
+      color: #ffffff;
+    }
+
+    .mini-kpi-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-kpi-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #e0f2fe;
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+    .mini-kpi-val {
+      font-weight: 800;
+      font-size: 13px;
+      color: #0d2847;
+    }
+
+    .mini-stepper-box {
+      border-left: 3px solid #0d2847;
+      background: #eaf0f6;
+      padding: 3px 8px;
+      border-radius: 0 4px 4px 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0d2847;
+      width: 100%;
+    }
+
+    .mini-pill-preview {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .mini-hierarchy-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 10px;
+      width: 100%;
+    }
+    .mini-h-row {
+      background: #f1f5f9;
+      border-radius: 3px;
+      padding: 2px 6px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .mini-code-preview {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #0284c7;
+      background: #f0f9ff;
+      border: 1px dashed #bae6fd;
+      padding: 3px 6px;
+      border-radius: 4px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Status Selector */
+    .status-select {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .status-select:focus { border-color: var(--primary); }
+    .st-done { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .st-pend { background: #ffffff; color: #64748b; }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 30px;
+    }
+
+    @media print {
+      body { padding: 0; background: #fff; }
+      .top-controller { position: static; box-shadow: none; border-radius: 0; }
+      .actions-group, .controls-bar, .footer { display: none; }
+      .master-table thead th { background: #eaf0f6 !important; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Sticky Controller -->
+    <header class="top-controller">
+      <div class="title-block">
+        <input 
+          type="text" 
+          id="projectTitleInput" 
+          class="project-header-input" 
+          value="Universal Design System Quality Gate" 
+          onchange="saveProjectName(this.value)" 
+          title="Click to rename design system"
+        />
+        <p>Generic UI/UX & Component Architecture Standard for Any Web Application</p>
+      </div>
+
+      <div class="progress-center">
+        <div class="progress-track-bg">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+        <div class="progress-stats-text" id="progressStats">0 / 28 Done</div>
+        <div class="progress-pill-badge" id="progressBadge">0% Standardized</div>
+      </div>
+
+      <div class="actions-group">
+        <button class="btn btn-primary" onclick="checkAll(true)">Mark All Done</button>
+        <button class="btn" onclick="checkAll(false)">Reset</button>
+        <button class="btn" onclick="exportJSON()">💾 Export JSON</button>
+        <button class="btn" onclick="window.print()">🖨️ PDF Spec</button>
+      </div>
+    </header>
+
+    <!-- Controls Row: Category Filters & Search -->
+    <div class="controls-bar">
+      <nav class="category-pills" id="categoryPills">
+        <!-- Injected by script -->
+      </nav>
+
+      <input 
+        type="text" 
+        class="search-input" 
+        placeholder="🔍 Filter standards, CSS tokens, rules..." 
+        oninput="handleSearch(this.value)"
+      />
+    </div>
+
+    <!-- Master Table Grid -->
+    <main class="master-table-card">
+      <div class="table-scroll">
+        <table class="master-table" id="masterTable">
+          <thead>
+            <tr>
+              <th class="chk-col">
+                <input type="checkbox" id="masterCheckbox" class="master-chk" onchange="toggleMaster(this)" title="Toggle all" />
+              </th>
+              <th style="width: 75px;">ID</th>
+              <th style="width: 145px;">System Domain</th>
+              <th style="width: 90px;">Priority</th>
+              <th>Generic Quality Standard & Rule</th>
+              <th style="width: 250px;">CSS Token / React Architecture Spec</th>
+              <th style="width: 195px;">Live Visual / Preview</th>
+              <th style="width: 135px;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="checklistBody">
+            <!-- Injected by script -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>🌐 Universal Design System Standard • Independent of Project Domain • Local Storage Persistence</p>
+    </footer>
+  </div>
+
+  <script>
+    // 100% GENERIC DESIGN SYSTEM CHECKLIST (28 Modular Standards across 7 Core Domains)
+    const genericDesignSystemTasks = [
+      // 1. DESIGN TOKENS & FOUNDATIONS
+      {
+        id: "TOK-01",
+        cat: "tokens",
+        category: "Design Tokens",
+        priority: "Critical",
+        title: "Semantic Color Token Hierarchy",
+        desc: "Define primary, neutral, surface, border, and state intent colors (success, warning, error, info) using CSS variables.",
+        rule: "--primary: #009b4d; --surface: #ffffff; --border: #e2e8f0; --text: #0f172a;",
+        previewHtml: `<div class="preview-box" style="gap:4px;"><span style="width:14px;height:14px;background:#009b4d;border-radius:3px;"></span><span style="width:14px;height:14px;background:#0d2847;border-radius:3px;"></span><span style="width:14px;height:14px;background:#eaf0f6;border-radius:3px;"></span><span style="font-size:11px;color:#64748b;">Tokens</span></div>`,
+        completed: false
+      },
+      {
+        id: "TOK-02",
+        cat: "tokens",
+        category: "Design Tokens",
+        priority: "High",
+        title: "Consistent Spacing & Radius Scale",
+        desc: "Standardize component corner radii (sm: 4px, md: 8px, lg: 12px, pill: 9999px) and 4px/8px grid margin/padding increments.",
+        rule: "--radius-sm: 4px; --radius-md: 8px; --radius-pill: 9999px;",
+        previewHtml: `<div class="preview-box"><span style="border:1px solid #cbd5e1;border-radius:8px;padding:2px 8px;font-size:11px;">8px Radius</span></div>`,
+        completed: false
+      },
+      {
+        id: "TOK-03",
+        cat: "tokens",
+        category: "Design Tokens",
+        priority: "High",
+        title: "Strict Type Scale & Contrast Ratios",
+        desc: "Enforce hierarchy from Title (20-24px, 700), Subtitle (14-16px, 600), Body (13-14px), to Caption (11-12px) with WCAG AA compliance.",
+        rule: "Body: 13-14px/1.5; Caption: 11-12px (min 4.5:1 text-to-bg contrast)",
+        previewHtml: `<div class="preview-box" style="font-size:11px;">Aa Title / Body</div>`,
+        completed: false
+      },
+      {
+        id: "TOK-04",
+        cat: "tokens",
+        category: "Design Tokens",
+        priority: "Normal",
+        title: "Layered Elevation & Shadow System",
+        desc: "Three standardized elevation levels: flat card shadow, hover micro-lift shadow, and floating modal/dropdown shadow.",
+        rule: "--shadow-card: 0 1px 3px rgba(0,0,0,0.04); --shadow-modal: 0 10px 25px rgba(0,0,0,0.1);",
+        previewHtml: `<div class="preview-box" style="box-shadow: 0 4px 12px rgba(0,0,0,0.08); font-size:11px;">Elevation Level 2</div>`,
+        completed: false
+      },
+
+      // 2. LAYOUT & VIEWPORT HIERARCHY
+      {
+        id: "LAY-01",
+        cat: "layout",
+        category: "Layout & Structure",
+        priority: "Critical",
+        title: "Three-Tier Dashboard Stacking Hierarchy",
+        desc: "Establish uniform information hierarchy: Row 1 = Aggregate KPI Metrics &rarr; Row 2 = Filter Toolbar &rarr; Row 3 = Tabular Data Grid.",
+        rule: "1. Big-Picture Overview -> 2. Control Slicers -> 3. Paginated Data Grid",
+        previewHtml: `<div class="mini-hierarchy-preview">
+          <div class="mini-h-row">1. Top KPI Summary</div>
+          <div class="mini-h-row">2. Filter Toolbar</div>
+          <div class="mini-h-row">3. Data Grid</div>
+        </div>`,
+        completed: false
+      },
+      {
+        id: "LAY-02",
+        cat: "layout",
+        category: "Layout & Structure",
+        priority: "High",
+        title: "Split-Pane Layout Consistency (Master-Detail)",
+        desc: "When detail views pair with sidebar summaries, use consistent width proportions (25%-30% summary rail, 70%-75% main content).",
+        rule: "display: grid; grid-template-columns: minmax(280px, 320px) 1fr; gap: 24px;",
+        previewHtml: `<div class="preview-box" style="font-size:11px;">[280px Rail] | [Main Content]</div>`,
+        completed: false
+      },
+      {
+        id: "LAY-03",
+        cat: "layout",
+        category: "Layout & Structure",
+        priority: "High",
+        title: "Multi-Step Stepper Navigation Bar",
+        desc: "Wizard or multi-step views must highlight the active section with a solid left accent border and tinted background.",
+        rule: ".activeStep { border-left: 3px solid var(--navy); background: var(--navy-subtle); }",
+        previewHtml: `<div class="mini-stepper-box">01 · Section Active</div>`,
+        completed: false
+      },
+      {
+        id: "LAY-04",
+        cat: "layout",
+        category: "Layout & Structure",
+        priority: "Normal",
+        title: "Sticky Top Header with Blur Backdrop",
+        desc: "Global action bars and progress controls remain pinned on scroll with translucent frosted glass backdrop filter.",
+        rule: "position: sticky; top: 0; backdrop-filter: blur(12px); z-index: 100;",
+        previewHtml: `<div class="preview-box"><span class="mini-pill-preview">📌 Sticky Frosted Bar</span></div>`,
+        completed: false
+      },
+
+      // 3. DATA TABLES & DATA GRIDS
+      {
+        id: "TAB-01",
+        cat: "tables",
+        category: "Data Grids & Tables",
+        priority: "Critical",
+        title: "Tinted Anchor Table Header Palette",
+        desc: "Avoid plain white or high-contrast black headers. Use a soft brand tint to visually anchor tabular datasets.",
+        rule: "th { background: #eaf0f6; border-bottom: 1px solid #d4e0ec; color: #0d2847; font-weight: 700; }",
+        previewHtml: `<div class="mini-th-preview">Header #eaf0f6</div>`,
+        completed: false
+      },
+      {
+        id: "TAB-02",
+        cat: "tables",
+        category: "Data Grids & Tables",
+        priority: "High",
+        title: "Clean Horizontal Row Hover Transitions",
+        desc: "Table rows must feature subtle background transitions on mouseover without jarring borders or text shifting.",
+        rule: "tbody tr:hover { background-color: #f8fafc; transition: background 0.15s ease; }",
+        previewHtml: `<div class="preview-box" style="font-size:11px;">Row Hover &rarr; #f8fafc</div>`,
+        completed: false
+      },
+      {
+        id: "TAB-03",
+        cat: "tables",
+        category: "Data Grids & Tables",
+        priority: "High",
+        title: "Standardized Empty State Placeholders",
+        desc: "When filters yield zero rows, display a centered, user-friendly empty state with clear reset filter trigger.",
+        rule: "<tr><td colspan='100%' class='emptyState'><Icon /><span>No results found</span></td></tr>",
+        previewHtml: `<div class="preview-box" style="font-size:11px;color:#94a3b8;">🔍 No matching records</div>`,
+        completed: false
+      },
+      {
+        id: "TAB-04",
+        cat: "tables",
+        category: "Data Grids & Tables",
+        priority: "Normal",
+        title: "Footer Pagination & Page Sizer Bar",
+        desc: "Tables must provide a standardized footer showing total count, page count indicator, and rows-per-page dropdown.",
+        rule: "<div class='tableFooter'><span>Showing 1–10 of 50</span><select rowsPerPage /></div>",
+        previewHtml: `<div class="preview-box" style="font-size:11px;">Showing 1–10 of 48 [10 ▾]</div>`,
+        completed: false
+      },
+
+      // 4. BUTTONS & INTERACTIVE MICRO-STATES
+      {
+        id: "BTN-01",
+        cat: "buttons",
+        category: "Buttons & Actions",
+        priority: "Critical",
+        title: "Neutral-to-Primary Hover Transition Pattern",
+        desc: "Action buttons in dense tables rest in clean neutral borders, transitioning smoothly to brand solid color on hover.",
+        rule: "Rest: #cbd5e1 border, #334155 text -> Hover: primary bg, white text & icon",
+        previewHtml: `<button class="mini-btn-preview" title="Hover me!"><span>👁️</span> Action</button>`,
+        completed: false
+      },
+      {
+        id: "BTN-02",
+        cat: "buttons",
+        category: "Buttons & Actions",
+        priority: "High",
+        title: "Paired Semantic Icons with Compact Copy",
+        desc: "Pair buttons with semantic icons and keep labels concise (1-2 words) to avoid multi-line button wrapping on laptops.",
+        rule: "<Button><Icon size={15} /><span>Action</span></Button>",
+        previewHtml: `<div class="preview-box"><span class="mini-btn-preview">✏️ Edit</span></div>`,
+        completed: false
+      },
+      {
+        id: "BTN-03",
+        cat: "buttons",
+        category: "Buttons & Actions",
+        priority: "Normal",
+        title: "Tactile Card Lift & Shadow Affordance",
+        desc: "Interactive overview cards must provide physical feedback on hover via subtle vertical lift and deeper drop shadow.",
+        rule: "card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.06); }",
+        previewHtml: `<div class="preview-box" style="transform:translateY(-2px);box-shadow:0 3px 8px rgba(0,0,0,0.08);font-size:11px;">Card Hover Lift</div>`,
+        completed: false
+      },
+      {
+        id: "BTN-04",
+        cat: "buttons",
+        category: "Buttons & Actions",
+        priority: "Normal",
+        title: "Standardized Status Pill Badges",
+        desc: "System status tags use uniform rounded pills (9999px radius, 1px border, 11-12px bold font) with semantic colors.",
+        rule: "border-radius: 9999px; padding: 3px 10px; font-size: 11.5px; font-weight: 700;",
+        previewHtml: `<span class="mini-pill-preview">● Active / Done</span>`,
+        completed: false
+      },
+
+      // 5. FORMS, MODALS & CONTROLS
+      {
+        id: "FRM-01",
+        cat: "forms",
+        category: "Forms & Modals",
+        priority: "Critical",
+        title: "View-to-Edit 1:1 Schema Completeness",
+        desc: "Edit dialogs must provide inputs for every single data property displayed on the summary view card.",
+        rule: "View Model & Edit Modal interfaces must have 100% field parity",
+        previewHtml: `<div class="preview-box" style="font-size:11px;">📝 1:1 Input Completeness</div>`,
+        completed: false
+      },
+      {
+        id: "FRM-02",
+        cat: "forms",
+        category: "Forms & Modals",
+        priority: "High",
+        title: "Cascading / Dependent Dropdown Relational Mappings",
+        desc: "Parent selector changes dynamically compute available child options and auto-reset child selection state.",
+        rule: "useEffect(() => { setChild(OPTIONS_MAP[parent]?.[0] || ''); }, [parent])",
+        previewHtml: `<div class="preview-box" style="font-size:11px;">Parent ▾ &rarr; Child Options</div>`,
+        completed: false
+      },
+      {
+        id: "FRM-03",
+        cat: "forms",
+        category: "Forms & Modals",
+        priority: "High",
+        title: "Keyboard Trap & Accessible Escape Teardown",
+        desc: "Modals must dismiss on Escape key press, retain keyboard tab focus, and freeze background page scrolling.",
+        rule: "onKeyDown Escape -> close(); body { overflow: hidden; }",
+        previewHtml: `<div class="preview-box" style="font-size:11px;">⌨️ [ESC] Close Listener</div>`,
+        completed: false
+      },
+      {
+        id: "FRM-04",
+        cat: "forms",
+        category: "Forms & Modals",
+        priority: "Normal",
+        title: "Unsaved Changes Dirty-State Guard",
+        desc: "If user modifies inputs and clicks modal backdrop, prompt confirmation before closing to prevent data loss.",
+        rule: "if (isDirty) { if (confirm('Discard changes?')) onClose(); } else onClose();",
+        previewHtml: `<div class="preview-box" style="font-size:11px;color:#b91c1c;">🛑 Unsaved Guard</div>`,
+        completed: false
+      },
+
+      // 6. FEEDBACK, STATE & RESILIENCE
+      {
+        id: "FDB-01",
+        cat: "feedback",
+        category: "Feedback & State",
+        priority: "Critical",
+        title: "Two-Tier Avatar Graceful Fallback",
+        desc: "If user/entity image fails or is omitted, automatically render stylized initials badge with computed background.",
+        rule: "avatarUrl ? <img onError={...} /> : <div class='initials'>{initials}</div>",
+        previewHtml: `<div class="mini-avatar-preview">
+          <div class="mini-avatar-initials" style="background:#fff7ed;color:#ea580c;border-color:#fed7aa;">JD</div>
+          <span style="font-size:11px;color:#64748b;">Fallback</span>
+        </div>`,
+        completed: false
+      },
+      {
+        id: "FDB-02",
+        cat: "feedback",
+        category: "Feedback & State",
+        priority: "Critical",
+        title: "Defensive Null-Safe Property Chaining in Filters",
+        desc: "Text search and property filtering must safely tolerate null, undefined, and casing differences without crashing.",
+        rule: "item.label?.toLowerCase().trim()?.includes(searchQuery.toLowerCase())",
+        previewHtml: `<div class="preview-box" style="font-size:11px;">Safe ?. Chaining</div>`,
+        completed: false
+      },
+      {
+        id: "FDB-03",
+        cat: "feedback",
+        category: "Feedback & State",
+        priority: "High",
+        title: "In-Memory Optimistic UI State Updates",
+        desc: "Submitting edits or toggles modifies state in place immediately without forcing a full page reload.",
+        rule: "setItems(prev => prev.map(i => i.id === targetId ? updated : i))",
+        previewHtml: `<div class="preview-box"><span class="mini-pill-preview">⚡ Live In-Memory Sync</span></div>`,
+        completed: false
+      },
+      {
+        id: "FDB-04",
+        cat: "feedback",
+        category: "Feedback & State",
+        priority: "High",
+        title: "Compound Multi-Filter Memoization",
+        desc: "Data grid with 3+ filters (Search term, Date range, Select dropdowns) must compute via single memoized pipeline.",
+        rule: "const filtered = useMemo(() => applyAllFilters(data, query, filters), [data, query, filters])",
+        previewHtml: `<div class="preview-box"><span class="mini-pill-preview">useMemo(Filters)</span></div>`,
+        completed: false
+      },
+
+      // 7. ASSET HYGIENE & CLEAN CODE
+      {
+        id: "AST-01",
+        cat: "assets",
+        category: "Asset Hygiene & Architecture",
+        priority: "Critical",
+        title: "Local Asset Bundling (Zero 403 CDN Blocks)",
+        desc: "Bundle user avatars, mock media, and brand marks inside public/ to guarantee 100% offline & corporate proxy resilience.",
+        rule: "Store static mock images in public/images/avatars/ or public/images/brand/",
+        previewHtml: `<div class="preview-box" style="font-size:11px;">🛡️ HTTP 200 Offline Safe</div>`,
+        completed: false
+      },
+      {
+        id: "AST-02",
+        cat: "assets",
+        category: "Asset Hygiene & Architecture",
+        priority: "Critical",
+        title: "Strict TypeScript Interface Contracts",
+        desc: "All shared models and modal parameters strictly typed; zero implicit 'any' across component interfaces.",
+        rule: "interface EntityRecord { id: string; name: string; avatarUrl?: string; ... }",
+        previewHtml: `<div class="mini-code-preview">&lt;GenericModel T&gt;</div>`,
+        completed: false
+      },
+      {
+        id: "AST-03",
+        cat: "assets",
+        category: "Asset Hygiene & Architecture",
+        priority: "High",
+        title: "Zero-Error Compile Baseline Check",
+        desc: "Ensure TypeScript compile passes cleanly with 0 errors across all routes prior to pushing code.",
+        rule: "npx tsc --noEmit must exit with code 0",
+        previewHtml: `<div class="preview-box" style="font-size:11px;color:#009b4d;">✅ 0 TypeScript Errors</div>`,
+        completed: false
+      },
+      {
+        id: "AST-04",
+        cat: "assets",
+        category: "Asset Hygiene & Architecture",
+        priority: "Normal",
+        title: "Isolated Static Asset Subdirectory Organization",
+        desc: "Organize public assets into domain folders (public/images/avatars, public/images/icons) instead of flat root directory.",
+        rule: "public/images/avatars/, public/images/icons/, public/images/brand/",
+        previewHtml: `<div class="preview-box" style="font-size:11px;">📁 /public/images/avatars/</div>`,
+        completed: false
+      }
+    ];
+
+    const STORAGE_KEY = "UNIVERSAL_DESIGN_SYSTEM_STANDARDS_V1";
+    const PROJECT_KEY = "UNIVERSAL_DESIGN_SYSTEM_TITLE_V1";
+
+    let checklist = [];
+    let activeFilter = 'all';
+    let searchFilter = '';
+
+    function init() {
+      try {
+        const savedName = localStorage.getItem(PROJECT_KEY);
+        if (savedName) document.getElementById("projectTitleInput").value = savedName;
+
+        const savedData = localStorage.getItem(STORAGE_KEY);
+        if (savedData) {
+          checklist = JSON.parse(savedData);
+        } else {
+          checklist = JSON.parse(JSON.stringify(genericDesignSystemTasks));
+        }
+      } catch (e) {
+        checklist = JSON.parse(JSON.stringify(genericDesignSystemTasks));
+      }
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checklist));
+      } catch (e) {}
+    }
+
+    function saveProjectName(val) {
+      try {
+        localStorage.setItem(PROJECT_KEY, val.trim() || "Universal Design System");
+      } catch (e) {}
+    }
+
+    function getPriorityBadge(p) {
+      if (p === "Critical") return `<span class="p-tag p-crit">Critical</span>`;
+      if (p === "High") return `<span class="p-tag p-high">High</span>`;
+      return `<span class="p-tag p-norm">Normal</span>`;
+    }
+
+    function renderFilterPills() {
+      const pillsContainer = document.getElementById("categoryPills");
+      const categories = [
+        { key: "all", label: "All Standards" },
+        { key: "tokens", label: "🎨 Tokens" },
+        { key: "layout", label: "📐 Layout" },
+        { key: "tables", label: "📑 Tables & Grids" },
+        { key: "buttons", label: "🖱️ Buttons & Badges" },
+        { key: "forms", label: "📝 Forms & Modals" },
+        { key: "feedback", label: "⚡ State & Fallbacks" },
+        { key: "assets", label: "📁 Asset Hygiene" }
+      ];
+
+      pillsContainer.innerHTML = categories.map(c => {
+        const count = c.key === "all" ? checklist.length : checklist.filter(i => i.cat === c.key).length;
+        const active = c.key === activeFilter ? "active" : "";
+        return `<button class="cat-btn ${active}" onclick="setFilter('${c.key}', this)">${c.label} (${count})</button>`;
+      }).join("");
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("checklistBody");
+      tbody.innerHTML = "";
+
+      let items = activeFilter === 'all' ? checklist : checklist.filter(i => i.cat === activeFilter);
+
+      if (searchFilter) {
+        const q = searchFilter.toLowerCase();
+        items = items.filter(i => 
+          i.title.toLowerCase().includes(q) || 
+          i.desc.toLowerCase().includes(q) || 
+          i.rule.toLowerCase().includes(q) ||
+          i.id.toLowerCase().includes(q)
+        );
+      }
+
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 36px; color: #94a3b8;">No matching design system standards found.</td></tr>`;
+        updateProgress();
+        return;
+      }
+
+      items.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.className = item.completed ? "master-row row-done" : "master-row";
+        tr.innerHTML = `
+          <td class="chk-col">
+            <input type="checkbox" class="master-chk" ${item.completed ? "checked" : ""} onchange="toggleItem('${item.id}', this.checked)" />
+          </td>
+          <td><strong>${item.id}</strong></td>
+          <td><span class="cat-badge cb-${item.cat}">${item.category}</span></td>
+          <td>${getPriorityBadge(item.priority)}</td>
+          <td>
+            <div class="task-name">${item.title}</div>
+            <div class="task-desc">${item.desc}</div>
+          </td>
+          <td><span class="spec-code">${item.rule}</span></td>
+          <td class="preview-cell">${item.previewHtml || '<div class="preview-box">—</div>'}</td>
+          <td>
+            <select class="status-select ${item.completed ? 'st-done' : 'st-pend'}" onchange="changeStatus('${item.id}', this.value)">
+              <option value="pending" ${!item.completed ? "selected" : ""}>⏳ Pending</option>
+              <option value="done" ${item.completed ? "selected" : ""}>✅ Verified</option>
+            </select>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      updateProgress();
+    }
+
+    function toggleItem(id, isChecked) {
+      const it = checklist.find(i => i.id === id);
+      if (it) {
+        it.completed = isChecked;
+        save();
+        renderTable();
+      }
+    }
+
+    function changeStatus(id, val) {
+      toggleItem(id, val === "done");
+    }
+
+    function checkAll(val) {
+      checklist.forEach(i => i.completed = val);
+      save();
+      renderTable();
+    }
+
+    function toggleMaster(master) {
+      checkAll(master.checked);
+    }
+
+    function setFilter(cat, btn) {
+      activeFilter = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderTable();
+    }
+
+    function handleSearch(val) {
+      searchFilter = val.trim();
+      renderTable();
+    }
+
+    function updateProgress() {
+      const total = checklist.length;
+      const done = checklist.filter(i => i.completed).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("progressStats").innerText = `${done} / ${total} Done`;
+      document.getElementById("progressBadge").innerText = `${pct}% Standardized`;
+
+      const master = document.getElementById("masterCheckbox");
+      if (master) {
+        master.checked = done === total && total > 0;
+        master.indeterminate = done > 0 && done < total;
+      }
+    }
+
+    function exportJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(checklist, null, 2));
+      const a = document.createElement('a');
+      const name = document.getElementById("projectTitleInput").value.replace(/\s+/g, "_") || "Design_System";
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", `${name}_Checklist.json`);
+      a.click();
+    }
+
+    // Launch
+    init();
+    renderFilterPills();
+    renderTable();
+  </script>
+
+</body>
+</html>

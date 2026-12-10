@@ -1,0 +1,31 @@
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.title { font-weight: 600; color: #0f172a; }
+.summary { color: #10b981; font-weight: 500; font-size: 10px; }
+.grid { display: flex; gap: 8px; }
+.nodeCard {
+  flex: 1;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px;
+}
+.nodeTop { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.dotGreen { width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+.dotYellow { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; }
+.nName { font-size: 10px; font-weight: 600; color: #0f172a; font-family: monospace; }
+.statLine { display: flex; justify-content: space-between; font-size: 9px; color: #475569; }
+.statLine strong { color: #0284c7; }

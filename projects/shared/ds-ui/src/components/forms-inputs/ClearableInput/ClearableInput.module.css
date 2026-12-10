@@ -1,0 +1,7 @@
+.wrapper { display: flex; flex-direction: column; gap: 0.35rem; width: 100%; }
+.label { font-size: 0.8rem; font-weight: 500; color: #4b5563; }
+.row { position: relative; display: flex; align-items: center; }
+.input { width: 100%; padding: 0.5rem 1.8rem 0.5rem 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.875rem; outline: none; }
+.input:focus { border-color: #f47920; }
+.clearBtn { position: absolute; right: 0.5rem; background: #e5e7eb; border: none; border-radius: 50%; width: 16px; height: 16px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #4b5563; }
+.clearBtn:hover { background: #d1d5db; }

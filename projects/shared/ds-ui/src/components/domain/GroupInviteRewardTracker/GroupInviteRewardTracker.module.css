@@ -1,0 +1,113 @@
+.card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 1rem;
+  color: #f1f5f9;
+  width: 100%;
+  max-width: 440px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.subtitle {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.giftIcon {
+  font-size: 1.3rem;
+}
+
+.milestonesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.milestoneItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  background: #141e33;
+  border-radius: 6px;
+  border: 1px solid #1e293b;
+  opacity: 0.65;
+}
+
+.reached {
+  opacity: 1;
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.mBadge {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1e293b;
+  font-size: 0.65rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+}
+
+.reached .mBadge {
+  background: #10b981;
+  color: #fff;
+}
+
+.mReward {
+  flex: 1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.mReq {
+  font-size: 0.68rem;
+  color: #64748b;
+}
+
+.linkRow {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.linkInput {
+  flex: 1;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: #94a3b8;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.72rem;
+  font-family: monospace;
+}
+
+.copyBtn {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+}

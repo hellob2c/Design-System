@@ -1,0 +1,26 @@
+.box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 10px 14px;
+  width: 100%;
+}
+.playBtn {
+  background: #0284c7;
+  color: #fff;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+}
+.waveform { display: flex; align-items: center; gap: 4px; flex: 1; height: 36px; }
+.bar { width: 4px; border-radius: 2px; }
+.time { font-size: 11px; color: #94a3b8; font-family: monospace; }

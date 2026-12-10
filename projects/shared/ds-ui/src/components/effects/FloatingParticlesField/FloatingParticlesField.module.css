@@ -1,0 +1,32 @@
+.field {
+  position: relative;
+  background: #09090b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  height: 80px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a1a1aa;
+  font-size: 11px;
+  font-weight: 500;
+  width: 100%;
+  box-sizing: border-box;
+}
+.particle {
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 6px #38bdf8;
+  animation: floatUp 3.5s infinite ease-in-out;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  50% { opacity: 0.9; }
+  100% { transform: translateY(-70px); opacity: 0; }
+}
+.label { z-index: 2; }

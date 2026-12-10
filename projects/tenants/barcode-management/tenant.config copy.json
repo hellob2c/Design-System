@@ -1,0 +1,352 @@
+{
+  "id": "PRJ-1003",
+  "name": "Barcode Management",
+  "slug": "barcode-management",
+  "description": "Asset tracking, QR/barcode scanning, and maintenance management tenant.",
+  "owner": "Platform Team",
+  "architecture": "hybrid",
+  "router": "App Router",
+  "status": "Active",
+  "version": "0.1.0",
+  "complianceScore": 95,
+  "headerTemplate": "frosted-enterprise",
+  "footerTemplate": "corporate-legal-bar",
+  "sidebarTemplate": "dark-rail",
+  "rightSidebarTemplate": "none",
+  "sidebarPosition": "left",
+  "sections": [
+    {
+      "type": "features",
+      "variant": "three-column",
+      "props": {
+        "badge": "Capabilities",
+        "title": "Everything your teams need to ship",
+        "subtitle": "Shared React primitives, live semantic tokens, and zero-drift tenant theming.",
+        "tone": "surface",
+        "items": [
+          {
+            "title": "Instant Token Sync",
+            "subtitle": "Update brand colors, typography, and spacing across every tenant in real time."
+          },
+          {
+            "title": "Multi-Tenant Routing",
+            "subtitle": "Isolated tenant configurations with shared high-performance Next.js runtime."
+          },
+          {
+            "title": "Enterprise Security",
+            "subtitle": "Role-based access, audit trails, and strict WCAG AA contrast compliance."
+          }
+        ]
+      }
+    },
+    {
+      "type": "hero",
+      "variant": "centered-gradient",
+      "props": {
+        "badge": "Enterprise Platform",
+        "title": "Build & scale faster with unified design tokens",
+        "subtitle": "Consistent UI components, multi-tenant branding, and governed workflows out of the box.",
+        "primaryCta": "Get Started",
+        "secondaryCta": "Live Demo",
+        "tone": "surface"
+      }
+    },
+    {
+      "type": "cta-newsletter",
+      "variant": "split-banner",
+      "props": {
+        "title": "Ready to launch your tenant workspace?",
+        "subtitle": "Start building with shared @enterprise/ds-ui components in minutes.",
+        "primaryCta": "Launch Workspace",
+        "tone": "navy"
+      }
+    }
+  ],
+  "routeSections": {
+    "/test3": [
+      {
+        "type": "features",
+        "variant": "bento-grid"
+      },
+      {
+        "type": "testimonials",
+        "variant": "grid-cards"
+      },
+      {
+        "type": "pricing",
+        "variant": "three-tier"
+      }
+    ],
+    "/disclaimer": [
+      {
+        "type": "grid-system",
+        "variant": "1-col",
+        "props": {
+          "items": [
+            {
+              "title": "Disclaimer",
+              "component": "kpi",
+              "blocks": [
+                {
+                  "component": "el-paragraph",
+                  "title": "",
+                  "html": "",
+                  "variant": "body",
+                  "props": {
+                    "align": "left",
+                    "body": "The information, content, materials, products and services available on this website are provided for general informational purposes only. While we make reasonable efforts to keep the information accurate, complete and up to date, we do not guarantee that all content on this website will always be accurate, complete, reliable, suitable or available.\n\nWe may update, modify, suspend or remove any part of this website, its content, products or services at any time without prior notice.\n\nYour use of this website is at your own risk. To the fullest extent permitted by applicable law, [Company/Website Name], its directors, employees, affiliates, partners and service providers shall not be liable for any direct, indirect, incidental, consequential, special or other loss, damage, cost or expense arising from or connected with:"
+                  }
+                },
+                {
+                  "component": "el-list",
+                  "title": "Action",
+                  "html": "",
+                  "variant": "bullet",
+                  "props": {
+                    "title": "",
+                    "body": "use of, or inability to use, this website;\nreliance on information or materials available on this website;\nerrors, omissions, interruptions, delays, viruses or technical issues;\nunauthorised access to, alteration of, or loss of data; or\ncontent, products, services or actions of thir"
+                  }
+                },
+                {
+                  "component": "el-paragraph",
+                  "title": "Action",
+                  "html": "",
+                  "variant": "body",
+                  "props": {
+                    "body": "This disclaimer shall be governed by the laws of [Country/State], and courts located in [City/State] shall have jurisdiction, subject to applicable law.\n\nIf any part of this disclaimer is found invalid or unenforceable, the remaining provisions will continue in effect.\n\nFor questions, contact us at [email address].\n\nThis is a more flexible version of the Jindal page’s key protections—accuracy, external links, liability, downloads and copyright—but is suitable as a base for most business, portfolio, service, e-commerce or informational websites. jindalsteel.in\n\nImportant: no disclaimer is universally “legally safe” by itself. For e-commerce, finance, healthcare, education, jobs, AI tools, or websites collecting personal data, it should be paired with tailored Terms of Use, Privacy Policy, Cookie Policy, refund/shipping policy (if applicable), and a lawyer’s review for the target jurisdiction."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "/privacy-notice": [
+      {
+        "type": "grid-system",
+        "variant": "1-col",
+        "props": {
+          "gap": "8",
+          "items": [
+            {
+              "blocks": [
+                {
+                  "component": "el-paragraph",
+                  "title": "",
+                  "html": "",
+                  "variant": "body",
+                  "props": {
+                    "body": "[Company Name] respects your privacy and is committed to protecting personal data that we collect through this website, our products, services, communications and business interactions. This Privacy Notice explains what data we collect, why we use it, how we protect it, when we share it, and the choices available to you.\n\nThis notice should be read together with our [Cookie Policy] and [Terms of Use]."
+                  }
+                },
+                {
+                  "component": "el-heading",
+                  "title": "Action",
+                  "html": "",
+                  "variant": "eyebrow",
+                  "props": {
+                    "badge": "1. Personal data we may collect",
+                    "subtitle": "Depending on how you interact with us, we may collect: - Identity and contact details: name, email address, phone number, postal address and company details. - Account and transaction details: login credentials, order details, billing, payment and delivery information. - Enquiry and communication de",
+                    "text": "1. Personal data we may collect"
+                  }
+                },
+                {
+                  "component": "el-list",
+                  "title": "Action",
+                  "html": "",
+                  "variant": "bullet",
+                  "props": {
+                    "title": "",
+                    "body": "Identity and contact details: name, email address, phone number, postal address and company details. Account and transaction details: login credentials, order details, billing, payment and delivery information. Enquiry and communication details: messages, feedback, support requests and correspondence with us.\nTechnical and usage data: IP address, browser type, device identifiers, pages visited, referral URLs, approximate location and cookie-related data.\nRecruitment data: CV/resume, education, employment history, skills and other information submitted in a job application.\nOther information you voluntarily provide through forms, surveys, events or social-media interactions."
+                  }
+                },
+                {
+                  "component": "el-paragraph",
+                  "title": "Action",
+                  "html": "",
+                  "variant": "body",
+                  "props": {
+                    "body": "Please do not provide sensitive or confidential information unless we specifically request it and it is necessary for the stated purpose."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "components": [
+    "Button",
+    "StatusPill",
+    "Avatar",
+    "DataTable"
+  ],
+  "routes": [
+    "/",
+    "/login",
+    "/scan",
+    "/maintenance",
+    "/assets",
+    "/test3",
+    "/test4",
+    "/test2",
+    "/disclaimer",
+    "/privacy-notice"
+  ],
+  "menuMeta": {
+    "__order": [
+      "/",
+      "/login",
+      "group:section-218-218",
+      "/scan",
+      "/maintenance",
+      "/assets",
+      "group:section-609-609",
+      "/test3",
+      "/test4",
+      "/test2",
+      "group:section-521-521",
+      "/disclaimer",
+      "/privacy-notice"
+    ],
+    "/": {
+      "label": "Home",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": false
+    },
+    "/login": {
+      "label": "login",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": false
+    },
+    "group:section-218-218": {
+      "label": "Assets",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": true,
+      "defaultOpen": false
+    },
+    "/scan": {
+      "label": "scan",
+      "visibility": "both",
+      "badge": "",
+      "group": "group:section-218-218",
+      "indent": 1,
+      "isGroup": false
+    },
+    "/maintenance": {
+      "label": "maintenance",
+      "visibility": "both",
+      "badge": "",
+      "group": "group:section-218-218",
+      "indent": 1,
+      "isGroup": false
+    },
+    "/assets": {
+      "label": "assets",
+      "visibility": "both",
+      "badge": "",
+      "group": "group:section-218-218",
+      "indent": 1,
+      "isGroup": false
+    },
+    "group:section-609-609": {
+      "label": "Test Pages",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": true,
+      "defaultOpen": false
+    },
+    "/test3": {
+      "label": "test3",
+      "visibility": "both",
+      "badge": "",
+      "group": "group:section-609-609",
+      "indent": 1,
+      "isGroup": false
+    },
+    "/test4": {
+      "label": "test4",
+      "visibility": "both",
+      "badge": "",
+      "group": "group:section-609-609",
+      "indent": 1,
+      "isGroup": false
+    },
+    "/test2": {
+      "label": "test2",
+      "visibility": "both",
+      "badge": "",
+      "group": "group:section-609-609",
+      "indent": 1,
+      "isGroup": false
+    },
+    "group:section-521-521": {
+      "label": "Other Links",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": true,
+      "defaultOpen": false
+    },
+    "/disclaimer": {
+      "label": "disclaimer",
+      "visibility": "both",
+      "badge": "",
+      "group": "group:section-521-521",
+      "indent": 1,
+      "isGroup": false
+    },
+    "/privacy-notice": {
+      "label": "privacy-notice",
+      "visibility": "both",
+      "badge": "",
+      "group": "group:section-521-521",
+      "indent": 1,
+      "isGroup": false
+    }
+  },
+  "theme": {
+    "brandPrimary": "#0f766e",
+    "brandPrimaryHover": "#0d5e58",
+    "brandPrimaryLight": "#eaf8f0",
+    "brandPrimaryBorder": "#bbf7d0",
+    "brandNavy": "#0d2847",
+    "brandNavySubtle": "#eaf0f6",
+    "accentBlue": "#c56002",
+    "borderFocus": "#009b4d",
+    "bgPage": "#f8fafc",
+    "bgSurface": "#ffffff",
+    "bgSubtle": "#f1f5f9",
+    "borderDefault": "#e2e8f0",
+    "textMain": "#0f172a",
+    "textMuted": "#64748b",
+    "stateSuccess": "#16a34a",
+    "stateWarning": "#d97706",
+    "stateDanger": "#dc2626",
+    "stateInfo": "#0284c7",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "fontHeading": "inherit",
+    "fontMono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    "fontBase": "14px",
+    "lineHeightBase": "1.5",
+    "letterSpacingHeading": "-0.02em",
+    "radiusMd": "8px",
+    "radiusLg": "12px",
+    "shadowStyle": "subtle",
+    "density": "standard"
+  }
+}

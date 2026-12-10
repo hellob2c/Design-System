@@ -1,0 +1,326 @@
+{
+  "id": "PRJ-1008",
+  "name": "SocialStack",
+  "slug": "socialstack",
+  "description": "SocialStack is a multi-client social-media management platform for agencies and growing brands. It helps teams manage clients, brand kits, creatives, approvals, publishing schedules, social-media performance, and campaign reporting from one workspace.",
+  "owner": "HelloB2C",
+  "architecture": "hybrid",
+  "router": "App Router",
+  "status": "Active",
+  "version": "0.1.0",
+  "complianceScore": 95,
+  "headerTemplate": "frosted-enterprise",
+  "footerTemplate": "enterprise-columns",
+  "sidebarTemplate": "classic-card",
+  "rightSidebarTemplate": "none",
+  "sidebarPosition": "left",
+  "brandingEnabled": true,
+  "sections": [],
+  "routeSections": {},
+  "routeLayouts": {
+    "/": {
+      "sidebarTemplate": "none"
+    },
+    "/pricing": {
+      "sidebarTemplate": "none"
+    },
+    "/contact": {
+      "sidebarTemplate": "none"
+    },
+    "/login": {
+      "sidebarTemplate": "none"
+    },
+    "/dashboard": {
+      "sidebarTemplate": "classic-card"
+    },
+    "/clients": {
+      "sidebarTemplate": "classic-card"
+    },
+    "/content-library": {
+      "sidebarTemplate": "classic-card"
+    },
+    "/content-calendar": {
+      "sidebarTemplate": "classic-card"
+    },
+    "/approvals": {
+      "sidebarTemplate": "classic-card"
+    },
+    "/publishing-queue": {
+      "sidebarTemplate": "classic-card"
+    },
+    "/analytics": {
+      "sidebarTemplate": "classic-card"
+    },
+    "/analytics/reports": {
+      "sidebarTemplate": "classic-card"
+    },
+    "/team": {
+      "sidebarTemplate": "classic-card"
+    },
+    "/settings": {
+      "sidebarTemplate": "classic-card"
+    },
+    "/settings/billing": {
+      "sidebarTemplate": "classic-card"
+    }
+  },
+  "components": [
+    "@enterprise/ds-ui"
+  ],
+  "routes": [
+    "/dashboard",
+    "/clients",
+    "/content-library",
+    "/content-calendar",
+    "/approvals",
+    "/publishing-queue",
+    "/analytics",
+    "/analytics/reports",
+    "/",
+    "/pricing",
+    "/contact",
+    "/login"
+  ],
+  "menuMeta": {
+    "__order": [
+      "group:public-693",
+      "group:overview-693",
+      "/dashboard",
+      "group:clients---brands-693",
+      "/clients",
+      "group:content---production-693",
+      "/content-library",
+      "/content-calendar",
+      "group:publishing---approvals-693",
+      "/approvals",
+      "/publishing-queue",
+      "group:insights-693",
+      "/analytics",
+      "/analytics/reports",
+      "group:administration-693",
+      "group:public-255",
+      "/",
+      "/pricing",
+      "/contact",
+      "/login"
+    ],
+    "group:public-693": {
+      "label": "Frontend",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": true,
+      "defaultOpen": false
+    },
+    "group:overview-693": {
+      "label": "Overview",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": true,
+      "defaultOpen": true
+    },
+    "/dashboard": {
+      "label": "Dashboard",
+      "visibility": "all",
+      "header": true,
+      "footer": true,
+      "sidebar": true,
+      "badge": "",
+      "group": "group:overview-693",
+      "indent": 1,
+      "isGroup": false
+    },
+    "group:clients---brands-693": {
+      "label": "Clients & Brands",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": true,
+      "defaultOpen": true
+    },
+    "/clients": {
+      "label": "Clients",
+      "visibility": "all",
+      "header": true,
+      "footer": false,
+      "sidebar": true,
+      "badge": "",
+      "group": "group:clients---brands-693",
+      "indent": 1,
+      "isGroup": false
+    },
+    "group:content---production-693": {
+      "label": "Content & Production",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": true,
+      "defaultOpen": false
+    },
+    "/content-library": {
+      "label": "Content Library",
+      "visibility": "all",
+      "badge": "",
+      "group": "group:content---production-693",
+      "indent": 1,
+      "isGroup": false
+    },
+    "/content-calendar": {
+      "label": "Content Calendar",
+      "visibility": "all",
+      "badge": "",
+      "group": "group:content---production-693",
+      "indent": 1,
+      "isGroup": false
+    },
+    "group:publishing---approvals-693": {
+      "label": "Publishing & Approvals",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": true,
+      "defaultOpen": false
+    },
+    "/approvals": {
+      "label": "Approvals",
+      "visibility": "all",
+      "badge": "New",
+      "group": "group:publishing---approvals-693",
+      "indent": 1,
+      "isGroup": false
+    },
+    "/publishing-queue": {
+      "label": "Publishing Queue",
+      "visibility": "all",
+      "badge": "",
+      "group": "group:publishing---approvals-693",
+      "indent": 1,
+      "isGroup": false
+    },
+    "group:insights-693": {
+      "label": "Insights",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": true,
+      "defaultOpen": false
+    },
+    "/analytics": {
+      "label": "Analytics",
+      "visibility": "all",
+      "badge": "",
+      "group": "group:insights-693",
+      "indent": 1,
+      "isGroup": false
+    },
+    "/analytics/reports": {
+      "label": "Monthly Reports",
+      "visibility": "all",
+      "badge": "",
+      "group": "group:insights-693",
+      "indent": 1,
+      "isGroup": false
+    },
+    "group:administration-693": {
+      "label": "Administration",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": true,
+      "defaultOpen": false
+    },
+    "group:public-255": {
+      "label": "Public",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": true,
+      "defaultOpen": false
+    },
+    "/": {
+      "label": "Home",
+      "visibility": "header",
+      "header": true,
+      "footer": true,
+      "sidebar": false,
+      "badge": "",
+      "group": "group:public-255",
+      "indent": 1,
+      "isGroup": false
+    },
+    "/pricing": {
+      "label": "Pricing",
+      "visibility": "header",
+      "header": true,
+      "footer": true,
+      "sidebar": false,
+      "badge": "",
+      "group": "group:public-255",
+      "indent": 1,
+      "isGroup": false
+    },
+    "/contact": {
+      "label": "Contact",
+      "visibility": "header",
+      "header": true,
+      "footer": true,
+      "sidebar": false,
+      "badge": "",
+      "group": "group:public-255",
+      "indent": 1,
+      "isGroup": false
+    },
+    "/login": {
+      "label": "Sign In",
+      "visibility": "header",
+      "header": true,
+      "footer": true,
+      "sidebar": false,
+      "badge": "",
+      "group": "group:public-255",
+      "indent": 1,
+      "isGroup": false
+    }
+  },
+  "logoUrl": "",
+  "faviconUrl": "",
+  "punchline": "",
+  "businessType": "",
+  "domain": "",
+  "contact": {},
+  "theme": {
+    "brandPrimary": "#0050d1",
+    "brandPrimaryHover": "#0050d1",
+    "brandPrimaryLight": "#eaf8f0",
+    "brandPrimaryBorder": "#bbf7d0",
+    "brandNavy": "#0d2847",
+    "brandNavySubtle": "#eaf0f6",
+    "accentBlue": "#2563eb",
+    "borderFocus": "#009b4d",
+    "bgPage": "#f8fafc",
+    "bgSurface": "#ffffff",
+    "bgSubtle": "#f1f5f9",
+    "borderDefault": "#e2e8f0",
+    "textMain": "#0f172a",
+    "textMuted": "#64748b",
+    "stateSuccess": "#16a34a",
+    "stateWarning": "#d97706",
+    "stateDanger": "#dc2626",
+    "stateInfo": "#0284c7",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "fontBase": "14px",
+    "radiusMd": "8px",
+    "radiusLg": "12px",
+    "shadowStyle": "subtle",
+    "density": "standard"
+  }
+}

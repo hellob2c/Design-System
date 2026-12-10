@@ -1,0 +1,13 @@
+.card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+}
+.top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+.fileName { color: #e5e7eb; font-weight: 500; font-family: monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 65%; }
+.speed { color: #34d399; font-weight: 600; font-family: monospace; }
+.track { height: 6px; background: #1f2937; border-radius: 3px; overflow: hidden; margin-bottom: 6px; }
+.fill { height: 100%; background: #10b981; border-radius: 3px; }
+.footer { display: flex; justify-content: space-between; font-size: 10px; color: #9ca3af; }

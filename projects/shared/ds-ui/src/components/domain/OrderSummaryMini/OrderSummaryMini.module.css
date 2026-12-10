@@ -1,0 +1,9 @@
+.card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.75rem 1rem; background: #f8fafc; display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
+.head { display: flex; justify-content: space-between; align-items: center; }
+.id { font-size: 0.8rem; font-weight: 700; color: #1e293b; font-family: monospace; }
+.badge { font-size: 0.7rem; background: #e2e8f0; padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: 600; }
+.body { display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; }
+.col { display: flex; flex-direction: column; }
+.lbl { font-size: 0.65rem; color: #64748b; text-transform: uppercase; }
+.val { font-size: 0.85rem; font-weight: 700; color: #0f172a; font-family: monospace; }
+.amt { font-size: 0.85rem; font-weight: 700; color: #f47920; font-family: monospace; }

@@ -1,0 +1,31 @@
+.box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.title { font-weight: 600; color: #0f172a; }
+.tag { font-family: monospace; color: #64748b; font-size: 10px; }
+.jobList { display: flex; flex-direction: column; gap: 4px; }
+.jobRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+}
+.left { display: flex; align-items: center; gap: 6px; }
+.check { color: #10b981; font-weight: 700; }
+.name { color: #0f172a; font-family: monospace; }
+.time { color: #475569; font-family: monospace; }

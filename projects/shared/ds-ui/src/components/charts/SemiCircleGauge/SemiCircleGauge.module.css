@@ -1,0 +1,5 @@
+.wrapper { display: inline-flex; flex-direction: column; align-items: center; width: 100px; }
+.dial { position: relative; width: 80px; height: 40px; border-top-left-radius: 80px; border-top-right-radius: 80px; background: #f3f4f6; border: 6px solid #e5e7eb; border-bottom: none; overflow: hidden; display: flex; justify-content: center; }
+.needle { position: absolute; bottom: 0; width: 3px; height: 32px; background: #f47920; transform-origin: bottom center; transition: transform 0.3s; }
+.val { font-size: 1rem; font-weight: 700; color: #111827; font-family: monospace; margin-top: 4px; }
+.label { font-size: 0.7rem; color: #6b7280; }

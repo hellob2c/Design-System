@@ -1,0 +1,37 @@
+.wrap {
+  position: relative;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 14px 16px 14px 28px;
+  color: #f8fafc;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+.beamTrack {
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: #1e293b;
+}
+.beamHead {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  width: 2px;
+  height: 30px;
+  background: linear-gradient(180deg, transparent, #38bdf8);
+  box-shadow: 0 0 8px #38bdf8;
+  animation: traceDown 2.5s infinite ease-in-out;
+}
+@keyframes traceDown {
+  0% { top: 0%; opacity: 0; }
+  50% { opacity: 1; }
+  100% { top: 80%; opacity: 0; }
+}
+.body { position: relative; z-index: 2; }
+.header { font-size: 13px; font-weight: 700; color: #f1f5f9; margin-bottom: 4px; }
+.text { font-size: 11px; color: #94a3b8; margin: 0; line-height: 1.4; }

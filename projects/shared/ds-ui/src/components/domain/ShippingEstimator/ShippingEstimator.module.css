@@ -1,0 +1,6 @@
+.box { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.65rem 0.85rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; font-size: 0.775rem; width: 100%; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.lbl { color: #64748b; }
+.route { color: #0f172a; font-weight: 600; }
+.rate { color: #f47920; font-weight: 700; font-family: monospace; }
+.eta { color: #10b981; font-weight: 600; }

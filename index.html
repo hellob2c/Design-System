@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Design System — Overview</title>
+  <link rel="stylesheet" href="./tokens/reset.css" />
+  <link rel="stylesheet" href="./tokens/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="overview" class="bg-[#f4f7fb] text-[var(--ds-text-main)] min-h-screen antialiased">
+
+  <div id="dsHeaderMount"></div>
+
+  <main class="flex-1 min-w-0 max-w-[1520px] w-full mx-auto px-4 sm:px-5 py-3 space-y-3">
+
+    <!-- Hero Banner -->
+    <section class="ds-hero-banner p-6 sm:p-8 lg:px-10 lg:py-8 text-white">
+      <div class="ds-hero-grid"></div>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-1 rounded-full bg-[#10b981]"></span>
+            <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-slate-300">Enterprise Design System</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
+            Universal Enterprise Design System
+          </h1>
+
+          <p class="text-slate-300 text-sm sm:text-[15px] leading-relaxed max-w-xl">
+            A unified, governed, and scalable design system for consistent, accessible, and high-quality experiences across all enterprise products.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-300 pt-1">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              v3.4.0
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
+              7 Phases
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h18"/></svg>
+              12 Products
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              4.8k+ Active Users
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="./projects.html?new=1" class="ds-btn ds-btn-primary ds-btn-lg shadow-lg shadow-emerald-950/30">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Create Next.js Project →
+            </a>
+            <a href="./projects.html" class="ds-btn ds-btn-lg bg-white/5 hover:bg-white/15 text-white border border-white/25">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              Manage Projects
+            </a>
+          </div>
+        </div>
+
+        <!-- Isometric Architecture Stack -->
+        <div class="lg:col-span-5 flex items-center justify-center">
+          <div class="relative w-full max-w-[440px] py-3">
+            <svg class="hidden sm:block absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 440 200" fill="none">
+              <path d="M115 36 H165 L188 76" stroke="#38bdf8" stroke-width="1.3"/>
+              <path d="M105 100 H175" stroke="#34d399" stroke-width="1.3"/>
+              <path d="M115 164 H165 L188 124" stroke="#60a5fa" stroke-width="1.3"/>
+              <path d="M325 36 H275 L252 76" stroke="#34d399" stroke-width="1.3"/>
+              <path d="M335 100 H265" stroke="#38bdf8" stroke-width="1.3"/>
+              <path d="M325 164 H275 L252 124" stroke="#60a5fa" stroke-width="1.3"/>
+            </svg>
+
+            <div class="relative z-10 grid grid-cols-3 items-center gap-2 sm:gap-4">
+              <div class="flex flex-col gap-5 items-start">
+                <a href="./components.html" class="ds-arch-node">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>
+                  Components
+                </a>
+                <a href="./tokens.html" class="ds-arch-node">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                  Tokens
+                </a>
+                <a href="./adoption.html" class="ds-arch-node">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                  Patterns
+                </a>
+              </div>
+
+              <div class="flex flex-col items-center justify-center">
+                <div class="ds-iso-stack" title="Universal Design System Core">
+                  <div class="ds-iso-layer ds-iso-layer-bottom"></div>
+                  <div class="ds-iso-layer ds-iso-layer-mid"></div>
+                  <div class="ds-iso-layer ds-iso-layer-top"></div>
+                  <span class="ds-iso-label">DS</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-5 items-end">
+                <a href="./governance.html" class="ds-arch-node">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Accessibility
+                </a>
+                <a href="./governance.html" class="ds-arch-node">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  Standards
+                </a>
+                <a href="./governance.html#api-explorer" class="ds-arch-node">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  Governance
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Sparkline KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" id="overviewKpiGrid"></section>
+
+    <!-- 7-Phase Architecture Blueprint -->
+    <section class="ds-card p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-5 border-b border-slate-100">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-slate-100 text-[var(--ds-brand-navy)] flex items-center justify-center shrink-0 mt-0.5">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-[var(--ds-brand-navy)]">7-Phase Architecture Blueprint</h2>
+            <p class="text-xs text-slate-500">A complete, production-ready design system from foundation to scale.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
+            <span>Progress</span>
+            <div id="roadmapSegments" class="flex items-center gap-1"></div>
+            <span class="font-bold text-[var(--ds-brand-navy)]">7 of 7</span>
+          </div>
+          <a href="./governance.html" class="ds-btn ds-btn-primary ds-btn-sm">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Run Quality Gate
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" id="roadmapCards"></div>
+    </section>
+
+  </main>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/overview.js"></script>
+</body>
+</html>

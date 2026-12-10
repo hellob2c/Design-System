@@ -1,0 +1,24 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.helix {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 24px;
+}
+.rung {
+  width: 4px;
+  height: 20px;
+  background: linear-gradient(180deg, #38bdf8, #ec4899);
+  border-radius: 2px;
+  animation: helixTwist 1.2s infinite ease-in-out alternate;
+}
+@keyframes helixTwist {
+  0% { transform: scaleY(0.2); opacity: 0.3; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+.text { font-size: 11px; color: #cbd5e1; font-weight: 500; }

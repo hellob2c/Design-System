@@ -1,0 +1,28 @@
+.tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid #27272a;
+  padding-bottom: 2px;
+  width: 100%;
+}
+.tab, .activeTab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #71717a;
+  border-radius: 6px;
+}
+.activeTab { color: #38bdf8; background: #18181b; font-weight: 600; }
+.badge {
+  background: #0284c7;
+  color: #fff;
+  border-radius: 12px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 600;
+}

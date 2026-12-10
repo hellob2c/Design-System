@@ -1,0 +1,49 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.neutral {
+  background: #f1f5f9;
+  color: #475569;
+}
+.neutral .dot { background: #94a3b8; }
+
+.success {
+  background: #ecfdf5;
+  color: #065f46;
+}
+.success .dot { background: #10b981; }
+
+.warning {
+  background: #fffbeb;
+  color: #92400e;
+}
+.warning .dot { background: #f59e0b; }
+
+.error {
+  background: #fef2f2;
+  color: #991b1b;
+}
+.error .dot { background: #ef4444; }
+
+.info {
+  background: #eff6ff;
+  color: #1e40af;
+}
+.info .dot { background: #3b82f6; }

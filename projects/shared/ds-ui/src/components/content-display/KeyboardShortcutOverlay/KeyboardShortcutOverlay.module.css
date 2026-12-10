@@ -1,0 +1,21 @@
+.box {
+  background: #09090b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+}
+.title { font-size: 12px; font-weight: 600; color: #a1a1aa; margin-bottom: 8px; }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+.action { color: #e4e4e7; }
+.keys { display: flex; gap: 4px; }
+.kbd {
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  color: #fafafa;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 10px;
+}

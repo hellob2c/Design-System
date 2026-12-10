@@ -1,0 +1,27 @@
+.circleWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svg {
+  transform: rotate(-90deg);
+}
+
+.background {
+  stroke: #e5e7eb;
+}
+
+.progress {
+  stroke: var(--color-brand-primary, #f47920);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.label {
+  position: absolute;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-primary, #111827);
+}

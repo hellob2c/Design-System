@@ -1,0 +1,8 @@
+.wrap { display: flex; width: 100%; margin: 0.2rem 0; }
+.sender { justify-content: flex-end; }
+.receiver { justify-content: flex-start; }
+.bubble { max-width: 80%; padding: 0.5rem 0.75rem; border-radius: 8px; display: flex; flex-direction: column; gap: 0.15rem; }
+.sender .bubble { background: #f47920; color: #ffffff; border-bottom-right-radius: 2px; }
+.receiver .bubble { background: #f1f5f9; color: #0f172a; border-bottom-left-radius: 2px; }
+.text { margin: 0; font-size: 0.8rem; }
+.time { font-size: 0.65rem; opacity: 0.8; align-self: flex-end; font-family: monospace; }

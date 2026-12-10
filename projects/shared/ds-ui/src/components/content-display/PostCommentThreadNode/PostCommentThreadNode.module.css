@@ -1,0 +1,14 @@
+.node {
+  border-left: 2px solid #3b82f6;
+  background: #18181b;
+  padding: 8px 10px;
+  border-radius: 0 8px 8px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.head { display: flex; align-items: center; gap: 6px; font-size: 10px; }
+.author { font-weight: 700; color: #f4f4f5; }
+.badge { background: #1e3a8a; color: #93c5fd; font-size: 8px; font-weight: 800; padding: 1px 4px; border-radius: 3px; }
+.time { color: #71717a; }
+.collapse { background: transparent; border: none; color: #64748b; font-size: 9px; cursor: pointer; margin-left: auto; }
+.text { font-size: 11px; color: #cbd5e1; margin: 4px 0 0 0; line-height: 1.4; }

@@ -1,0 +1,35 @@
+.wrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+.btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #2563eb;
+  border: none;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 0 12px #2563eb;
+}
+.wave1, .wave2 {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.4);
+  animation: playPulse 2s infinite;
+}
+.wave2 { animation-delay: 1s; }
+@keyframes playPulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2); opacity: 0; }
+}

@@ -1,0 +1,2 @@
+.time { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: #6b7280; }
+.liveDot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; }

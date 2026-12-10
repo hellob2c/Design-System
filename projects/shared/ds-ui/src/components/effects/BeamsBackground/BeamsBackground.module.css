@@ -1,0 +1,42 @@
+.box {
+  position: relative;
+  background: #09090b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  height: 80px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fafafa;
+  font-size: 11px;
+  font-weight: 600;
+  width: 100%;
+  box-sizing: border-box;
+}
+.beamA, .beamB {
+  position: absolute;
+  width: 150%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+  box-shadow: 0 0 10px #38bdf8;
+}
+.beamA {
+  transform: rotate(-25deg);
+  animation: sweepA 4s infinite linear;
+}
+.beamB {
+  transform: rotate(35deg);
+  animation: sweepB 5s infinite linear;
+}
+@keyframes sweepA {
+  0% { transform: translateY(-40px) rotate(-25deg); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(40px) rotate(-25deg); opacity: 0; }
+}
+@keyframes sweepB {
+  0% { transform: translateY(40px) rotate(35deg); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-40px) rotate(35deg); opacity: 0; }
+}
+.title { position: relative; z-index: 2; }

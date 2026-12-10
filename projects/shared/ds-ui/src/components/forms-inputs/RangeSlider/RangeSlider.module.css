@@ -1,0 +1,6 @@
+.wrapper { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
+.header { display: flex; justify-content: space-between; font-size: 0.8rem; }
+.label { font-weight: 500; color: #4b5563; }
+.values { font-weight: 700; color: #111827; font-family: monospace; }
+.sliderRow { display: flex; flex-direction: column; gap: 0.35rem; }
+.rangeInput { width: 100%; accent-color: #f47920; cursor: pointer; }

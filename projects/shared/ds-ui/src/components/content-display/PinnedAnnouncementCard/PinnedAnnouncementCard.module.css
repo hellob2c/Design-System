@@ -1,0 +1,14 @@
+.card {
+  background: #1e1b4b;
+  border: 1px solid #4338ca;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #e0e7ff;
+  width: 100%;
+  box-sizing: border-box;
+}
+.top { display: flex; justify-content: space-between; font-size: 9px; font-weight: 700; margin-bottom: 4px; }
+.pin { color: #facc15; letter-spacing: 0.5px; }
+.time { color: #a5b4fc; }
+.title { font-size: 12px; font-weight: 700; color: #fff; margin: 0 0 4px 0; }
+.desc { font-size: 11px; color: #c7d2fe; line-height: 1.4; margin: 0; }

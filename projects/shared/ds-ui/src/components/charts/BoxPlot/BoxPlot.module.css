@@ -1,0 +1,63 @@
+.wrapper {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+}
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  display: block;
+  margin-bottom: 8px;
+}
+.plotArea {
+  position: relative;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  margin: 4px 10px;
+}
+.whiskerLine {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: #94a3b8;
+}
+.whiskerMin {
+  position: absolute;
+  left: 10%;
+  height: 14px;
+  width: 2px;
+  background: #64748b;
+}
+.whiskerMax {
+  position: absolute;
+  right: 10%;
+  height: 14px;
+  width: 2px;
+  background: #64748b;
+}
+.box {
+  position: absolute;
+  height: 24px;
+  background: #fed7aa;
+  border: 1px solid #f97316;
+  border-radius: 3px;
+}
+.medianLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ea580c;
+}
+.statsRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #64748b;
+  margin-top: 6px;
+}

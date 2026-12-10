@@ -1,0 +1,40 @@
+.box {
+  background: #1c1917;
+  border: 1px solid #292524;
+  border-radius: 12px;
+  padding: 14px;
+  width: 100%;
+}
+.title { font-size: 13px; font-weight: 600; color: #fb923c; margin-bottom: 8px; }
+.list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.row {
+  display: flex;
+  background: #292524;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 11px;
+}
+.k { color: #fdba74; font-weight: 600; margin-right: 6px; }
+.v { color: #a8a29e; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.addForm { display: flex; gap: 6px; }
+.addForm input {
+  background: #0c0a09;
+  border: 1px solid #44403c;
+  color: #fff;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 11px;
+  font-family: monospace;
+  flex: 1;
+}
+.addForm button {
+  background: #f97316;
+  border: none;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  font-weight: 600;
+}

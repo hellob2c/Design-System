@@ -1,0 +1,4 @@
+.badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.6rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff; font-size: 0.75rem; color: #334155; }
+.icon { font-size: 0.85rem; }
+.text { font-weight: 600; }
+.sub { font-family: monospace; color: #94a3b8; }

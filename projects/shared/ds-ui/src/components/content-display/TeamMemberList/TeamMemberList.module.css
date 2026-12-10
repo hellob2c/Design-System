@@ -1,0 +1,7 @@
+.list { display: flex; flex-direction: column; gap: 0.35rem; width: 100%; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.5rem; background: #ffffff; }
+.row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; padding: 0.2rem 0.4rem; }
+.dot { width: 6px; height: 6px; border-radius: 50%; }
+.active { background: #10b981; }
+.break { background: #f59e0b; }
+.name { font-weight: 600; color: #111827; flex: 1; }
+.duty { color: #6b7280; font-size: 0.725rem; }

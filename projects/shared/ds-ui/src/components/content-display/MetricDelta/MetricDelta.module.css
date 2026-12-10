@@ -1,0 +1,5 @@
+.wrapper { display: inline-flex; align-items: baseline; gap: 0.5rem; }
+.curr { font-size: 1.25rem; font-weight: 700; color: #111827; font-family: monospace; }
+.badge { font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.35rem; border-radius: 4px; }
+.up { background: #ecfdf5; color: #059669; }
+.down { background: #fef2f2; color: #dc2626; }

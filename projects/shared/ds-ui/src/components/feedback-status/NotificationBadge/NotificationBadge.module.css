@@ -1,0 +1,36 @@
+.badgeWrapper {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+  transform-origin: 100% 0%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background-color: var(--color-brand-primary, var(--tm-warning, #f47920));
+  color: var(--tm-surface, #ffffff);
+  border: 2px solid var(--tm-surface, #ffffff);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.dot {
+  min-width: 9px;
+  width: 9px;
+  height: 9px;
+  padding: 0;
+}
+

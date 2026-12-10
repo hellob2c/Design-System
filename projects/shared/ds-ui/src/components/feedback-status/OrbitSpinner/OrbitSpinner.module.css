@@ -1,0 +1,56 @@
+.wrap {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+.core {
+  width: 8px;
+  height: 8px;
+  background: #38bdf8;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #38bdf8;
+}
+.orbitOuter, .orbitInner {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(56, 189, 248, 0.3);
+}
+.orbitOuter {
+  width: 44px;
+  height: 44px;
+  animation: spinOrbit 3s linear infinite;
+}
+.orbitInner {
+  width: 26px;
+  height: 26px;
+  animation: spinOrbit 1.8s linear infinite reverse;
+}
+.electronOuter {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  background: #0284c7;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #38bdf8;
+}
+.electronInner {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 5px;
+  height: 5px;
+  background: #ec4899;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #ec4899;
+}
+@keyframes spinOrbit {
+  to { transform: rotate(360deg); }
+}

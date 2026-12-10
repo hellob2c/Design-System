@@ -1,0 +1,323 @@
+{
+  "id": "PRJ-1006",
+  "name": "HelloB2C",
+  "slug": "hellob2c",
+  "description": "Enterprise React + Next.js application powered by Design System tokens.",
+  "owner": "HelloB2C",
+  "architecture": "hybrid",
+  "router": "App Router",
+  "status": "Active",
+  "version": "0.1.0",
+  "complianceScore": 95,
+  "headerTemplate": "frosted-enterprise",
+  "footerTemplate": "minimal-single-bar",
+  "sidebarTemplate": "none",
+  "rightSidebarTemplate": "none",
+  "sidebarPosition": "left",
+  "brandingEnabled": true,
+  "sections": [
+    {
+      "type": "hero",
+      "variant": "centered-gradient",
+      "props": {
+        "badge": "DESIGN • DIGITAL • BUSINESS",
+        "title": "Digital Products & Systems Built to Move Businesses Forward.",
+        "subtitle": "One connected partner from brand identity and UI/UX to frontend execution.",
+        "primaryCta": "Explore Services",
+        "secondaryCta": "Build Your Solution"
+      }
+    },
+    {
+      "type": "stats",
+      "variant": "cards",
+      "props": {
+        "items": [
+          {
+            "label": "Active Projects",
+            "value": "24"
+          },
+          {
+            "label": "In Review",
+            "value": "08"
+          },
+          {
+            "label": "Delivery Rate",
+            "value": "92%"
+          },
+          {
+            "label": "Process Steps",
+            "value": "7"
+          }
+        ]
+      }
+    },
+    {
+      "type": "features",
+      "variant": "bento-grid",
+      "props": {
+        "title": "Specialist Capabilities",
+        "subtitle": "Design, technology, and business understanding together.",
+        "items": [
+          {
+            "title": "Brand Communication"
+          },
+          {
+            "title": "UI/UX & Product Design"
+          },
+          {
+            "title": "Frontend Engineering"
+          }
+        ]
+      }
+    }
+  ],
+  "routeSections": {
+    "/right-sidebar": [],
+    "/infraflow": [],
+    "/": [
+      {
+        "type": "hero",
+        "variant": "centered-gradient",
+        "props": {
+          "badge": "YOUR PARTNER IN DESIGN & DIGITAL BUSINESS",
+          "title": "Design, digital products and productivity systems. Built to move businesses forward.",
+          "subtitle": "From brand communication and UI/UX to frontend execution, CRM systems and practical business tools. One connected partner, from first idea to everyday operations.",
+          "primaryCta": "Explore Services",
+          "secondaryCta": "Build Your Solution"
+        }
+      },
+      {
+        "type": "stats",
+        "variant": "cards",
+        "props": {
+          "items": [
+            {
+              "label": "Active Projects (Operations)",
+              "value": "24"
+            },
+            {
+              "label": "In Review",
+              "value": "08"
+            },
+            {
+              "label": "Project Delivery Rate",
+              "value": "92%"
+            },
+            {
+              "label": "Brief to Impact Process",
+              "value": "7 Steps"
+            }
+          ]
+        }
+      },
+      {
+        "type": "features",
+        "variant": "bento-grid",
+        "props": {
+          "title": "What we do — Specialist capabilities. One connected approach.",
+          "subtitle": "We bring design, technology and business understanding together—so every investment has a clear purpose.",
+          "items": [
+            {
+              "title": "01 · Graphic Design & Brand Communication"
+            },
+            {
+              "title": "02 · UI/UX & Product Design"
+            },
+            {
+              "title": "03 · Frontend Website & Application Design"
+            },
+            {
+              "title": "04 · CRM, Dashboards & Design Systems"
+            },
+            {
+              "title": "05 · Digital Products, Templates & Resources"
+            },
+            {
+              "title": "06 · Productivity, Learning & Business Enablement"
+            }
+          ]
+        }
+      },
+      {
+        "type": "features",
+        "variant": "bento-grid",
+        "props": {
+          "title": "A confident starting point — Clear scope. Considered packages.",
+          "subtitle": "Scoped services, editable digital resources, and free productivity calculators.",
+          "items": [
+            {
+              "title": "Brand Communication Starter · ₹24,900"
+            },
+            {
+              "title": "Product UX Sprint · ₹65,000"
+            },
+            {
+              "title": "Digital Toolkits & UI Kits · ₹1,299 – ₹2,499"
+            }
+          ]
+        }
+      },
+      {
+        "type": "testimonials",
+        "variant": "grid-cards",
+        "props": {
+          "title": "From brief to business impact — A clear process. No loose ends.",
+          "subtitle": "Designed for enterprise. Built around your business: Strategy → Execution → Enablement."
+        }
+      }
+    ],
+    "/about-us": [],
+    "/left-sidebar": [],
+    "/test2": []
+  },
+  "routeLayouts": {
+    "/left-sidebar": {
+      "sidebarTemplate": "dark-rail",
+      "rightSidebarTemplate": "none"
+    },
+    "/right-sidebar": {
+      "sidebarTemplate": "none",
+      "rightSidebarTemplate": "classic-card"
+    },
+    "/": {
+      "rightSidebarTemplate": "none",
+      "sidebarTemplate": "none"
+    },
+    "/infraflow": {
+      "rightSidebarTemplate": "none",
+      "sidebarTemplate": "navy-brand-panel"
+    },
+    "/about-us": {
+      "sidebarTemplate": "none",
+      "rightSidebarTemplate": "classic-card"
+    },
+    "/test2": {
+      "sidebarTemplate": "dark-rail"
+    }
+  },
+  "components": [
+    "@enterprise/ds-ui"
+  ],
+  "routes": [
+    "/",
+    "/about-us",
+    "/test2",
+    "/right-sidebar",
+    "/left-sidebar",
+    "/infraflow"
+  ],
+  "menuMeta": {
+    "__order": [
+      "/",
+      "/about-us",
+      "/test2",
+      "group:section-860-860",
+      "/right-sidebar",
+      "/left-sidebar",
+      "group:section-756-756",
+      "/infraflow"
+    ],
+    "/": {
+      "label": "Home",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": false
+    },
+    "/about-us": {
+      "label": "about us",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": false
+    },
+    "/test2": {
+      "label": "test2",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": false
+    },
+    "group:section-860-860": {
+      "label": "Layouts",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": true,
+      "defaultOpen": false
+    },
+    "/right-sidebar": {
+      "label": "right sidebar",
+      "visibility": "both",
+      "badge": "",
+      "group": "group:section-860-860",
+      "indent": 1,
+      "isGroup": false
+    },
+    "/left-sidebar": {
+      "label": "Left Sidebar",
+      "visibility": "both",
+      "badge": "",
+      "group": "group:section-860-860",
+      "indent": 1,
+      "isGroup": false
+    },
+    "group:section-756-756": {
+      "label": "Settings",
+      "visibility": "both",
+      "badge": "",
+      "group": "",
+      "indent": 0,
+      "isGroup": true,
+      "defaultOpen": false
+    },
+    "/infraflow": {
+      "label": "infraflow",
+      "visibility": "both",
+      "badge": "",
+      "group": "group:section-756-756",
+      "indent": 1,
+      "isGroup": false
+    }
+  },
+  "logoUrl": "",
+  "faviconUrl": "",
+  "punchline": "",
+  "businessType": "",
+  "domain": "",
+  "contact": {},
+  "theme": {
+    "brandPrimary": "#c10101",
+    "brandPrimaryHover": "#9a0101",
+    "brandPrimaryLight": "#f9e6e6",
+    "brandPrimaryBorder": "#e9a6a6",
+    "brandNavy": "#0d2847",
+    "brandNavySubtle": "#eaf0f6",
+    "accentBlue": "#2563eb",
+    "borderFocus": "#c10101",
+    "bgPage": "#f8fafc",
+    "bgSurface": "#ffffff",
+    "bgSubtle": "#f1f5f9",
+    "borderDefault": "#e2e8f0",
+    "textMain": "#0f172a",
+    "textMuted": "#64748b",
+    "stateSuccess": "#16a34a",
+    "stateWarning": "#d97706",
+    "stateDanger": "#dc2626",
+    "stateInfo": "#0284c7",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "fontHeading": "inherit",
+    "fontMono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    "fontBase": "14px",
+    "lineHeightBase": "1.5",
+    "letterSpacingHeading": "-0.02em",
+    "radiusMd": "8px",
+    "radiusLg": "12px",
+    "shadowStyle": "subtle",
+    "density": "standard"
+  }
+}

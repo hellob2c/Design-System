@@ -1,0 +1,18 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 8px);
+  gap: 6px;
+  width: fit-content;
+  margin: 0 auto;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #3b82f6;
+  border-radius: 50%;
+  animation: dotScale 1.2s infinite ease-in-out;
+}
+@keyframes dotScale {
+  0%, 100% { transform: scale(0.4); opacity: 0.3; }
+  50% { transform: scale(1.2); opacity: 1; background: #38bdf8; }
+}

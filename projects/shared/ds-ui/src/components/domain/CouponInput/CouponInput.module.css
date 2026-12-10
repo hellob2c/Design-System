@@ -1,0 +1,5 @@
+.wrapper { display: flex; border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden; background: #ffffff; }
+.wrapper:focus-within { border-color: #f47920; }
+.input { flex: 1; border: none; padding: 0.45rem 0.65rem; font-size: 0.8rem; font-family: monospace; font-weight: 600; outline: none; }
+.btn { background: #f3f4f6; border: none; border-left: 1px solid #e5e7eb; padding: 0 0.75rem; font-size: 0.75rem; font-weight: 700; color: #374151; cursor: pointer; }
+.btn:hover { background: #f47920; color: #ffffff; }

@@ -1,0 +1,42 @@
+.ribbon {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  border-radius: 4px 0 0 4px;
+}
+
+.ribbon::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 0;
+  bottom: 0;
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+}
+
+.primary {
+  background: var(--color-brand-primary, #f47920);
+}
+.primary::after {
+  border-left: 8px solid var(--color-brand-primary, #f47920);
+}
+
+.secondary {
+  background: #3b82f6;
+}
+.secondary::after {
+  border-left: 8px solid #3b82f6;
+}
+
+.steel {
+  background: #1f2937;
+}
+.steel::after {
+  border-left: 8px solid #1f2937;
+}

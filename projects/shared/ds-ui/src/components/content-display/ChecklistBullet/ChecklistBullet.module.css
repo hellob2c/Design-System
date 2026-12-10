@@ -1,0 +1,5 @@
+.list { display: flex; flex-direction: column; gap: 0.4rem; width: 100%; }
+.item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.825rem; color: #374151; cursor: pointer; }
+.box { accent-color: #f47920; cursor: pointer; }
+.text { line-height: 1.3; }
+.done { text-decoration: line-through; color: #9ca3af; }

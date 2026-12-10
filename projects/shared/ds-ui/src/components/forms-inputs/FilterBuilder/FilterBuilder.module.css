@@ -1,0 +1,56 @@
+.wrapper {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px;
+  width: 100%;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+}
+.addBtn {
+  font-size: 10px;
+  background: #f47920;
+  color: #fff;
+  border: none;
+  padding: 2px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.conditionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ruleRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 11px;
+}
+.field {
+  font-weight: 600;
+  color: #1e293b;
+}
+.op {
+  color: #64748b;
+  font-size: 10px;
+}
+.val {
+  background: #f1f5f9;
+  padding: 1px 4px;
+  border-radius: 3px;
+  color: #0f172a;
+}

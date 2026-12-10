@@ -1,0 +1,62 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-secondary, #4b5563);
+}
+
+.inputRow {
+  display: flex;
+  position: relative;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.inputRow:focus-within {
+  border-color: var(--color-brand-primary, #f47920);
+}
+
+.input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 0.85rem;
+  color: var(--color-text-primary, #111827);
+  background: transparent;
+  outline: none;
+}
+
+.copyBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.85rem;
+  background: #f9fafb;
+  border: none;
+  border-left: 1px solid #e5e7eb;
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: var(--color-text-secondary, #4b5563);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.copyBtn:hover {
+  background: #f3f4f6;
+  color: var(--color-text-primary, #111827);
+}
+
+.copied {
+  background: #ecfdf5 !important;
+  color: #059669 !important;
+}

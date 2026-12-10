@@ -1,0 +1,22 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #451a03;
+  border: 1px solid #92400e;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #fef3c7;
+  font-size: 11px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.icon { font-size: 14px; }
+.text { flex: 1; }
+.close {
+  background: transparent;
+  border: none;
+  color: #fde68a;
+  cursor: pointer;
+  font-size: 11px;
+}

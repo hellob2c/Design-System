@@ -1,0 +1,7 @@
+.box { display: inline-flex; flex-direction: column; gap: 0.15rem; }
+.label { font-size: 0.7rem; color: #6b7280; font-weight: 500; text-transform: uppercase; }
+.row { display: flex; align-items: baseline; gap: 0.4rem; }
+.value { font-size: 1.1rem; font-weight: 700; color: #111827; font-family: monospace; }
+.trend { font-size: 0.7rem; font-weight: 600; }
+.up { color: #059669; }
+.down { color: #dc2626; }

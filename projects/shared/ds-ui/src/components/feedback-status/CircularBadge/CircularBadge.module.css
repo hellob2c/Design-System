@@ -1,0 +1,5 @@
+.badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; font-family: monospace; }
+.primary { background: rgba(244, 121, 32, 0.12); color: #f47920; }
+.success { background: #ecfdf5; color: #059669; }
+.warning { background: #fef3c7; color: #d97706; }
+.error { background: #fee2e2; color: #dc2626; }

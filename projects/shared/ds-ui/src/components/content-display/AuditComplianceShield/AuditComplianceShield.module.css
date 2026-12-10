@@ -1,0 +1,14 @@
+.shieldBox {
+  background: #022c22;
+  border: 1px solid #065f46;
+  border-radius: 12px;
+  padding: 14px;
+  width: 100%;
+}
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.title { font-size: 13px; font-weight: 600; color: #6ee7b7; }
+.score { font-size: 11px; color: #a7f3d0; background: #064e3b; padding: 2px 8px; border-radius: 12px; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge { display: flex; align-items: center; gap: 6px; background: #064e3b; border: 1px solid #047857; color: #ecfdf5; padding: 4px 8px; border-radius: 6px; font-size: 11px; }
+.dotGreen { width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+.dotYellow { width: 6px; height: 6px; border-radius: 50%; background: #facc15; }

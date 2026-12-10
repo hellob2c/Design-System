@@ -1,0 +1,51 @@
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 8px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.textCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 200px;
+}
+.heading {
+  font-size: 12px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.desc {
+  font-size: 11px;
+  color: #94a3b8;
+}
+.btnRow {
+  display: flex;
+  gap: 8px;
+}
+.declineBtn {
+  padding: 4px 8px;
+  font-size: 11px;
+  background: rgba(255,255,255,0.1);
+  color: #cbd5e1;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.acceptBtn {
+  padding: 4px 10px;
+  font-size: 11px;
+  background: #f47920;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+}

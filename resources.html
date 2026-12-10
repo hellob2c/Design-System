@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources &amp; Architecture Docs — Enterprise Design System</title>
+  <link rel="stylesheet" href="./tokens/reset.css" />
+  <link rel="stylesheet" href="./tokens/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="resources" class="bg-[#f4f7fb] text-[var(--ds-text-main)] min-h-screen antialiased">
+
+  <div id="dsHeaderMount"></div>
+
+  <main class="flex-1 min-w-0 max-w-[1520px] w-full mx-auto px-4 sm:px-5 py-3 space-y-3">
+    <div class="ds-card p-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--ds-brand-primary)]">Developer Experience &amp; Assets</span>
+        <h1 class="text-xl font-bold text-[var(--ds-brand-navy)]">Design System Resources &amp; Architecture</h1>
+        <p class="text-xs text-slate-500">Drop-in CSS tokens, Tailwind config snippets, React/TS starter templates, and API references.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="downloadBundleBtn" type="button" class="ds-btn ds-btn-primary ds-btn-sm">Download Full JSON Bundle</button>
+        <a href="./README.md" class="ds-btn ds-btn-neutral-hover ds-btn-sm">View README.md</a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <a href="./tokens/tokens.css" class="ds-card ds-card-interactive p-5 block">
+        <span class="ds-pill ds-pill-success mb-3">CSS Variables</span>
+        <h2 class="text-base font-bold text-[var(--ds-brand-navy)]">tokens/tokens.css</h2>
+        <p class="text-xs text-slate-500 mt-1">Brand colors, neutrals, semantic intents, WCAG typography, 4px/8px spacing, shadows, and z-index layers.</p>
+        <div class="mt-3 text-xs font-bold text-[var(--ds-accent-blue)]">Open stylesheet →</div>
+      </a>
+
+      <a href="./tokens/reset.css" class="ds-card ds-card-interactive p-5 block">
+        <span class="ds-pill ds-pill-info mb-3">Baseline Reset</span>
+        <h2 class="text-base font-bold text-[var(--ds-brand-navy)]">tokens/reset.css</h2>
+        <p class="text-xs text-slate-500 mt-1">Modern box-sizing, font smoothing, table border-collapse, and accessible form defaults.</p>
+        <div class="mt-3 text-xs font-bold text-[var(--ds-accent-blue)]">Open stylesheet →</div>
+      </a>
+
+      <a href="./generic-design-system-checklist.html" class="ds-card ds-card-interactive p-5 block">
+        <span class="ds-pill ds-pill-warning mb-3">Quality Gate</span>
+        <h2 class="text-base font-bold text-[var(--ds-brand-navy)]">28-Task Engineering Audit</h2>
+        <p class="text-xs text-slate-500 mt-1">Standalone printable/exportable checklist covering all 7 phases of UI/UX engineering standards.</p>
+        <div class="mt-3 text-xs font-bold text-[var(--ds-accent-blue)]">Launch tracker →</div>
+      </a>
+    </div>
+
+    <div class="ds-card p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-[var(--ds-brand-navy)]">Quick-Start Drop-in Integration</h2>
+        <button id="copyStarterBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm">Copy Snippet</button>
+      </div>
+      <pre id="starterSnippet" class="ds-code-block">&lt;link rel="stylesheet" href="./tokens/reset.css" /&gt;
+&lt;link rel="stylesheet" href="./tokens/tokens.css" /&gt;
+&lt;link rel="stylesheet" href="./css/styles.css" /&gt;
+&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</pre>
+    </div>
+  </main>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/resources.js"></script>
+</body>
+</html>

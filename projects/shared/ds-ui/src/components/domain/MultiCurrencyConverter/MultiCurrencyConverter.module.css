@@ -1,0 +1,22 @@
+.box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.label { font-size: 11px; color: #475569; }
+.select {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 10px;
+}
+.priceRow { display: flex; align-items: baseline; gap: 4px; }
+.amount { font-size: 20px; font-weight: 700; color: #0284c7; font-family: monospace; }
+.period { font-size: 10px; color: #64748b; }

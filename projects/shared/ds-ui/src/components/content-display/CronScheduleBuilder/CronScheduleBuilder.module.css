@@ -1,0 +1,27 @@
+.box {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 14px;
+  width: 100%;
+}
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.label { font-size: 13px; font-weight: 600; color: #f43f5e; }
+.cronDisplay {
+  background: #09090b;
+  border: 1px solid #3f3f46;
+  color: #38bdf8;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.controls { display: flex; gap: 8px; }
+.select, .timeInput {
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  outline: none;
+}

@@ -1,0 +1,28 @@
+.wrap {
+  position: relative;
+  display: inline-block;
+}
+.btn {
+  background: #1f2937;
+  border: 1px solid #374151;
+  color: #f43f5e;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.btn:hover { transform: scale(1.08); background: #374151; }
+.floatingHeart {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  pointer-events: none;
+  font-size: 14px;
+  animation: floatHeart 0.8s ease-out forwards;
+}
+@keyframes floatHeart {
+  0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -40px) scale(1.4); opacity: 0; }
+}

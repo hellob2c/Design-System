@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "description": "Private Workbench Tool Catalog — organized by stack (ops, html, react), size (mini, standard, suite), and future subscription tier.",
+  "categories": {
+    "ops": "Local server orchestration, build automation, and workspace utilities (internal only)",
+    "html": "Pure HTML/CSS/JS zero-build productivity tools",
+    "react": "React / Next.js interactive component & app tools"
+  },
+  "sizes": {
+    "mini": "Single-file or lightweight widget utility",
+    "standard": "Multi-section standalone productivity tool",
+    "suite": "Full multi-route or multi-panel SaaS application"
+  },
+  "tools": [
+    {
+      "id": "ops-start-servers",
+      "name": "Start Servers (:3456 & :3100)",
+      "category": "ops",
+      "size": "mini",
+      "subscriptionTier": "internal",
+      "entryPath": ".workbench/ops/start-servers.bat",
+      "status": "active",
+      "description": "Stops stale ports, ensures Next.js runtime build exists, starts Studio (:3456) and Runtime (:3100), and verifies health."
+    },
+    {
+      "id": "ops-rebuild-and-start",
+      "name": "Rebuild Runtime & Restart All",
+      "category": "ops",
+      "size": "mini",
+      "subscriptionTier": "internal",
+      "entryPath": ".workbench/ops/rebuild-and-start.bat",
+      "status": "active",
+      "description": "Runs a fresh @enterprise/runtime Next.js production build and restarts both servers."
+    },
+    {
+      "id": "ops-stop-servers",
+      "name": "Stop All App Servers",
+      "category": "ops",
+      "size": "mini",
+      "subscriptionTier": "internal",
+      "entryPath": ".workbench/ops/stop-servers.bat",
+      "status": "active",
+      "description": "Stops active listeners on ports 3456 and 3100 cleanly."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+.item { display: flex; align-items: center; gap: 0.6rem; width: 100%; padding: 0.5rem 0.75rem; border-radius: 6px; border: none; background: transparent; color: #4b5563; font-size: 0.85rem; font-weight: 500; cursor: pointer; text-align: left; transition: all 0.15s; }
+.item:hover { background: #f3f4f6; color: #111827; }
+.active { background: rgba(244, 121, 32, 0.08) !important; color: #f47920 !important; font-weight: 600; }
+.icon { display: flex; }
+.label { flex: 1; }
+.badge { font-size: 0.7rem; background: #e5e7eb; padding: 0.1rem 0.4rem; border-radius: 999px; }

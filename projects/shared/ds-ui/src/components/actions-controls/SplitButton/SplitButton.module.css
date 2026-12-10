@@ -1,0 +1,86 @@
+.container {
+  display: inline-flex;
+  position: relative;
+  border-radius: 6px;
+  overflow: visible;
+}
+
+.primary .mainBtn {
+  background: var(--color-brand-primary, #f47920);
+  color: #ffffff;
+}
+
+.primary .menuTrigger {
+  background: #d96510;
+  color: #ffffff;
+}
+
+.secondary .mainBtn {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.secondary .menuTrigger {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.mainBtn {
+  padding: 0.5rem 1rem;
+  border: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 6px 0 0 6px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.mainBtn:hover {
+  opacity: 0.92;
+}
+
+.menuTrigger {
+  padding: 0.5rem 0.6rem;
+  border: none;
+  border-left: 1px solid rgba(255,255,255,0.2);
+  border-radius: 0 6px 6px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.secondary .menuTrigger {
+  border-left: 1px solid #d1d5db;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  min-width: 150px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem 0;
+}
+
+.dropdownItem {
+  padding: 0.5rem 0.85rem;
+  text-align: left;
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.dropdownItem:hover {
+  background: #f3f4f6;
+  color: #111827;
+}

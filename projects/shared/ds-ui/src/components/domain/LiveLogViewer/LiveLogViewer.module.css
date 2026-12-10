@@ -1,0 +1,36 @@
+.console {
+  background: #0f172a;
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: monospace;
+  font-size: 10px;
+  width: 100%;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+.title {
+  color: #94a3b8;
+  font-weight: 700;
+  font-size: 9px;
+}
+.logBody {
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.logLine {
+  color: #f1f5f9;
+}

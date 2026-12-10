@@ -1,0 +1,6 @@
+.wrapper { display: flex; flex-direction: column; gap: 0.35rem; }
+.label { font-size: 0.8rem; font-weight: 500; color: #4b5563; }
+.row { display: flex; align-items: center; gap: 0.5rem; }
+.colorPicker { width: 34px; height: 34px; border: none; border-radius: 6px; cursor: pointer; padding: 0; background: none; }
+.hexInput { padding: 0.4rem 0.6rem; border: 1px solid #d1d5db; border-radius: 6px; font-family: monospace; font-size: 0.85rem; width: 90px; text-transform: uppercase; outline: none; }
+.hexInput:focus { border-color: #f47920; }

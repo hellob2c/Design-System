@@ -1,0 +1,149 @@
+.container {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+  color: #0f172a;
+  font-family: inherit;
+  width: 100%;
+  box-sizing: border-box;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.titleWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sparkleIcon {
+  font-size: 16px;
+  color: #f59e0b;
+}
+.title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}
+.subtitle {
+  margin: 0;
+  font-size: 11px;
+  color: #64748b;
+}
+.scorePill {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+.scoreVal {
+  font-weight: 700;
+  color: #0284c7;
+  font-size: 13px;
+  font-family: monospace;
+}
+.scoreLabel {
+  font-size: 10px;
+  color: #475569;
+}
+.editorWrap {
+  margin-bottom: 10px;
+}
+.textarea {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #0f172a;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  box-sizing: border-box;
+}
+.textarea:focus {
+  border-color: #0284c7;
+}
+.metricsRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.metricItem {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+.metricName {
+  color: #475569;
+  min-width: 55px;
+}
+.meterTrack {
+  flex: 1;
+  height: 6px;
+  background: #f8fafc;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.meterFill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+.metricValue {
+  font-family: monospace;
+  font-size: 10px;
+  color: #475569;
+  min-width: 28px;
+  text-align: right;
+}
+.actionsBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tagsGroup {
+  display: flex;
+  gap: 6px;
+}
+.quickTag {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.quickTag:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.enhanceBtn {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #0f172a;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+  transition: opacity 0.2s;
+}
+.enhanceBtn:disabled {
+  opacity: 0.6;
+}

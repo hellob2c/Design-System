@@ -1,0 +1,5 @@
+.wrap { border: 1px solid #e5e7eb; border-radius: 6px; overflow: hidden; width: 100%; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.775rem; text-align: left; }
+.table th { background: #f8fafc; padding: 0.45rem 0.65rem; border-bottom: 1px solid #e2e8f0; font-weight: 600; color: #475569; }
+.table td { padding: 0.45rem 0.65rem; border-bottom: 1px solid #f1f5f9; color: #1e293b; }
+.table tr:last-child td { border-bottom: none; }

@@ -1,0 +1,33 @@
+.card {
+  position: relative;
+  background: linear-gradient(135deg, #18181b, #09090b);
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  cursor: pointer;
+  color: #f4f4f5;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+.cardTilt {
+  transform: translateY(-2px) rotateX(4deg);
+  border-color: #38bdf8;
+}
+.playIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #3b82f6;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+.title { font-size: 11px; font-weight: 600; }

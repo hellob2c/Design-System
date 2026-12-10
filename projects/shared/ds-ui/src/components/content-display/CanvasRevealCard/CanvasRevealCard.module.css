@@ -1,0 +1,33 @@
+.card {
+  position: relative;
+  background: #09090b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 16px;
+  overflow: hidden;
+  color: #fff;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+}
+.dotGrid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(#27272a 1px, transparent 1px);
+  background-size: 12px 12px;
+  transition: all 0.4s ease;
+  opacity: 0.6;
+}
+.dotGridActive {
+  background-image: radial-gradient(#10b981 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+  opacity: 1;
+  filter: drop-shadow(0 0 6px #10b981);
+}
+.content { position: relative; z-index: 2; }
+.symbol { font-size: 20px; color: #10b981; margin-bottom: 6px; }
+.title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.desc { font-size: 11px; color: #a1a1aa; margin: 0; }

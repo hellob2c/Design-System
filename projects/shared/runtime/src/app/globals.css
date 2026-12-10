@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scrollbar-gutter: stable;
+}
+
+header a,
+aside a,
+footer a,
+nav a {
+  text-transform: capitalize;
+}
+
+:root {
+  --ds-brand-primary: #009b4d;
+  --ds-brand-primary-hover: #007a3d;
+  --ds-brand-primary-light: #eaf8f0;
+  --ds-brand-primary-border: #bbf7d0;
+  --ds-brand-navy: #0d2847;
+  --ds-brand-navy-subtle: #eaf0f6;
+  --ds-accent-blue: #2563eb;
+  --ds-border-focus: #009b4d;
+  --ds-bg-page: #f8fafc;
+  --ds-bg-surface: #ffffff;
+  --ds-bg-subtle: #f1f5f9;
+  --ds-border-default: #e2e8f0;
+  --ds-text-main: #0f172a;
+  --ds-text-muted: #64748b;
+  --ds-state-success: #16a34a;
+  --ds-state-warning: #d97706;
+  --ds-state-danger: #dc2626;
+  --ds-state-info: #0284c7;
+  --ds-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ds-font-heading: var(--ds-font-family);
+  --ds-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ds-font-size-xs: 11px;
+  --ds-font-size-sm: 12.5px;
+  --ds-font-size-base: 14px;
+  --ds-font-size-md: 16px;
+  --ds-font-size-lg: 18px;
+  --ds-font-size-xl: 22px;
+  --ds-font-size-2xl: 28px;
+  --ds-line-height-base: 1.5;
+  --ds-letter-spacing-heading: -0.02em;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-card-pad: 18px;
+  --ds-control-py: 8px;
+  --ds-control-px: 14px;
+  --ds-cell-pad: 11px 16px;
+}

@@ -1,0 +1,3 @@
+.dots { display: inline-flex; align-items: center; gap: 0.5rem; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #d1d5db; border: none; padding: 0; cursor: pointer; transition: all 0.2s ease; }
+.active { width: 24px; border-radius: 999px; background: #f47920; }

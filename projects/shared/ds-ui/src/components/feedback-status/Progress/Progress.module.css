@@ -1,0 +1,50 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.825rem;
+}
+
+.label {
+  font-weight: 500;
+  color: var(--color-text-secondary, #374151);
+}
+
+.value {
+  font-weight: 600;
+  color: var(--color-brand-primary, #f47920);
+}
+
+.track {
+  width: 100%;
+  background-color: #f3f4f6;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--color-brand-primary, #f47920);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sizeSm {
+  height: 4px;
+}
+
+.sizeMd {
+  height: 8px;
+}
+
+.sizeLg {
+  height: 12px;
+}
+

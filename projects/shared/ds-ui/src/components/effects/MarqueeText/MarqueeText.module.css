@@ -1,0 +1,26 @@
+.marqueeWrap {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.track {
+  display: inline-flex;
+  animation: scroll linear infinite;
+}
+
+.pauseHover:hover .track {
+  animation-play-state: paused;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

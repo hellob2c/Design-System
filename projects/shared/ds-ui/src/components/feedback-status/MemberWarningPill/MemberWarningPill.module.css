@@ -1,0 +1,50 @@
+.wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid;
+  width: fit-content;
+}
+
+.pillCaution {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #f59e0b;
+}
+
+.pillSevere {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+}
+
+.icon {
+  font-size: 0.85rem;
+}
+
+.strikeCount {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.statusLabel {
+  font-size: 0.68rem;
+  opacity: 0.85;
+}
+
+.reasonText {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

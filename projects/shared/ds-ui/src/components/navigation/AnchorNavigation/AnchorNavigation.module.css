@@ -1,0 +1,3 @@
+.nav { display: flex; flex-direction: column; gap: 0.35rem; border-left: 2px solid #e5e7eb; padding-left: 0.75rem; }
+.link { color: #6b7280; font-size: 0.8rem; text-decoration: none; transition: color 0.15s; }
+.link:hover { color: #f47920; }

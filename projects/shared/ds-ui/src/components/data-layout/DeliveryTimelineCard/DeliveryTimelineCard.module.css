@@ -1,0 +1,59 @@
+.card {
+  padding: 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.carrier {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  display: block;
+}
+.tracking {
+  font-size: 11px;
+  color: #64748b;
+  font-family: monospace;
+}
+.statusBadge {
+  font-size: 11px;
+  font-weight: 600;
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.progressBar {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progressFill {
+  width: 65%;
+  height: 100%;
+  background: #0284c7;
+  border-radius: 999px;
+}
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.etaLabel {
+  color: #64748b;
+}
+.etaTime {
+  font-weight: 600;
+  color: #0f172a;
+}

@@ -1,0 +1,27 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: #e2e8f0;
+}
+.cell.lvl0 { background: #f1f5f9; }
+.cell.lvl1 { background: #bbf7d0; }
+.cell.lvl2 { background: #86efac; }
+.cell.lvl3 { background: #22c55e; }
+.cell.lvl4 { background: #15803d; }

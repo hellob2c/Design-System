@@ -1,0 +1,38 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.label {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--color-text-secondary, #374151);
+}
+
+.inputs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pinBox {
+  width: 44px;
+  height: 48px;
+  border-radius: 8px;
+  border: 1.5px solid var(--color-border-subtle, #d1d5db);
+  background-color: #ffffff;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #111827);
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.pinBox:focus {
+  border-color: var(--color-brand-primary, #f47920);
+  box-shadow: 0 0 0 3px rgba(244, 121, 32, 0.15);
+}
+

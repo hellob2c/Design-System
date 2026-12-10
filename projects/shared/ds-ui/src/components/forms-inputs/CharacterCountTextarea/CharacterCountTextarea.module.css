@@ -1,0 +1,6 @@
+.wrapper { display: flex; flex-direction: column; gap: 0.35rem; width: 100%; position: relative; }
+.label { font-size: 0.8rem; font-weight: 500; color: #4b5563; }
+.textarea { width: 100%; min-height: 80px; padding: 0.5rem 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.875rem; outline: none; resize: vertical; }
+.textarea:focus { border-color: #f47920; }
+.counter { align-self: flex-end; font-size: 0.75rem; color: #9ca3af; font-family: monospace; }
+.warning { color: #ef4444; font-weight: 600; }

@@ -1,0 +1,1913 @@
+{
+  "meta": {
+    "systemName": "Enterprise Design System",
+    "version": "2.0.0",
+    "updatedAt": "2026-12-10T09:25:21.942Z"
+  },
+  "tokens": {
+    "brandPrimary": "#009b4d",
+    "brandPrimaryHover": "#007a3d",
+    "brandPrimaryLight": "#eaf8f0",
+    "brandPrimaryBorder": "#bbf7d0",
+    "brandNavy": "#0d2847",
+    "brandNavySubtle": "#eaf0f6",
+    "accentBlue": "#2563eb",
+    "borderFocus": "#009b4d",
+    "bgPage": "#f8fafc",
+    "bgSurface": "#ffffff",
+    "bgSubtle": "#f1f5f9",
+    "borderDefault": "#e2e8f0",
+    "textMain": "#0f172a",
+    "textMuted": "#64748b",
+    "stateSuccess": "#16a34a",
+    "stateWarning": "#d97706",
+    "stateDanger": "#dc2626",
+    "stateInfo": "#0284c7",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "fontBase": "14px",
+    "radiusMd": "8px",
+    "radiusLg": "12px",
+    "shadowStyle": "subtle",
+    "density": "standard",
+    "presetName": "Enterprise Emerald & Navy"
+  },
+  "records": [
+    {
+      "id": "DS-1001",
+      "name": "Aarav Sharma",
+      "email": "aarav.sharma@enterprise.io",
+      "initials": "AS",
+      "avatarColor": "#eaf8f0",
+      "avatarTextColor": "#009b4d",
+      "department": "Engineering",
+      "subTeam": "Design Systems",
+      "role": "Principal UI Architect",
+      "status": "Active",
+      "priority": "High",
+      "complianceScore": 98,
+      "updatedAt": "2026-11-24"
+    },
+    {
+      "id": "DS-1002",
+      "name": "Maya Lin",
+      "email": "maya.lin@enterprise.io",
+      "initials": "ML",
+      "avatarColor": "#eff6ff",
+      "avatarTextColor": "#2563eb",
+      "department": "Product",
+      "subTeam": "Core Platform",
+      "role": "Staff Product Designer",
+      "status": "Active",
+      "priority": "Normal",
+      "complianceScore": 95,
+      "updatedAt": "2026-11-23"
+    },
+    {
+      "id": "DS-1003",
+      "name": "Julian Vance",
+      "email": "julian.vance@enterprise.io",
+      "initials": "JV",
+      "avatarColor": "#fffbeb",
+      "avatarTextColor": "#d97706",
+      "department": "Engineering",
+      "subTeam": "Frontend Infra",
+      "role": "Accessibility Lead",
+      "status": "In Review",
+      "priority": "Critical",
+      "complianceScore": 88,
+      "updatedAt": "2026-11-22"
+    },
+    {
+      "id": "DS-1004",
+      "name": "Elena Rostova",
+      "email": "elena.rostova@enterprise.io",
+      "initials": "ER",
+      "avatarColor": "#fef2f2",
+      "avatarTextColor": "#dc2626",
+      "department": "Operations",
+      "subTeam": "Quality Assurance",
+      "role": "Release Gate Owner",
+      "status": "Blocked",
+      "priority": "Critical",
+      "complianceScore": 72,
+      "updatedAt": "2026-11-21"
+    },
+    {
+      "id": "DS-1005",
+      "name": "Karan Mehta",
+      "email": "karan.mehta@enterprise.io",
+      "initials": "KM",
+      "avatarColor": "#f0f9ff",
+      "avatarTextColor": "#0284c7",
+      "department": "Product",
+      "subTeam": "Enterprise ERP",
+      "role": "UX Engineer",
+      "status": "Active",
+      "priority": "Normal",
+      "complianceScore": 93,
+      "updatedAt": "2026-11-20"
+    },
+    {
+      "id": "DS-1006",
+      "name": "Sophia Chen",
+      "email": "sophia.chen@enterprise.io",
+      "initials": "SC",
+      "avatarColor": "#f5f3ff",
+      "avatarTextColor": "#7c3aed",
+      "department": "Security",
+      "subTeam": "Governance",
+      "role": "Compliance Auditor",
+      "status": "In Review",
+      "priority": "High",
+      "complianceScore": 91,
+      "updatedAt": "2026-11-19"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "TKN-01",
+      "cat": "tokens",
+      "category": "Tokens & Foundations",
+      "priority": "Critical",
+      "title": "CSS Custom Properties Token File (tokens.css)",
+      "rule": ":root { --ds-brand-primary: #009b4d; --ds-brand-navy: #0d2847; }",
+      "completed": true
+    },
+    {
+      "id": "TKN-02",
+      "cat": "tokens",
+      "category": "Tokens & Foundations",
+      "priority": "Critical",
+      "title": "WCAG AA Color Contrast Verification",
+      "rule": "Text-to-surface contrast >= 4.5:1 (normal) / 3:1 (large)",
+      "completed": true
+    },
+    {
+      "id": "TKN-03",
+      "cat": "tokens",
+      "category": "Tokens & Foundations",
+      "priority": "High",
+      "title": "4px / 8px Spatial Grid & Radius Scale",
+      "rule": "--ds-space-1..10 & --ds-radius-sm/md/lg/pill",
+      "completed": true
+    },
+    {
+      "id": "TKN-04",
+      "cat": "tokens",
+      "category": "Tokens & Foundations",
+      "priority": "Normal",
+      "title": "Z-Index Layering Architecture",
+      "rule": "dropdown(1000) < sticky(1100) < backdrop(1200) < modal(1300) < toast(1400)",
+      "completed": true
+    },
+    {
+      "id": "LAY-01",
+      "cat": "layout",
+      "category": "Layout & Hierarchy",
+      "priority": "Critical",
+      "title": "Three-Tier Dashboard Hierarchy",
+      "rule": "Row 1: KPI Cards -> Row 2: Filter Bar -> Row 3: Data Grid",
+      "completed": true
+    },
+    {
+      "id": "LAY-02",
+      "cat": "layout",
+      "category": "Layout & Hierarchy",
+      "priority": "High",
+      "title": "Sticky Frosted Control Bars",
+      "rule": "position: sticky; backdrop-filter: blur(14px);",
+      "completed": true
+    },
+    {
+      "id": "LAY-03",
+      "cat": "layout",
+      "category": "Layout & Hierarchy",
+      "priority": "High",
+      "title": "Split-Pane Master-Detail Drawer Canvas",
+      "rule": "280px+ summary rail paired with detail inspection canvas",
+      "completed": false
+    },
+    {
+      "id": "LAY-04",
+      "cat": "layout",
+      "category": "Layout & Hierarchy",
+      "priority": "Normal",
+      "title": "36px Rounded Floating KPI Icon Badges",
+      "rule": "width: 36px; height: 36px; border-radius: 10px;",
+      "completed": true
+    },
+    {
+      "id": "TBL-01",
+      "cat": "tables",
+      "category": "Tables & Grids",
+      "priority": "Critical",
+      "title": "Soft-Tint Branded Table Header (#eaf0f6)",
+      "rule": "background: var(--ds-brand-navy-subtle); color: var(--ds-brand-navy);",
+      "completed": true
+    },
+    {
+      "id": "TBL-02",
+      "cat": "tables",
+      "category": "Tables & Grids",
+      "priority": "High",
+      "title": "Row Hover & Selection Highlighting",
+      "rule": "tr:hover td { background: var(--ds-bg-hover); }",
+      "completed": true
+    },
+    {
+      "id": "TBL-03",
+      "cat": "tables",
+      "category": "Tables & Grids",
+      "priority": "High",
+      "title": "Empty States & Loading Skeletons",
+      "rule": "Graceful empty-state illustration + CTA reset button",
+      "completed": false
+    },
+    {
+      "id": "TBL-04",
+      "cat": "tables",
+      "category": "Tables & Grids",
+      "priority": "Normal",
+      "title": "Table Footer Pagination & Page Sizer",
+      "rule": "Rows per page (5 / 10 / 25) + active page controls",
+      "completed": false
+    },
+    {
+      "id": "BTN-01",
+      "cat": "buttons",
+      "category": "Buttons & Badges",
+      "priority": "Critical",
+      "title": "Neutral-to-Brand Hover Micro-Transition",
+      "rule": "Neutral border -> Primary fill + white SVG stroke on hover",
+      "completed": true
+    },
+    {
+      "id": "BTN-02",
+      "cat": "buttons",
+      "category": "Buttons & Badges",
+      "priority": "High",
+      "title": "Consistent Action Button Sizing & Alignment",
+      "rule": "inline-flex; align-items: center; gap: 6px; white-space: nowrap;",
+      "completed": true
+    },
+    {
+      "id": "BTN-03",
+      "cat": "buttons",
+      "category": "Buttons & Badges",
+      "priority": "Normal",
+      "title": "Tactile Card Lift & Shadow Affordance",
+      "rule": "card:hover { transform: translateY(-2px); box-shadow: var(--ds-shadow-hover); }",
+      "completed": true
+    },
+    {
+      "id": "BTN-04",
+      "cat": "buttons",
+      "category": "Buttons & Badges",
+      "priority": "Normal",
+      "title": "Standardized Status Pill Badges",
+      "rule": "border-radius: 9999px; font-size: 12px; font-weight: 700;",
+      "completed": true
+    },
+    {
+      "id": "FRM-01",
+      "cat": "forms",
+      "category": "Forms & Modals",
+      "priority": "Critical",
+      "title": "View-to-Edit 1:1 Schema Completeness",
+      "rule": "Every property in Detail Drawer has a matching input in Edit Modal",
+      "completed": false
+    },
+    {
+      "id": "FRM-02",
+      "cat": "forms",
+      "category": "Forms & Modals",
+      "priority": "High",
+      "title": "Cascading Dependent Dropdown Mappings",
+      "rule": "Department selection dynamically computes Sub-Team options",
+      "completed": false
+    },
+    {
+      "id": "FRM-03",
+      "cat": "forms",
+      "category": "Forms & Modals",
+      "priority": "High",
+      "title": "Keyboard Escape & Scroll-Lock Teardown",
+      "rule": "Escape key closes active modal/drawer; body scroll frozen",
+      "completed": false
+    },
+    {
+      "id": "FRM-04",
+      "cat": "forms",
+      "category": "Forms & Modals",
+      "priority": "Normal",
+      "title": "Unsaved Changes Dirty-State Guard",
+      "rule": "Confirm before discarding modified modal inputs on backdrop click",
+      "completed": false
+    },
+    {
+      "id": "FDB-01",
+      "cat": "feedback",
+      "category": "Feedback & State",
+      "priority": "Critical",
+      "title": "Two-Tier Avatar Graceful Fallback",
+      "rule": "img onerror swaps automatically to computed initials badge",
+      "completed": true
+    },
+    {
+      "id": "FDB-02",
+      "cat": "feedback",
+      "category": "Feedback & State",
+      "priority": "Critical",
+      "title": "Defensive Null-Safe Property Chaining",
+      "rule": "(item.label ?? \"\").toLowerCase().trim().includes(q)",
+      "completed": true
+    },
+    {
+      "id": "FDB-03",
+      "cat": "feedback",
+      "category": "Feedback & State",
+      "priority": "High",
+      "title": "In-Memory Optimistic UI Sync",
+      "rule": "Instant state update paired with async backend persistence",
+      "completed": false
+    },
+    {
+      "id": "FDB-04",
+      "cat": "feedback",
+      "category": "Feedback & State",
+      "priority": "High",
+      "title": "Compound Multi-Filter Pipeline",
+      "rule": "Single pure pipeline combining Search + Department + Status + Priority",
+      "completed": false
+    },
+    {
+      "id": "AST-01",
+      "cat": "assets",
+      "category": "Asset Hygiene",
+      "priority": "Critical",
+      "title": "Local Asset & Offline Resilience",
+      "rule": "Zero hard dependency on external media assets for avatars/icons",
+      "completed": true
+    },
+    {
+      "id": "AST-02",
+      "cat": "assets",
+      "category": "Asset Hygiene",
+      "priority": "Critical",
+      "title": "Strict Data Schema Contracts",
+      "rule": "Validated field contracts across frontend JS and REST API",
+      "completed": true
+    },
+    {
+      "id": "AST-03",
+      "cat": "assets",
+      "category": "Asset Hygiene",
+      "priority": "High",
+      "title": "Zero-Error Runtime Verification",
+      "rule": "Clean HTTP status handling, JSON validation, and zero console errors",
+      "completed": false
+    },
+    {
+      "id": "AST-04",
+      "cat": "assets",
+      "category": "Asset Hygiene",
+      "priority": "Normal",
+      "title": "Structured Directory Organization",
+      "rule": "Separated tokens/, css/, js/, data/, and root documentation",
+      "completed": true
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "LOG-21942",
+      "action": "PROJECT_ROUTE_DELETED",
+      "target": "socialstack",
+      "detail": "Deleted route /settings (src/app/settings/page.tsx)",
+      "timestamp": "2026-12-10T09:25:21.942Z"
+    },
+    {
+      "id": "LOG-46551",
+      "action": "PROJECT_ROUTE_DELETED",
+      "target": "socialstack",
+      "detail": "Deleted route /settings/billing (no page file on disk)",
+      "timestamp": "2026-12-10T09:24:06.551Z"
+    },
+    {
+      "id": "LOG-92679",
+      "action": "PROJECT_ROUTE_DELETED",
+      "target": "socialstack",
+      "detail": "Deleted route /team (src/app/team/page.tsx)",
+      "timestamp": "2026-12-10T09:23:12.679Z"
+    },
+    {
+      "id": "LOG-17048",
+      "action": "PROJECT_ROUTE_DELETED",
+      "target": "socialstack",
+      "detail": "Deleted route /settings/billing (src/app/settings/billing/page.tsx)",
+      "timestamp": "2026-12-10T09:21:57.048Z"
+    },
+    {
+      "id": "LOG-58068",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T08:59:18.068Z"
+    },
+    {
+      "id": "LOG-60144",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T08:54:20.144Z"
+    },
+    {
+      "id": "LOG-26889",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T08:53:46.889Z"
+    },
+    {
+      "id": "LOG-99272",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T08:53:19.273Z"
+    },
+    {
+      "id": "LOG-85508",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T08:53:05.508Z"
+    },
+    {
+      "id": "LOG-45064",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T08:52:25.064Z"
+    },
+    {
+      "id": "LOG-40626",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T08:52:20.626Z"
+    },
+    {
+      "id": "LOG-16311",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T08:51:56.311Z"
+    },
+    {
+      "id": "LOG-12460",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T08:51:52.460Z"
+    },
+    {
+      "id": "LOG-10636",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T08:51:50.636Z"
+    },
+    {
+      "id": "LOG-03698",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T08:51:43.698Z"
+    },
+    {
+      "id": "LOG-94197",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T08:51:34.197Z"
+    },
+    {
+      "id": "LOG-52568",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T08:39:12.568Z"
+    },
+    {
+      "id": "LOG-50577",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T08:39:10.577Z"
+    },
+    {
+      "id": "LOG-33124",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:37:13.124Z"
+    },
+    {
+      "id": "LOG-22546",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:37:02.546Z"
+    },
+    {
+      "id": "LOG-21301",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:37:01.301Z"
+    },
+    {
+      "id": "LOG-19835",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:59.835Z"
+    },
+    {
+      "id": "LOG-15514",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:55.514Z"
+    },
+    {
+      "id": "LOG-12211",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:52.211Z"
+    },
+    {
+      "id": "LOG-06453",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:46.453Z"
+    },
+    {
+      "id": "LOG-98979",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:38.979Z"
+    },
+    {
+      "id": "LOG-97355",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:37.355Z"
+    },
+    {
+      "id": "LOG-96089",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:36.089Z"
+    },
+    {
+      "id": "LOG-94585",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:34.585Z"
+    },
+    {
+      "id": "LOG-93106",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:33.106Z"
+    },
+    {
+      "id": "LOG-90763",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:30.763Z"
+    },
+    {
+      "id": "LOG-89425",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:29.425Z"
+    },
+    {
+      "id": "LOG-87783",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:27.783Z"
+    },
+    {
+      "id": "LOG-85379",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:25.379Z"
+    },
+    {
+      "id": "LOG-75068",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:15.068Z"
+    },
+    {
+      "id": "LOG-73833",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:13.833Z"
+    },
+    {
+      "id": "LOG-72303",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:12.303Z"
+    },
+    {
+      "id": "LOG-68794",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:36:08.794Z"
+    },
+    {
+      "id": "LOG-54860",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:35:54.860Z"
+    },
+    {
+      "id": "LOG-30215",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:33:50.215Z"
+    },
+    {
+      "id": "LOG-72756",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:32:52.756Z"
+    },
+    {
+      "id": "LOG-72189",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:32:52.189Z"
+    },
+    {
+      "id": "LOG-68671",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:32:48.671Z"
+    },
+    {
+      "id": "LOG-58150",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:32:38.150Z"
+    },
+    {
+      "id": "LOG-28214",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:32:08.214Z"
+    },
+    {
+      "id": "LOG-25994",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:32:05.994Z"
+    },
+    {
+      "id": "LOG-15973",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:28:35.973Z"
+    },
+    {
+      "id": "LOG-14108",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:28:34.108Z"
+    },
+    {
+      "id": "LOG-04083",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:28:24.083Z"
+    },
+    {
+      "id": "LOG-01012",
+      "action": "PROJECT_UPDATED",
+      "target": "socialstack",
+      "detail": "Updated SocialStack (Active, App Router)",
+      "timestamp": "2026-12-10T07:28:21.012Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "PRJ-1008",
+      "name": "SocialStack",
+      "slug": "socialstack",
+      "description": "SocialStack is a multi-client social-media management platform for agencies and growing brands. It helps teams manage clients, brand kits, creatives, approvals, publishing schedules, social-media performance, and campaign reporting from one workspace.",
+      "owner": "HelloB2C",
+      "framework": "React 19 + Next.js 15",
+      "architecture": "hybrid",
+      "router": "App Router",
+      "styling": "Tailwind CSS + DS Tokens",
+      "typescript": true,
+      "status": "Active",
+      "version": "0.1.0",
+      "complianceScore": 95,
+      "headerTemplate": "frosted-enterprise",
+      "footerTemplate": "enterprise-columns",
+      "sidebarTemplate": "classic-card",
+      "rightSidebarTemplate": "none",
+      "sidebarPosition": "left",
+      "sections": [],
+      "routeSections": {},
+      "components": [
+        "@enterprise/ds-ui"
+      ],
+      "routes": [
+        "/dashboard",
+        "/clients",
+        "/content-library",
+        "/content-calendar",
+        "/approvals",
+        "/publishing-queue",
+        "/analytics",
+        "/analytics/reports",
+        "/",
+        "/pricing",
+        "/contact",
+        "/login"
+      ],
+      "theme": {
+        "brandPrimary": "#0050d1",
+        "brandPrimaryHover": "#0050d1",
+        "brandPrimaryLight": "#eaf8f0",
+        "brandPrimaryBorder": "#bbf7d0",
+        "brandNavy": "#0d2847",
+        "brandNavySubtle": "#eaf0f6",
+        "accentBlue": "#2563eb",
+        "borderFocus": "#009b4d",
+        "bgPage": "#f8fafc",
+        "bgSurface": "#ffffff",
+        "bgSubtle": "#f1f5f9",
+        "borderDefault": "#e2e8f0",
+        "textMain": "#0f172a",
+        "textMuted": "#64748b",
+        "stateSuccess": "#16a34a",
+        "stateWarning": "#d97706",
+        "stateDanger": "#dc2626",
+        "stateInfo": "#0284c7",
+        "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "fontBase": "14px",
+        "radiusMd": "8px",
+        "radiusLg": "12px",
+        "shadowStyle": "subtle",
+        "density": "standard"
+      },
+      "updatedAt": "2026-12-10",
+      "routeLayouts": {
+        "/": {
+          "sidebarTemplate": "none"
+        },
+        "/pricing": {
+          "sidebarTemplate": "none"
+        },
+        "/contact": {
+          "sidebarTemplate": "none"
+        },
+        "/login": {
+          "sidebarTemplate": "none"
+        },
+        "/dashboard": {
+          "sidebarTemplate": "classic-card"
+        },
+        "/clients": {
+          "sidebarTemplate": "classic-card"
+        },
+        "/content-library": {
+          "sidebarTemplate": "classic-card"
+        },
+        "/content-calendar": {
+          "sidebarTemplate": "classic-card"
+        },
+        "/approvals": {
+          "sidebarTemplate": "classic-card"
+        },
+        "/publishing-queue": {
+          "sidebarTemplate": "classic-card"
+        },
+        "/analytics": {
+          "sidebarTemplate": "classic-card"
+        },
+        "/analytics/reports": {
+          "sidebarTemplate": "classic-card"
+        },
+        "/team": {
+          "sidebarTemplate": "classic-card"
+        },
+        "/settings": {
+          "sidebarTemplate": "classic-card"
+        },
+        "/settings/billing": {
+          "sidebarTemplate": "classic-card"
+        }
+      },
+      "menuMeta": {
+        "__order": [
+          "group:public-693",
+          "group:overview-693",
+          "/dashboard",
+          "group:clients---brands-693",
+          "/clients",
+          "group:content---production-693",
+          "/content-library",
+          "/content-calendar",
+          "group:publishing---approvals-693",
+          "/approvals",
+          "/publishing-queue",
+          "group:insights-693",
+          "/analytics",
+          "/analytics/reports",
+          "group:administration-693",
+          "group:public-255",
+          "/",
+          "/pricing",
+          "/contact",
+          "/login"
+        ],
+        "group:public-693": {
+          "label": "Frontend",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": true,
+          "defaultOpen": false
+        },
+        "group:overview-693": {
+          "label": "Overview",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": true,
+          "defaultOpen": true
+        },
+        "/dashboard": {
+          "label": "Dashboard",
+          "visibility": "all",
+          "header": true,
+          "footer": true,
+          "sidebar": true,
+          "badge": "",
+          "group": "group:overview-693",
+          "indent": 1,
+          "isGroup": false
+        },
+        "group:clients---brands-693": {
+          "label": "Clients & Brands",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": true,
+          "defaultOpen": true
+        },
+        "/clients": {
+          "label": "Clients",
+          "visibility": "all",
+          "header": true,
+          "footer": false,
+          "sidebar": true,
+          "badge": "",
+          "group": "group:clients---brands-693",
+          "indent": 1,
+          "isGroup": false
+        },
+        "group:content---production-693": {
+          "label": "Content & Production",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": true,
+          "defaultOpen": false
+        },
+        "/content-library": {
+          "label": "Content Library",
+          "visibility": "all",
+          "badge": "",
+          "group": "group:content---production-693",
+          "indent": 1,
+          "isGroup": false
+        },
+        "/content-calendar": {
+          "label": "Content Calendar",
+          "visibility": "all",
+          "badge": "",
+          "group": "group:content---production-693",
+          "indent": 1,
+          "isGroup": false
+        },
+        "group:publishing---approvals-693": {
+          "label": "Publishing & Approvals",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": true,
+          "defaultOpen": false
+        },
+        "/approvals": {
+          "label": "Approvals",
+          "visibility": "all",
+          "badge": "New",
+          "group": "group:publishing---approvals-693",
+          "indent": 1,
+          "isGroup": false
+        },
+        "/publishing-queue": {
+          "label": "Publishing Queue",
+          "visibility": "all",
+          "badge": "",
+          "group": "group:publishing---approvals-693",
+          "indent": 1,
+          "isGroup": false
+        },
+        "group:insights-693": {
+          "label": "Insights",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": true,
+          "defaultOpen": false
+        },
+        "/analytics": {
+          "label": "Analytics",
+          "visibility": "all",
+          "badge": "",
+          "group": "group:insights-693",
+          "indent": 1,
+          "isGroup": false
+        },
+        "/analytics/reports": {
+          "label": "Monthly Reports",
+          "visibility": "all",
+          "badge": "",
+          "group": "group:insights-693",
+          "indent": 1,
+          "isGroup": false
+        },
+        "group:administration-693": {
+          "label": "Administration",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": true,
+          "defaultOpen": false
+        },
+        "group:public-255": {
+          "label": "Public",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": true,
+          "defaultOpen": false
+        },
+        "/": {
+          "label": "Home",
+          "visibility": "header",
+          "header": true,
+          "footer": true,
+          "sidebar": false,
+          "badge": "",
+          "group": "group:public-255",
+          "indent": 1,
+          "isGroup": false
+        },
+        "/pricing": {
+          "label": "Pricing",
+          "visibility": "header",
+          "header": true,
+          "footer": true,
+          "sidebar": false,
+          "badge": "",
+          "group": "group:public-255",
+          "indent": 1,
+          "isGroup": false
+        },
+        "/contact": {
+          "label": "Contact",
+          "visibility": "header",
+          "header": true,
+          "footer": true,
+          "sidebar": false,
+          "badge": "",
+          "group": "group:public-255",
+          "indent": 1,
+          "isGroup": false
+        },
+        "/login": {
+          "label": "Sign In",
+          "visibility": "header",
+          "header": true,
+          "footer": true,
+          "sidebar": false,
+          "badge": "",
+          "group": "group:public-255",
+          "indent": 1,
+          "isGroup": false
+        }
+      },
+      "brandingEnabled": true
+    },
+    {
+      "id": "PRJ-1006",
+      "name": "HelloB2C",
+      "slug": "hellob2c",
+      "description": "Enterprise React + Next.js application powered by Design System tokens.",
+      "owner": "HelloB2C",
+      "framework": "React 19 + Next.js 15",
+      "architecture": "hybrid",
+      "router": "App Router",
+      "styling": "Tailwind CSS + DS Tokens",
+      "typescript": true,
+      "status": "Active",
+      "version": "0.1.0",
+      "complianceScore": 95,
+      "headerTemplate": "frosted-enterprise",
+      "footerTemplate": "minimal-single-bar",
+      "sidebarTemplate": "none",
+      "rightSidebarTemplate": "none",
+      "sidebarPosition": "left",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "centered-gradient",
+          "props": {
+            "badge": "DESIGN • DIGITAL • BUSINESS",
+            "title": "Digital Products & Systems Built to Move Businesses Forward.",
+            "subtitle": "One connected partner from brand identity and UI/UX to frontend execution.",
+            "primaryCta": "Explore Services",
+            "secondaryCta": "Build Your Solution"
+          }
+        },
+        {
+          "type": "stats",
+          "variant": "cards",
+          "props": {
+            "items": [
+              {
+                "label": "Active Projects",
+                "value": "24"
+              },
+              {
+                "label": "In Review",
+                "value": "08"
+              },
+              {
+                "label": "Delivery Rate",
+                "value": "92%"
+              },
+              {
+                "label": "Process Steps",
+                "value": "7"
+              }
+            ]
+          }
+        },
+        {
+          "type": "features",
+          "variant": "bento-grid",
+          "props": {
+            "title": "Specialist Capabilities",
+            "subtitle": "Design, technology, and business understanding together.",
+            "items": [
+              {
+                "title": "Brand Communication"
+              },
+              {
+                "title": "UI/UX & Product Design"
+              },
+              {
+                "title": "Frontend Engineering"
+              }
+            ]
+          }
+        }
+      ],
+      "routeSections": {
+        "/right-sidebar": [],
+        "/infraflow": [],
+        "/": [
+          {
+            "type": "hero",
+            "variant": "centered-gradient",
+            "props": {
+              "badge": "YOUR PARTNER IN DESIGN & DIGITAL BUSINESS",
+              "title": "Design, digital products and productivity systems. Built to move businesses forward.",
+              "subtitle": "From brand communication and UI/UX to frontend execution, CRM systems and practical business tools. One connected partner, from first idea to everyday operations.",
+              "primaryCta": "Explore Services",
+              "secondaryCta": "Build Your Solution"
+            }
+          },
+          {
+            "type": "stats",
+            "variant": "cards",
+            "props": {
+              "items": [
+                {
+                  "label": "Active Projects (Operations)",
+                  "value": "24"
+                },
+                {
+                  "label": "In Review",
+                  "value": "08"
+                },
+                {
+                  "label": "Project Delivery Rate",
+                  "value": "92%"
+                },
+                {
+                  "label": "Brief to Impact Process",
+                  "value": "7 Steps"
+                }
+              ]
+            }
+          },
+          {
+            "type": "features",
+            "variant": "bento-grid",
+            "props": {
+              "title": "What we do — Specialist capabilities. One connected approach.",
+              "subtitle": "We bring design, technology and business understanding together—so every investment has a clear purpose.",
+              "items": [
+                {
+                  "title": "01 · Graphic Design & Brand Communication"
+                },
+                {
+                  "title": "02 · UI/UX & Product Design"
+                },
+                {
+                  "title": "03 · Frontend Website & Application Design"
+                },
+                {
+                  "title": "04 · CRM, Dashboards & Design Systems"
+                },
+                {
+                  "title": "05 · Digital Products, Templates & Resources"
+                },
+                {
+                  "title": "06 · Productivity, Learning & Business Enablement"
+                }
+              ]
+            }
+          },
+          {
+            "type": "features",
+            "variant": "bento-grid",
+            "props": {
+              "title": "A confident starting point — Clear scope. Considered packages.",
+              "subtitle": "Scoped services, editable digital resources, and free productivity calculators.",
+              "items": [
+                {
+                  "title": "Brand Communication Starter · ₹24,900"
+                },
+                {
+                  "title": "Product UX Sprint · ₹65,000"
+                },
+                {
+                  "title": "Digital Toolkits & UI Kits · ₹1,299 – ₹2,499"
+                }
+              ]
+            }
+          },
+          {
+            "type": "testimonials",
+            "variant": "grid-cards",
+            "props": {
+              "title": "From brief to business impact — A clear process. No loose ends.",
+              "subtitle": "Designed for enterprise. Built around your business: Strategy → Execution → Enablement."
+            }
+          }
+        ],
+        "/about-us": [],
+        "/left-sidebar": [],
+        "/test2": []
+      },
+      "components": [
+        "@enterprise/ds-ui"
+      ],
+      "routes": [
+        "/",
+        "/about-us",
+        "/test2",
+        "/right-sidebar",
+        "/left-sidebar",
+        "/infraflow"
+      ],
+      "theme": {
+        "brandPrimary": "#c10101",
+        "brandPrimaryHover": "#9a0101",
+        "brandPrimaryLight": "#f9e6e6",
+        "brandPrimaryBorder": "#e9a6a6",
+        "brandNavy": "#0d2847",
+        "brandNavySubtle": "#eaf0f6",
+        "accentBlue": "#2563eb",
+        "borderFocus": "#c10101",
+        "bgPage": "#f8fafc",
+        "bgSurface": "#ffffff",
+        "bgSubtle": "#f1f5f9",
+        "borderDefault": "#e2e8f0",
+        "textMain": "#0f172a",
+        "textMuted": "#64748b",
+        "stateSuccess": "#16a34a",
+        "stateWarning": "#d97706",
+        "stateDanger": "#dc2626",
+        "stateInfo": "#0284c7",
+        "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "fontHeading": "inherit",
+        "fontMono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+        "fontBase": "14px",
+        "lineHeightBase": "1.5",
+        "letterSpacingHeading": "-0.02em",
+        "radiusMd": "8px",
+        "radiusLg": "12px",
+        "shadowStyle": "subtle",
+        "density": "standard"
+      },
+      "updatedAt": "2026-12-10",
+      "menuMeta": {
+        "__order": [
+          "/",
+          "/about-us",
+          "/test2",
+          "group:section-860-860",
+          "/right-sidebar",
+          "/left-sidebar",
+          "group:section-756-756",
+          "/infraflow"
+        ],
+        "/": {
+          "label": "Home",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": false
+        },
+        "/about-us": {
+          "label": "about us",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": false
+        },
+        "/test2": {
+          "label": "test2",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": false
+        },
+        "group:section-860-860": {
+          "label": "Layouts",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": true,
+          "defaultOpen": false
+        },
+        "/right-sidebar": {
+          "label": "right sidebar",
+          "visibility": "both",
+          "badge": "",
+          "group": "group:section-860-860",
+          "indent": 1,
+          "isGroup": false
+        },
+        "/left-sidebar": {
+          "label": "Left Sidebar",
+          "visibility": "both",
+          "badge": "",
+          "group": "group:section-860-860",
+          "indent": 1,
+          "isGroup": false
+        },
+        "group:section-756-756": {
+          "label": "Settings",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": true,
+          "defaultOpen": false
+        },
+        "/infraflow": {
+          "label": "infraflow",
+          "visibility": "both",
+          "badge": "",
+          "group": "group:section-756-756",
+          "indent": 1,
+          "isGroup": false
+        }
+      },
+      "routeLayouts": {
+        "/left-sidebar": {
+          "sidebarTemplate": "dark-rail",
+          "rightSidebarTemplate": "none"
+        },
+        "/right-sidebar": {
+          "sidebarTemplate": "none",
+          "rightSidebarTemplate": "classic-card"
+        },
+        "/": {
+          "rightSidebarTemplate": "none",
+          "sidebarTemplate": "none"
+        },
+        "/infraflow": {
+          "rightSidebarTemplate": "none",
+          "sidebarTemplate": "navy-brand-panel"
+        },
+        "/about-us": {
+          "sidebarTemplate": "none",
+          "rightSidebarTemplate": "classic-card"
+        },
+        "/test2": {
+          "sidebarTemplate": "dark-rail"
+        }
+      },
+      "brandingEnabled": true
+    },
+    {
+      "id": "PRJ-1003",
+      "name": "Barcode Management",
+      "slug": "barcode-management",
+      "description": "Asset tracking, QR/barcode scanning, and maintenance management tenant.",
+      "owner": "Platform Team",
+      "framework": "React 19 + Next.js 15",
+      "architecture": "hybrid",
+      "router": "App Router",
+      "styling": "Tailwind CSS + DS Tokens",
+      "typescript": true,
+      "status": "Active",
+      "version": "0.1.0",
+      "complianceScore": 95,
+      "headerTemplate": "frosted-enterprise",
+      "footerTemplate": "corporate-legal-bar",
+      "sidebarTemplate": "none",
+      "rightSidebarTemplate": "none",
+      "sidebarPosition": "left",
+      "sections": [
+        {
+          "type": "features",
+          "variant": "three-column",
+          "props": {
+            "badge": "Capabilities",
+            "title": "Everything your teams need to ship",
+            "subtitle": "Shared React primitives, live semantic tokens, and zero-drift tenant theming.",
+            "tone": "surface",
+            "items": [
+              {
+                "title": "Instant Token Sync",
+                "subtitle": "Update brand colors, typography, and spacing across every tenant in real time."
+              },
+              {
+                "title": "Multi-Tenant Routing",
+                "subtitle": "Isolated tenant configurations with shared high-performance Next.js runtime."
+              },
+              {
+                "title": "Enterprise Security",
+                "subtitle": "Role-based access, audit trails, and strict WCAG AA contrast compliance."
+              }
+            ]
+          }
+        },
+        {
+          "type": "hero",
+          "variant": "centered-gradient",
+          "props": {
+            "badge": "Enterprise Platform",
+            "title": "Build & scale faster with unified design tokens",
+            "subtitle": "Consistent UI components, multi-tenant branding, and governed workflows out of the box.",
+            "primaryCta": "Get Started",
+            "secondaryCta": "Live Demo",
+            "tone": "surface"
+          }
+        },
+        {
+          "type": "cta-newsletter",
+          "variant": "split-banner",
+          "props": {
+            "title": "Ready to launch your tenant workspace?",
+            "subtitle": "Start building with shared @enterprise/ds-ui components in minutes.",
+            "primaryCta": "Launch Workspace",
+            "tone": "navy"
+          }
+        }
+      ],
+      "components": [
+        "Button",
+        "StatusPill",
+        "Avatar",
+        "DataTable"
+      ],
+      "routes": [
+        "/",
+        "/login",
+        "/scan",
+        "/maintenance",
+        "/assets",
+        "/test3",
+        "/test4",
+        "/test2",
+        "/disclaimer",
+        "/privacy-notice"
+      ],
+      "theme": {
+        "brandPrimary": "#0f766e",
+        "brandPrimaryHover": "#0d5e58",
+        "brandPrimaryLight": "#eaf8f0",
+        "brandPrimaryBorder": "#bbf7d0",
+        "brandNavy": "#0d2847",
+        "brandNavySubtle": "#eaf0f6",
+        "accentBlue": "#c56002",
+        "borderFocus": "#009b4d",
+        "bgPage": "#f8fafc",
+        "bgSurface": "#ffffff",
+        "bgSubtle": "#f1f5f9",
+        "borderDefault": "#e2e8f0",
+        "textMain": "#0f172a",
+        "textMuted": "#64748b",
+        "stateSuccess": "#16a34a",
+        "stateWarning": "#d97706",
+        "stateDanger": "#dc2626",
+        "stateInfo": "#0284c7",
+        "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "fontHeading": "inherit",
+        "fontMono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+        "fontBase": "14px",
+        "lineHeightBase": "1.5",
+        "letterSpacingHeading": "-0.02em",
+        "radiusMd": "8px",
+        "radiusLg": "12px",
+        "shadowStyle": "subtle",
+        "density": "standard"
+      },
+      "updatedAt": "2026-12-05",
+      "routeSections": {
+        "/test3": [
+          {
+            "type": "features",
+            "variant": "bento-grid"
+          },
+          {
+            "type": "testimonials",
+            "variant": "grid-cards"
+          },
+          {
+            "type": "pricing",
+            "variant": "three-tier"
+          }
+        ],
+        "/disclaimer": [
+          {
+            "type": "grid-system",
+            "variant": "1-col",
+            "props": {
+              "items": [
+                {
+                  "title": "Disclaimer",
+                  "component": "kpi",
+                  "blocks": [
+                    {
+                      "component": "el-paragraph",
+                      "title": "",
+                      "html": "",
+                      "variant": "body",
+                      "props": {
+                        "align": "left",
+                        "body": "The information, content, materials, products and services available on this website are provided for general informational purposes only. While we make reasonable efforts to keep the information accurate, complete and up to date, we do not guarantee that all content on this website will always be accurate, complete, reliable, suitable or available.\n\nWe may update, modify, suspend or remove any part of this website, its content, products or services at any time without prior notice.\n\nYour use of this website is at your own risk. To the fullest extent permitted by applicable law, [Company/Website Name], its directors, employees, affiliates, partners and service providers shall not be liable for any direct, indirect, incidental, consequential, special or other loss, damage, cost or expense arising from or connected with:"
+                      }
+                    },
+                    {
+                      "component": "el-list",
+                      "title": "Action",
+                      "html": "",
+                      "variant": "bullet",
+                      "props": {
+                        "title": "",
+                        "body": "use of, or inability to use, this website;\nreliance on information or materials available on this website;\nerrors, omissions, interruptions, delays, viruses or technical issues;\nunauthorised access to, alteration of, or loss of data; or\ncontent, products, services or actions of thir"
+                      }
+                    },
+                    {
+                      "component": "el-paragraph",
+                      "title": "Action",
+                      "html": "",
+                      "variant": "body",
+                      "props": {
+                        "body": "This disclaimer shall be governed by the laws of [Country/State], and courts located in [City/State] shall have jurisdiction, subject to applicable law.\n\nIf any part of this disclaimer is found invalid or unenforceable, the remaining provisions will continue in effect.\n\nFor questions, contact us at [email address].\n\nThis is a more flexible version of the Jindal page’s key protections—accuracy, external links, liability, downloads and copyright—but is suitable as a base for most business, portfolio, service, e-commerce or informational websites. jindalsteel.in\n\nImportant: no disclaimer is universally “legally safe” by itself. For e-commerce, finance, healthcare, education, jobs, AI tools, or websites collecting personal data, it should be paired with tailored Terms of Use, Privacy Policy, Cookie Policy, refund/shipping policy (if applicable), and a lawyer’s review for the target jurisdiction."
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "/privacy-notice": [
+          {
+            "type": "grid-system",
+            "variant": "1-col",
+            "props": {
+              "gap": "8",
+              "items": [
+                {
+                  "blocks": [
+                    {
+                      "component": "el-paragraph",
+                      "title": "",
+                      "html": "",
+                      "variant": "body",
+                      "props": {
+                        "body": "[Company Name] respects your privacy and is committed to protecting personal data that we collect through this website, our products, services, communications and business interactions. This Privacy Notice explains what data we collect, why we use it, how we protect it, when we share it, and the choices available to you.\n\nThis notice should be read together with our [Cookie Policy] and [Terms of Use]."
+                      }
+                    },
+                    {
+                      "component": "el-heading",
+                      "title": "Action",
+                      "html": "",
+                      "variant": "eyebrow",
+                      "props": {
+                        "badge": "1. Personal data we may collect",
+                        "subtitle": "Depending on how you interact with us, we may collect: - Identity and contact details: name, email address, phone number, postal address and company details. - Account and transaction details: login credentials, order details, billing, payment and delivery information. - Enquiry and communication de",
+                        "text": "1. Personal data we may collect"
+                      }
+                    },
+                    {
+                      "component": "el-list",
+                      "title": "Action",
+                      "html": "",
+                      "variant": "bullet",
+                      "props": {
+                        "title": "",
+                        "body": "Identity and contact details: name, email address, phone number, postal address and company details. Account and transaction details: login credentials, order details, billing, payment and delivery information. Enquiry and communication details: messages, feedback, support requests and correspondence with us.\nTechnical and usage data: IP address, browser type, device identifiers, pages visited, referral URLs, approximate location and cookie-related data.\nRecruitment data: CV/resume, education, employment history, skills and other information submitted in a job application.\nOther information you voluntarily provide through forms, surveys, events or social-media interactions."
+                      }
+                    },
+                    {
+                      "component": "el-paragraph",
+                      "title": "Action",
+                      "html": "",
+                      "variant": "body",
+                      "props": {
+                        "body": "Please do not provide sensitive or confidential information unless we specifically request it and it is necessary for the stated purpose."
+                      }
+                    },
+                    {
+                      "component": "el-richtext",
+                      "title": "Action",
+                      "html": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "menuMeta": {
+        "__order": [
+          "/",
+          "/login",
+          "group:section-218-218",
+          "/scan",
+          "/maintenance",
+          "/assets",
+          "group:section-609-609",
+          "/test3",
+          "/test4",
+          "/test2",
+          "group:section-521-521",
+          "/disclaimer",
+          "/privacy-notice"
+        ],
+        "/": {
+          "label": "Home",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": false
+        },
+        "/login": {
+          "label": "login",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": false
+        },
+        "group:section-218-218": {
+          "label": "Assets",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": true,
+          "defaultOpen": false
+        },
+        "/scan": {
+          "label": "scan",
+          "visibility": "both",
+          "badge": "",
+          "group": "group:section-218-218",
+          "indent": 1,
+          "isGroup": false
+        },
+        "/maintenance": {
+          "label": "maintenance",
+          "visibility": "both",
+          "badge": "",
+          "group": "group:section-218-218",
+          "indent": 1,
+          "isGroup": false
+        },
+        "/assets": {
+          "label": "assets",
+          "visibility": "both",
+          "badge": "",
+          "group": "group:section-218-218",
+          "indent": 1,
+          "isGroup": false
+        },
+        "group:section-609-609": {
+          "label": "Test Pages",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": true,
+          "defaultOpen": false
+        },
+        "/test3": {
+          "label": "test3",
+          "visibility": "both",
+          "badge": "",
+          "group": "group:section-609-609",
+          "indent": 1,
+          "isGroup": false
+        },
+        "/test4": {
+          "label": "test4",
+          "visibility": "both",
+          "badge": "",
+          "group": "group:section-609-609",
+          "indent": 1,
+          "isGroup": false
+        },
+        "/test2": {
+          "label": "test2",
+          "visibility": "both",
+          "badge": "",
+          "group": "group:section-609-609",
+          "indent": 1,
+          "isGroup": false
+        },
+        "group:section-521-521": {
+          "label": "Other Links",
+          "visibility": "both",
+          "badge": "",
+          "group": "",
+          "indent": 0,
+          "isGroup": true,
+          "defaultOpen": false
+        },
+        "/disclaimer": {
+          "label": "disclaimer",
+          "visibility": "both",
+          "badge": "",
+          "group": "group:section-521-521",
+          "indent": 1,
+          "isGroup": false
+        },
+        "/privacy-notice": {
+          "label": "privacy-notice",
+          "visibility": "both",
+          "badge": "",
+          "group": "group:section-521-521",
+          "indent": 1,
+          "isGroup": false
+        }
+      }
+    },
+    {
+      "id": "PRJ-STUDIO",
+      "name": "DS Studio",
+      "slug": "ds-studio",
+      "description": "Shared UI component catalog, section designer, and design system tooling.",
+      "owner": "Design System Team",
+      "framework": "React 19 + Next.js 15",
+      "architecture": "hybrid",
+      "router": "App Router",
+      "styling": "Tailwind CSS + DS Tokens",
+      "typescript": true,
+      "status": "Active",
+      "version": "0.1.0",
+      "complianceScore": 100,
+      "headerTemplate": "frosted-enterprise",
+      "footerTemplate": "enterprise-columns",
+      "sidebarTemplate": "dark-rail",
+      "rightSidebarTemplate": "none",
+      "sidebarPosition": "left",
+      "sections": [],
+      "routeSections": {},
+      "components": [
+        "@enterprise/ds-ui"
+      ],
+      "routes": [
+        "/",
+        "/catalog"
+      ],
+      "theme": {
+        "brandPrimary": "#009b4d",
+        "brandPrimaryHover": "#007a3d",
+        "brandPrimaryLight": "#eaf8f0",
+        "brandPrimaryBorder": "#bbf7d0",
+        "brandNavy": "#0d2847",
+        "brandNavySubtle": "#eaf0f6",
+        "accentBlue": "#2563eb",
+        "borderFocus": "#009b4d",
+        "bgPage": "#f8fafc",
+        "bgSurface": "#ffffff",
+        "bgSubtle": "#f1f5f9",
+        "borderDefault": "#e2e8f0",
+        "textMain": "#0f172a",
+        "textMuted": "#64748b",
+        "stateSuccess": "#16a34a",
+        "stateWarning": "#d97706",
+        "stateDanger": "#dc2626",
+        "stateInfo": "#0284c7",
+        "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "fontBase": "14px",
+        "radiusMd": "8px",
+        "radiusLg": "12px",
+        "shadowStyle": "subtle",
+        "density": "standard"
+      },
+      "updatedAt": "2026-12-07",
+      "menuMeta": {}
+    },
+    {
+      "id": "PRJ-1004",
+      "name": "SalarySphere",
+      "slug": "salarysphere",
+      "description": "Enterprise React + Next.js application powered by Design System tokens.",
+      "owner": "Platform Team",
+      "framework": "React 19 + Next.js 15",
+      "architecture": "hybrid",
+      "router": "App Router",
+      "styling": "Tailwind CSS + DS Tokens",
+      "typescript": true,
+      "status": "Active",
+      "version": "0.1.0",
+      "complianceScore": 95,
+      "headerTemplate": "frosted-enterprise",
+      "footerTemplate": "enterprise-columns",
+      "sidebarTemplate": "classic-card",
+      "rightSidebarTemplate": "none",
+      "sidebarPosition": "left",
+      "sections": [],
+      "routeSections": {},
+      "components": [
+        "@enterprise/ds-ui"
+      ],
+      "routes": [
+        "/",
+        "/dashboard",
+        "/users",
+        "/settings",
+        "/login"
+      ],
+      "theme": {
+        "brandPrimary": "#009b4d",
+        "brandPrimaryHover": "#007a3d",
+        "brandPrimaryLight": "#eaf8f0",
+        "brandPrimaryBorder": "#bbf7d0",
+        "brandNavy": "#0d2847",
+        "brandNavySubtle": "#eaf0f6",
+        "accentBlue": "#2563eb",
+        "borderFocus": "#009b4d",
+        "bgPage": "#f8fafc",
+        "bgSurface": "#ffffff",
+        "bgSubtle": "#f1f5f9",
+        "borderDefault": "#e2e8f0",
+        "textMain": "#0f172a",
+        "textMuted": "#64748b",
+        "stateSuccess": "#16a34a",
+        "stateWarning": "#d97706",
+        "stateDanger": "#dc2626",
+        "stateInfo": "#0284c7",
+        "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "fontBase": "14px",
+        "radiusMd": "8px",
+        "radiusLg": "12px",
+        "shadowStyle": "subtle",
+        "density": "standard"
+      },
+      "updatedAt": "2026-12-04"
+    },
+    {
+      "id": "PRJ-1005",
+      "name": "JobTrack AI",
+      "slug": "jobtrack-ai",
+      "description": "From job search to offer letter — your AI career co-pilot.\nAI-powered job application tracking portal for managing career pipelines, interview stages, resume versions, and follow-up reminders in one unified workspace.",
+      "owner": "Platform Team",
+      "framework": "React 19 + Next.js 15",
+      "architecture": "hybrid",
+      "router": "App Router",
+      "styling": "Tailwind CSS + DS Tokens",
+      "typescript": true,
+      "status": "Active",
+      "version": "0.1.0",
+      "complianceScore": 95,
+      "headerTemplate": "frosted-enterprise",
+      "footerTemplate": "enterprise-columns",
+      "sidebarTemplate": "classic-card",
+      "rightSidebarTemplate": "none",
+      "sidebarPosition": "left",
+      "sections": [],
+      "routeSections": {},
+      "components": [
+        "@enterprise/ds-ui"
+      ],
+      "routes": [
+        "/",
+        "/dashboard"
+      ],
+      "theme": {
+        "brandPrimary": "#4f46e5",
+        "brandPrimaryHover": "#4f46e5",
+        "brandPrimaryLight": "#eaf8f0",
+        "brandPrimaryBorder": "#bbf7d0",
+        "brandNavy": "#0d2847",
+        "brandNavySubtle": "#eaf0f6",
+        "accentBlue": "#2563eb",
+        "borderFocus": "#009b4d",
+        "bgPage": "#f8fafc",
+        "bgSurface": "#ffffff",
+        "bgSubtle": "#f1f5f9",
+        "borderDefault": "#e2e8f0",
+        "textMain": "#0f172a",
+        "textMuted": "#64748b",
+        "stateSuccess": "#16a34a",
+        "stateWarning": "#d97706",
+        "stateDanger": "#dc2626",
+        "stateInfo": "#0284c7",
+        "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "fontBase": "14px",
+        "radiusMd": "8px",
+        "radiusLg": "12px",
+        "shadowStyle": "subtle",
+        "density": "standard"
+      },
+      "updatedAt": "2026-12-07",
+      "menuMeta": {}
+    }
+  ]
+}

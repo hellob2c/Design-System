@@ -1,0 +1,44 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  border-radius: 20px;
+  height: 32px;
+  width: 32px;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s;
+  overflow: hidden;
+}
+.open {
+  width: 180px;
+  border-color: #38bdf8;
+}
+.iconBtn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+.input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 11px;
+  width: 100%;
+}
+.closeBtn {
+  background: transparent;
+  border: none;
+  color: #a1a1aa;
+  cursor: pointer;
+  padding-right: 8px;
+  font-size: 10px;
+}

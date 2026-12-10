@@ -1,0 +1,70 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.label {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--color-text-secondary, #374151);
+}
+
+.selectContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.select {
+  width: 100%;
+  padding: 0.625rem 2.25rem 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--color-text-primary, #111827);
+  background-color: #ffffff;
+  border: 1px solid var(--color-border-subtle, #d1d5db);
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.select:focus {
+  border-color: var(--color-brand-primary, #f47920);
+  box-shadow: 0 0 0 3px rgba(244, 121, 32, 0.15);
+}
+
+.select:disabled {
+  background-color: var(--color-background-secondary, #f3f4f6);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.chevron {
+  position: absolute;
+  right: 0.75rem;
+  pointer-events: none;
+  color: var(--color-text-tertiary, #9ca3af);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.errorText {
+  font-size: 0.775rem;
+  color: #ef4444;
+}
+
+.hasError .select {
+  border-color: #ef4444;
+}
+
+.hasError .select:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+

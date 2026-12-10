@@ -1,0 +1,33 @@
+.wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  opacity: 0.08;
+  z-index: 10;
+  user-select: none;
+}
+
+.text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #000000;
+  transform: rotate(-25deg);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}

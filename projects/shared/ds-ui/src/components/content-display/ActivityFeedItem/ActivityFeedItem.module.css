@@ -1,0 +1,6 @@
+.item { display: flex; gap: 0.5rem; font-size: 0.825rem; align-items: flex-start; }
+.bullet { color: #f47920; font-size: 1.2rem; line-height: 1; }
+.content { display: flex; flex-direction: column; gap: 0.1rem; }
+.text { margin: 0; color: #111827; }
+.target { color: #f47920; font-weight: 600; }
+.time { font-size: 0.7rem; color: #9ca3af; }

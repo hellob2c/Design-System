@@ -1,0 +1,11 @@
+.wrapper { display: flex; flex-direction: column; gap: 0; }
+.step { display: flex; gap: 0.75rem; }
+.indicatorCol { display: flex; flex-direction: column; align-items: center; }
+.dot { width: 24px; height: 24px; border-radius: 50%; background: #e5e7eb; color: #6b7280; font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.current { background: #f47920; color: #ffffff; }
+.done { background: #10b981; color: #ffffff; }
+.line { width: 2px; flex: 1; min-height: 24px; background: #e5e7eb; margin: 4px 0; }
+.lineDone { background: #10b981; }
+.content { padding-bottom: 1.25rem; }
+.title { font-size: 0.85rem; color: #111827; }
+.desc { margin: 0.15rem 0 0; font-size: 0.75rem; color: #6b7280; }

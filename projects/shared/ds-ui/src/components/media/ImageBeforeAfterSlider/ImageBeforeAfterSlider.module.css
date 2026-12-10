@@ -1,0 +1,36 @@
+.container {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+}
+.preview {
+  position: relative;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+}
+.beforeHalf {
+  background: #3f3f46;
+  color: #fff;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid #38bdf8;
+  z-index: 2;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.afterHalf {
+  flex: 1;
+  background: #1e3a8a;
+  color: #93c5fd;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.range { width: 100%; margin-top: 8px; accent-color: #38bdf8; }

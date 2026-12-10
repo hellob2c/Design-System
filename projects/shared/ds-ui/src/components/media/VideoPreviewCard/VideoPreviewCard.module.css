@@ -1,0 +1,9 @@
+.card { border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; background: #ffffff; cursor: pointer; transition: transform 0.15s; }
+.card:hover { transform: translateY(-2px); }
+.posterWrap { position: relative; width: 100%; height: 130px; background: #111827; }
+.poster { object-fit: cover; opacity: 0.9; }
+.playOverlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.playIcon { width: 36px; height: 36px; border-radius: 50%; background: rgba(244, 121, 32, 0.9); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+.duration { position: absolute; bottom: 6px; right: 6px; background: rgba(0,0,0,0.75); color: #ffffff; font-size: 0.7rem; padding: 0.1rem 0.35rem; border-radius: 4px; font-family: monospace; }
+.footer { padding: 0.6rem 0.75rem; }
+.title { font-size: 0.825rem; font-weight: 600; color: #111827; }

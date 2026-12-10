@@ -1,0 +1,36 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #1f2937;
+  color: #ffffff;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  min-width: 44px;
+}
+
+.num {
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.lbl {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+.sep {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #6b7280;
+}

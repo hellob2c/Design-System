@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>End-to-End Project Studio — Enterprise Design System</title>
+  <link rel="stylesheet" href="./tokens/reset.css" />
+  <link rel="stylesheet" href="./tokens/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="projects" class="bg-[#f4f7fb] text-[var(--ds-text-main)] min-h-screen antialiased">
+
+  <div id="dsHeaderMount"></div>
+
+  <main class="flex-1 min-w-0 max-w-[1520px] w-full mx-auto px-4 sm:px-5 py-3 space-y-3">
+
+    <!-- Project Studio Header -->
+    <div class="ds-card p-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
+          <a href="./projects.html" class="font-semibold text-[var(--ds-accent-blue)] hover:underline">← All Projects</a>
+          <span>/</span>
+          <span id="studioSlugBadge" class="font-mono">loading...</span>
+        </div>
+        <div class="flex items-center gap-3 flex-wrap">
+          <h1 id="studioProjectTitle" class="text-xl font-extrabold text-[var(--ds-brand-navy)]">Loading Project...</h1>
+          <span id="studioStatusPill" class="ds-pill ds-pill-info">...</span>
+        </div>
+        <p id="studioWorkspacePath" class="text-xs font-mono text-slate-500 mt-1"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a id="studioViewSiteBtn" href="#" target="_blank" rel="noopener noreferrer" class="ds-btn ds-btn-primary ds-btn-sm" title="Open Live Tenant Site">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Site
+        </a>
+        <button id="studioSyncScaffoldBtn" type="button" class="ds-icon-btn" title="Sync Scaffold to Disk" aria-label="Sync Scaffold to Disk">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </button>
+        <button id="studioDeleteTabJump" type="button" class="ds-icon-btn ds-icon-btn-danger" title="Delete Project" aria-label="Delete Project">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Studio Tabs -->
+    <div class="flex flex-wrap gap-2" id="studioTabs">
+      <button type="button" class="ds-btn ds-btn-primary ds-btn-sm" data-tab="config">1. Config &amp; DS Tokens</button>
+      <button type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm" data-tab="templates">2. Header &amp; Footer Templates</button>
+      <button type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm" data-tab="routes">3. Next.js Routes &amp; Pages</button>
+      <button type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm" data-tab="files">4. File Tree &amp; Code Editor</button>
+      <button type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm" data-tab="danger">5. Danger Zone (Delete)</button>
+    </div>
+
+    <!-- TAB 1: CONFIG & TOKENS (COMPACT SINGLE-SCREEN LAYOUT) -->
+    <section id="tab-config" class="ds-card p-4 sm:p-5">
+      <form id="studioConfigForm" class="space-y-3.5">
+        <!-- Row 1 & 2: Project Identity, Stack & Description in compact 4-col grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="cfgName" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Project Name</label>
+            <input id="cfgName" type="text" class="ds-input py-1.5 text-sm" required />
+          </div>
+          <div>
+            <label for="cfgOwner" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Owner</label>
+            <input id="cfgOwner" type="text" class="ds-input py-1.5 text-sm" required />
+          </div>
+          <div>
+            <label for="cfgVersion" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Version</label>
+            <input id="cfgVersion" type="text" class="ds-input py-1.5 text-sm font-mono" />
+          </div>
+          <div>
+            <label for="cfgStatus" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Status</label>
+            <select id="cfgStatus" class="ds-select py-1.5 text-sm">
+              <option value="Active">Active</option>
+              <option value="In Review">In Review</option>
+              <option value="Draft">Draft</option>
+              <option value="Archived">Archived</option>
+            </select>
+          </div>
+          <div>
+            <label for="cfgArch" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Architecture</label>
+            <select id="cfgArch" class="ds-select py-1.5 text-sm">
+              <option value="layer-based">Layer-Based</option>
+              <option value="feature-based">Feature-Based</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
+          </div>
+          <div>
+            <label for="cfgRouter" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Next.js Router</label>
+            <select id="cfgRouter" class="ds-select py-1.5 text-sm">
+              <option value="App Router">App Router</option>
+              <option value="Pages Router">Pages Router</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="cfgDesc" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Description</label>
+            <input id="cfgDesc" type="text" class="ds-input py-1.5 text-sm" placeholder="Describe this tenant project..." />
+          </div>
+        </div>
+
+        <!-- Row 3: Compact Design Tokens Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+            <label for="cfgPrimary" class="text-[11px] font-bold text-slate-600 whitespace-nowrap">Primary</label>
+            <input id="cfgPrimary" type="color" class="w-14 h-7 rounded cursor-pointer border border-slate-300 bg-white p-0.5" />
+          </div>
+          <div class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+            <label for="cfgNavy" class="text-[11px] font-bold text-slate-600 whitespace-nowrap">Navy</label>
+            <input id="cfgNavy" type="color" class="w-14 h-7 rounded cursor-pointer border border-slate-300 bg-white p-0.5" />
+          </div>
+          <div class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+            <label for="cfgRadius" class="text-[11px] font-bold text-slate-600 whitespace-nowrap">Radius</label>
+            <select id="cfgRadius" class="ds-select py-1 px-2 text-xs w-auto">
+              <option value="4px">4px</option>
+              <option value="8px">8px</option>
+              <option value="12px">12px</option>
+            </select>
+          </div>
+          <div class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+            <label for="cfgCompliance" class="text-[11px] font-bold text-slate-600 whitespace-nowrap">DS Score %</label>
+            <input id="cfgCompliance" type="number" min="0" max="100" class="ds-input py-1 px-2 text-xs w-20 text-right font-bold" />
+          </div>
+        </div>
+
+        <!-- Row 4: Compact Shared Library + Header/Footer Summary Link + Save -->
+        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="ds-pill ds-pill-success">● @enterprise/ds-ui</span>
+            <span id="cfgHeaderBadge" class="ds-pill ds-pill-info">Header: Random</span>
+            <span id="cfgFooterBadge" class="ds-pill ds-pill-info">Footer: Random</span>
+            <button type="button" id="jumpToTemplatesTabBtn" class="text-xs font-bold text-[var(--ds-accent-blue)] hover:underline ml-1">
+              Customize in Header &amp; Footer Studio →
+            </button>
+          </div>
+          <button type="submit" class="ds-btn ds-btn-primary ds-btn-sm">Save Config &amp; Sync Next.js Files</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TAB 2: STICKY SPLIT-PANE HEADER & FOOTER STUDIO -->
+    <section id="tab-templates" class="hidden space-y-4">
+      <div class="ds-card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-base font-extrabold text-[var(--ds-brand-navy)]">Dynamic Header &amp; Footer Studio</h2>
+            <span class="ds-pill ds-pill-success">Live Synced</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Click any template on the left — the sticky preview on the right updates instantly using this tenant's real details and saves to your website.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="tplRandomizeNowBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm">🎲 Randomize Both</button>
+          <button id="tplAutoRandomModeBtn" type="button" class="ds-btn ds-btn-ghost ds-btn-sm">Auto-Random Mode</button>
+          <button id="tplApplyWebsiteBtn" type="button" class="ds-btn ds-btn-primary ds-btn-sm">Save &amp; Sync</button>
+        </div>
+      </div>
+
+      <!-- Split-Pane: Left Compact Selector Rail (4 cols) + Right Sticky Live Website Preview (8 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left Compact Picker Rail -->
+        <aside class="lg:col-span-4 ds-card p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <div class="ds-view-toggle w-full" role="group" aria-label="Switch template section">
+              <button id="tplKindHeaderBtn" type="button" class="ds-view-toggle-btn active flex-1 justify-center" data-tpl-kind="header">
+                Headers (6)
+              </button>
+              <button id="tplKindFooterBtn" type="button" class="ds-view-toggle-btn flex-1 justify-center" data-tpl-kind="footer">
+                Footers (6)
+              </button>
+            </div>
+          </div>
+
+          <div id="tplHeaderSection" class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Pick Header Style</span>
+              <button id="tplRandomHeaderBtn" type="button" class="text-xs font-bold text-[var(--ds-brand-primary)] hover:underline cursor-pointer">🎲 Random Header</button>
+            </div>
+            <div id="headerTemplatesGrid" class="space-y-2.5 max-h-[640px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <div id="tplFooterSection" class="hidden space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Pick Footer Style</span>
+              <button id="tplRandomFooterBtn" type="button" class="text-xs font-bold text-[var(--ds-brand-primary)] hover:underline cursor-pointer">🎲 Random Footer</button>
+            </div>
+            <div id="footerTemplatesGrid" class="space-y-2.5 max-h-[640px] overflow-y-auto pr-1"></div>
+          </div>
+        </aside>
+
+        <!-- Right Sticky Browser-Framed Live Website Preview -->
+        <div class="lg:col-span-8 lg:sticky lg:top-14 ds-card overflow-hidden">
+          <!-- Browser Chrome Header -->
+          <div class="px-4 py-3 bg-slate-900 text-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              </div>
+              <div id="tplPreviewUrl" class="px-3 py-1 rounded-md bg-slate-800 text-[11px] font-mono text-slate-300 truncate max-w-xs sm:max-w-md">
+                http://localhost:3100/tenant
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <div class="inline-flex rounded-lg bg-slate-800 p-0.5 text-[11px] font-semibold">
+                <button type="button" id="tplViewportDesktopBtn" data-preview-viewport="desktop" class="px-2.5 py-1 rounded-md bg-white text-slate-900">Desktop</button>
+                <button type="button" id="tplViewportMobileBtn" data-preview-viewport="mobile" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white">Mobile</button>
+              </div>
+              <a id="tplViewLiveBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">
+                View Site ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Active Selection Telemetry Strip -->
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-[var(--ds-brand-navy)]">Dynamic Preview Using Current Tenant Details</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="tplSelectedHeaderPill" class="ds-pill ds-pill-info">Header: Random</span>
+              <span id="tplSelectedFooterPill" class="ds-pill ds-pill-info">Footer: Random</span>
+            </div>
+          </div>
+
+          <!-- Live Website Composition Stage -->
+          <div class="p-4 bg-[#eef2f7]">
+            <div id="tplCombinedPreview" class="w-full transition-all duration-200 rounded-2xl border border-slate-200 bg-[#f3f6fa] p-4 space-y-4 shadow-inner"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ROUTES & PAGES -->
+    <section id="tab-routes" class="hidden ds-card p-6 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-slate-100">
+        <div>
+          <h2 class="text-base font-bold text-[var(--ds-brand-navy)]">Next.js Routes &amp; Page Generator</h2>
+          <p class="text-xs text-slate-500">Add a route (e.g. <code>dashboard</code> or <code>settings/billing</code>) to scaffold a typed TSX page wired to Design System components.</p>
+        </div>
+        <form id="addRouteForm" class="flex flex-wrap items-center gap-2">
+          <input id="newRoutePath" type="text" class="ds-input w-48 text-sm font-mono" placeholder="/analytics" required />
+          <input id="newRouteTitle" type="text" class="ds-input w-48 text-sm" placeholder="Analytics Overview" />
+          <button type="submit" class="ds-btn ds-btn-primary ds-btn-sm">+ Generate Route</button>
+        </form>
+      </div>
+
+      <div id="studioRoutesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- TAB 3: FILE TREE & CODE EDITOR -->
+    <section id="tab-files" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <aside class="lg:col-span-4 ds-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-[var(--ds-brand-navy)]">Workspace Files</h2>
+          <button id="newFileBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm">+ New File</button>
+        </div>
+        <div id="studioFileList" class="space-y-1 max-h-[520px] overflow-y-auto"></div>
+      </aside>
+
+      <div class="lg:col-span-8 ds-card p-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <span id="editorActivePath" class="font-mono text-xs font-bold text-[var(--ds-brand-navy)]">Select a file from the left tree</span>
+          <div class="flex items-center gap-2">
+            <button id="deleteFileBtn" type="button" class="ds-btn ds-btn-danger ds-btn-sm hidden">Delete File</button>
+            <button id="saveFileBtn" type="button" class="ds-btn ds-btn-primary ds-btn-sm" disabled>Save File to Disk</button>
+          </div>
+        </div>
+        <textarea id="fileCodeEditor" rows="20" class="w-full font-mono text-xs bg-slate-900 text-slate-100 rounded-xl p-4 outline-none border border-slate-800 leading-relaxed" placeholder="Select any generated Next.js file to inspect or edit its source code..."></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 4: DANGER ZONE (DELETE PROJECT END-TO-END) -->
+    <section id="tab-danger" class="hidden ds-card p-6 border-red-200 bg-red-50/30 space-y-4">
+      <div>
+        <h2 class="text-base font-bold text-red-800">Delete React + Next.js Project End-to-End</h2>
+        <p class="text-xs text-red-700 mt-1">
+          Permanently removes this project from the database AND deletes all scaffolded files inside
+          <code id="dangerSlugCode" class="font-bold"></code>. This action cannot be undone.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 max-w-xl">
+        <input id="deleteConfirmSlugInput" type="text" class="ds-input flex-1 font-mono text-sm" placeholder="Type project slug to confirm..." />
+        <button id="confirmDeleteProjectBtn" type="button" class="ds-btn ds-btn-danger">Permanently Delete Project</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/components-data.js"></script>
+  <script src="./js/templates-data.js"></script>
+  <script src="./js/project-editor.js"></script>
+</body>
+</html>

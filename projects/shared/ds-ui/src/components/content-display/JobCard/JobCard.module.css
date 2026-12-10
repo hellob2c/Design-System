@@ -1,0 +1,297 @@
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--tm-surface, #ffffff);
+  border: 1px solid var(--tm-border, #edf2f7);
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  font-family: inherit;
+  box-sizing: border-box;
+  width: 100%;
+  gap: 16px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cardClickable {
+  cursor: pointer;
+}
+
+.cardClickable:hover {
+  border-color: var(--tm-border-strong, #cbd5e1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+.cardDetailed {
+  padding: 18px 24px;
+}
+
+/* Left Section */
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cardDetailed .leftSection {
+  align-items: flex-start;
+}
+
+/* Rounded square leading icon */
+.iconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: var(--tm-surface-muted, #f8fafc);
+  border: 1px solid var(--tm-border, #e2e8f0);
+  color: var(--tm-text-secondary, #64748b);
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.card:hover .iconContainer {
+  background-color: var(--tm-neutral-soft, #f1f5f9);
+  color: var(--tm-text-primary, #1e293b);
+  border-color: var(--tm-border-strong, #cbd5e1);
+}
+
+.infoContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--tm-text-primary, #1e293b);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tm-text-secondary, #64748b);
+  letter-spacing: 0.01em;
+}
+
+/* Detailed Variant: Metadata Row */
+.metaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tm-text-secondary, #64748b);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.metaIcon {
+  color: var(--tm-text-secondary, #64748b);
+  flex-shrink: 0;
+}
+
+.metaLabel {
+  white-space: nowrap;
+}
+
+/* Right Section */
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Deadline Pill - neutral, subtle date info */
+.deadlinePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--tm-surface-muted, #f8fafc);
+  color: var(--tm-text-secondary, #64748b);
+  border: 1px solid var(--tm-border, #e2e8f0);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.deadlineIcon {
+  color: var(--tm-text-muted, #94a3b8);
+  flex-shrink: 0;
+}
+
+/* Status Badges (e.g. Applied) */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.statusIcon {
+  color: var(--tm-primary, #16a34a);
+  flex-shrink: 0;
+}
+
+.status_applied {
+  background-color: var(--tm-primary-soft, #effcf4);
+  color: var(--tm-primary, #16a34a);
+  border: 1px solid var(--tm-primary-border, #bbf7d0);
+}
+
+.status_open {
+  background-color: var(--tm-surface-muted, #f8fafc);
+  color: var(--tm-text-secondary, #64748b);
+  border: 1px solid var(--tm-border, #e2e8f0);
+}
+
+.status_closed {
+  background-color: var(--tm-surface-hover, #f1f5f9);
+  color: var(--tm-text-secondary, #64748b);
+  border: 1px solid var(--tm-border, #e2e8f0);
+}
+
+.status_interview {
+  background-color: var(--tm-info-soft, #eff6ff);
+  color: var(--tm-info, #2563eb);
+  border: 1px solid var(--tm-info-border, #bfdbfe);
+}
+
+/* Action Button (e.g. View) */
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 76px;
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.actionBtnIcon {
+  flex-shrink: 0;
+}
+
+.actionBtn_outline-green {
+  background-color: var(--tm-primary, #009b4d);
+  border: 1.5px solid var(--tm-primary, #009b4d);
+  color: var(--tm-on-primary, #ffffff);
+}
+
+.actionBtn_outline-green:hover {
+  background-color: var(--tm-primary-hover, #007f3f);
+  border-color: var(--tm-primary-hover, #007f3f);
+  color: #ffffff;
+}
+
+.actionBtn_filled-green {
+  background-color: var(--tm-primary, #009b4d);
+  border: 1.5px solid var(--tm-primary, #009b4d);
+  color: var(--tm-on-primary, #ffffff);
+}
+
+.actionBtn_filled-green:hover {
+  background-color: var(--tm-primary-hover, #007f3f);
+  border-color: var(--tm-primary-hover, #007f3f);
+}
+
+.actionBtn_primary {
+  background-color: var(--tm-text-primary, #0f172a);
+  border: 1.5px solid var(--tm-text-primary, #0f172a);
+  color: var(--tm-surface, #ffffff);
+}
+
+.actionBtn_primary:hover {
+  background-color: var(--tm-text-primary, #1e293b);
+}
+
+.actionBtn_ghost {
+  background-color: transparent;
+  border: 1.5px solid transparent;
+  color: var(--tm-text-secondary, #475569);
+}
+
+.actionBtn_ghost:hover {
+  background-color: var(--tm-surface-hover, #f1f5f9);
+}
+
+/* Bookmark Button - subtle neutral container with primary icon when saved */
+.bookmarkBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: transparent;
+  border: 1px solid var(--tm-border, #e2e8f0);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.bookmarkBtn:hover {
+  background-color: var(--tm-surface-hover, #f1f5f9);
+  border-color: var(--tm-border-strong, #cbd5e1);
+  transform: translateY(-1px);
+}
+
+.bookmarkIcon {
+  color: var(--tm-text-secondary, #64748b);
+  transition: all 0.2s ease;
+}
+
+.bookmarkBtn:hover .bookmarkIcon {
+  color: var(--tm-primary, #009b4d);
+}
+
+.bookmarkIconSaved {
+  fill: var(--tm-primary, #009b4d);
+  color: var(--tm-primary, #009b4d);
+}
+
+@media (max-width: 768px) {
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .rightSection {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+}

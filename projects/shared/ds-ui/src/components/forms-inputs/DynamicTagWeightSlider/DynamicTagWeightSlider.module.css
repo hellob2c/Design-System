@@ -1,0 +1,15 @@
+.wrap {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+.title { font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 8px; }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.item { display: flex; flex-direction: column; gap: 2px; }
+.meta { display: flex; justify-content: space-between; font-size: 10px; color: #e4e4e7; }
+.meta strong { color: #0284c7; font-family: monospace; }
+.range { width: 100%; accent-color: #0284c7; }

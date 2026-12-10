@@ -1,0 +1,7 @@
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.75rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; width: 100%; font-size: 0.8rem; }
+.label { font-weight: 500; color: #334155; }
+.badge { font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 999px; }
+.ready { background: #ecfdf5; color: #047857; }
+.testing { background: #eff6ff; color: #1d4ed8; }
+.dispatched { background: rgba(244, 121, 32, 0.12); color: #f47920; }
+.hold { background: #fef2f2; color: #b91c1c; }

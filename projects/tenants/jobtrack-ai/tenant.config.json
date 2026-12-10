@@ -1,0 +1,53 @@
+{
+  "id": "PRJ-1005",
+  "name": "JobTrack AI",
+  "slug": "jobtrack-ai",
+  "description": "From job search to offer letter — your AI career co-pilot.\nAI-powered job application tracking portal for managing career pipelines, interview stages, resume versions, and follow-up reminders in one unified workspace.",
+  "owner": "Platform Team",
+  "architecture": "hybrid",
+  "router": "App Router",
+  "status": "Active",
+  "version": "0.1.0",
+  "complianceScore": 95,
+  "headerTemplate": "frosted-enterprise",
+  "footerTemplate": "enterprise-columns",
+  "sidebarTemplate": "classic-card",
+  "rightSidebarTemplate": "none",
+  "sidebarPosition": "left",
+  "sections": [],
+  "routeSections": {},
+  "components": [
+    "@enterprise/ds-ui"
+  ],
+  "routes": [
+    "/",
+    "/dashboard"
+  ],
+  "menuMeta": {},
+  "theme": {
+    "brandPrimary": "#4f46e5",
+    "brandPrimaryHover": "#4f46e5",
+    "brandPrimaryLight": "#eaf8f0",
+    "brandPrimaryBorder": "#bbf7d0",
+    "brandNavy": "#0d2847",
+    "brandNavySubtle": "#eaf0f6",
+    "accentBlue": "#2563eb",
+    "borderFocus": "#009b4d",
+    "bgPage": "#f8fafc",
+    "bgSurface": "#ffffff",
+    "bgSubtle": "#f1f5f9",
+    "borderDefault": "#e2e8f0",
+    "textMain": "#0f172a",
+    "textMuted": "#64748b",
+    "stateSuccess": "#16a34a",
+    "stateWarning": "#d97706",
+    "stateDanger": "#dc2626",
+    "stateInfo": "#0284c7",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "fontBase": "14px",
+    "radiusMd": "8px",
+    "radiusLg": "12px",
+    "shadowStyle": "subtle",
+    "density": "standard"
+  }
+}

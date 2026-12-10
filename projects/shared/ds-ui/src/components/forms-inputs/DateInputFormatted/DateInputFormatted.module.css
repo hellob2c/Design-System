@@ -1,0 +1,5 @@
+.wrapper { display: flex; flex-direction: column; gap: 0.35rem; width: 100%; }
+.label { font-size: 0.8rem; font-weight: 500; color: #4b5563; }
+.inputWrap { width: 100%; }
+.input { width: 100%; padding: 0.5rem 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.875rem; outline: none; font-family: inherit; }
+.input:focus { border-color: #f47920; }

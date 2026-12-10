@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Workbench — Dynamic Tools &amp; Subscription Console</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .wb-card { transition: transform 150ms ease, box-shadow 150ms ease; }
+    .wb-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(13, 40, 71, 0.16); }
+  </style>
+</head>
+<body class="bg-[#f3f6fa] text-slate-900 min-h-screen antialiased">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-[#0d2847] text-white flex items-center justify-center font-black text-xs shadow-sm">WB</span>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-extrabold text-[#0d2847]">Private Workbench Console</h1>
+            <span id="wbModeBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Connecting...</span>
+          </div>
+          <p class="text-[11px] text-slate-500">Auto-discovers current &amp; future Ops, Pure HTML, and React tools inside <code>.workbench/</code></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="http://127.0.0.1:3456/projects.html" target="wb_studio_projects" rel="noopener noreferrer" id="studioStatusPill" class="px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-white">
+          Studio :3456 • checking
+        </a>
+        <a href="http://127.0.0.1:3100" target="wb_runtime_root" rel="noopener noreferrer" id="runtimeStatusPill" class="px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-white">
+          Runtime :3100 • checking
+        </a>
+        <button id="openAllRelatedBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-[#0d2847] hover:bg-slate-800 text-white text-xs font-bold shadow-xs cursor-pointer" title="Open or refresh all checked related pages in browser tabs">
+          ↗ Open / Refresh Pages
+        </button>
+        <button id="openLogsBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold cursor-pointer">
+          View Logs
+        </button>
+        <button id="refreshBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold cursor-pointer">
+          ↻ Rescan Tools
+        </button>
+        <button id="openCreateModalBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-[#009b4d] hover:bg-[#007a3d] text-white text-xs font-bold shadow-xs cursor-pointer">
+          + New Tool
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 space-y-5">
+
+    <!-- KPI & Subscription Plan Simulator Strip -->
+    <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4" id="kpiGrid"></section>
+
+    <!-- Related Browser Pages Auto-Open / Refresh Bar -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#0d2847]">Browser Auto-Launch &amp; Refresh Targets</h2>
+            <span id="relatedPagesCountBadge" class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">0 selected</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-0.5">Select the pages to automatically open or refresh in-place once a run finishes (or click the button to trigger immediately).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+            <input id="autoRefreshAfterRunChk" type="checkbox" class="w-4 h-4 accent-[#009b4d] rounded" checked />
+            <span>Auto-open / refresh after run completes</span>
+          </label>
+          <button id="launchPagesBarBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-[#009b4d] hover:bg-[#007a3d] text-white text-xs font-bold cursor-pointer shadow-xs">
+            ↗ Open / Refresh All Selected
+          </button>
+        </div>
+      </div>
+      <div id="relatedPagesList" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- Sticky Filter & Subscription Preview Bar -->
+    <section class="bg-white/95 backdrop-blur border border-slate-200 rounded-2xl p-4 shadow-xs space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5" id="categoryTabs">
+          <button type="button" data-cat="all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0d2847] text-white cursor-pointer">All Tools</button>
+          <button type="button" data-cat="ops" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Ops Automation</button>
+          <button type="button" data-cat="html" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Pure HTML Tools</button>
+          <button type="button" data-cat="react" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">React Tools</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="searchInput" type="text" placeholder="Search tools, paths, descriptions..." class="w-56 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs outline-none focus:border-[#009b4d]" />
+          <select id="sizeFilter" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+            <option value="all">All Sizes</option>
+            <option value="mini">Mini (Small)</option>
+            <option value="standard">Standard (Medium)</option>
+            <option value="suite">Suite (Large)</option>
+          </select>
+          <select id="tierFilter" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+            <option value="all">All Tiers</option>
+            <option value="internal">Internal</option>
+            <option value="free">Starter (Free)</option>
+            <option value="pro">Pro</option>
+            <option value="enterprise">Enterprise</option>
+          </select>
+          <select id="planSimSelect" class="bg-emerald-50 border border-emerald-300 text-emerald-900 font-semibold rounded-lg px-2.5 py-1.5 text-xs" title="Preview which tools each subscription tier unlocks">
+            <option value="owner">View As: Owner (All Unlocked)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Tools Grid -->
+    <section id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></section>
+
+  </main>
+
+  <!-- Create New HTML / React Tool Modal -->
+  <div id="createModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="px-5 py-4 bg-[#eaf0f6] border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-extrabold text-[#0d2847]">Create New Workbench Tool</h2>
+          <p class="text-[11px] text-slate-600">Scaffolds inside <code>.workbench/html-tools</code> or <code>.workbench/react-tools</code> &amp; registers automatically.</p>
+        </div>
+        <button id="closeCreateModalBtn" type="button" class="text-slate-500 hover:text-slate-900 font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <form id="createToolForm" class="p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Tool Name *</label>
+            <input id="newToolName" type="text" required placeholder="e.g. Color Contrast Checker" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#009b4d]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Stack Category</label>
+            <select id="newToolCat" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs">
+              <option value="html">Pure HTML Tool</option>
+              <option value="react">React TSX Tool</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Tool Size</label>
+            <select id="newToolSize" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs">
+              <option value="mini">Mini (Small Utility)</option>
+              <option value="standard">Standard (Medium App)</option>
+              <option value="suite">Suite (Large SaaS)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Subscription Tier</label>
+            <select id="newToolTier" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs">
+              <option value="free">Starter (Free)</option>
+              <option value="pro" selected>Pro ($19/mo)</option>
+              <option value="enterprise">Enterprise ($79/mo)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Description</label>
+          <textarea id="newToolDesc" rows="2" placeholder="What problem does this tool solve?" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#009b4d]"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" id="cancelCreateModalBtn" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-[#009b4d] hover:bg-[#007a3d] text-white text-xs font-bold cursor-pointer">Create &amp; Register Tool</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Code / Logs / Output Viewer Modal -->
+  <div id="viewerModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-[#0d2847] text-white flex items-center justify-between">
+        <h3 id="viewerTitle" class="text-xs font-bold font-mono truncate">Output</h3>
+        <button id="closeViewerModalBtn" type="button" class="text-white/80 hover:text-white font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <pre id="viewerBody" class="p-4 bg-slate-900 text-slate-100 text-xs font-mono max-h-[70vh] overflow-auto whitespace-pre-wrap leading-relaxed"></pre>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm"></div>
+
+  <script>
+    (function () {
+      const FALLBACK_STATE = {
+        serverOnline: false,
+        servers: { studio: { online: false }, runtime: { online: false } },
+        plans: [
+          { id: 'free', name: 'Starter', monthlyPrice: 0, allowedStacks: ['html'], allowedSizes: ['mini'] },
+          { id: 'pro', name: 'Pro Creator', monthlyPrice: 19, allowedStacks: ['html', 'react'], allowedSizes: ['mini', 'standard'] },
+          { id: 'enterprise', name: 'Enterprise Suite', monthlyPrice: 79, allowedStacks: ['html', 'react'], allowedSizes: ['mini', 'standard', 'suite'] }
+        ],
+        tools: [
+          { id: 'ops-start-servers', name: 'Start Servers (:3456 & :3100)', category: 'ops', size: 'mini', subscriptionTier: 'internal', entryPath: '.workbench/ops/start-servers.bat', status: 'active', registered: true, existsOnDisk: true, description: 'Starts Studio (:3456) and Next.js Runtime (:3100).' },
+          { id: 'ops-rebuild-and-start', name: 'Rebuild Runtime & Restart All', category: 'ops', size: 'mini', subscriptionTier: 'internal', entryPath: '.workbench/ops/rebuild-and-start.bat', status: 'active', registered: true, existsOnDisk: true, description: 'Rebuilds @enterprise/runtime and restarts servers.' },
+          { id: 'ops-stop-servers', name: 'Stop All App Servers', category: 'ops', size: 'mini', subscriptionTier: 'internal', entryPath: '.workbench/ops/stop-servers.bat', status: 'active', registered: true, existsOnDisk: true, description: 'Stops active listeners on ports 3456 and 3100.' }
+        ]
+      };
+
+      const state = {
+        serverOnline: false,
+        servers: FALLBACK_STATE.servers,
+        plans: FALLBACK_STATE.plans,
+        tools: FALLBACK_STATE.tools,
+        relatedPages: [],
+        selectedPageIds: new Set(JSON.parse(localStorage.getItem('WB_SELECTED_PAGES_V1') || 'null') || []),
+        autoOpenAfterRun: localStorage.getItem('WB_AUTO_OPEN_V1') !== 'false',
+        runsByToolId: {},
+        openedWindowRefs: {},
+        filters: { cat: 'all', q: '', size: 'all', tier: 'all', simPlan: 'owner' }
+      };
+
+      function esc(v) {
+        return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function toast(msg, tone = 'success') {
+        const stack = document.getElementById('toastStack');
+        const el = document.createElement('div');
+        const border = tone === 'danger' ? 'border-l-red-500' : tone === 'warning' ? 'border-l-amber-400' : 'border-l-emerald-400';
+        el.className = `bg-[#0d2847] text-white px-4 py-3 rounded-xl shadow-lg text-xs font-medium border-l-4 ${border} flex items-center justify-between gap-3`;
+        el.innerHTML = `<span>${esc(msg)}</span><button type="button" class="text-slate-300 hover:text-white">✕</button>`;
+        el.querySelector('button').onclick = () => el.remove();
+        stack.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+
+      function isToolUnlocked(tool) {
+        if (state.filters.simPlan === 'owner') return true;
+        if (tool.subscriptionTier === 'internal') return false;
+        const plan = state.plans.find((p) => p.id === state.filters.simPlan);
+        if (!plan) return true;
+        const order = { free: 0, pro: 1, enterprise: 2 };
+        const planRank = order[plan.id] ?? 0;
+        const toolRank = order[tool.subscriptionTier] ?? 1;
+        return planRank >= toolRank && plan.allowedStacks.includes(tool.category) && plan.allowedSizes.includes(tool.size);
+      }
+
+      async function loadState() {
+        try {
+          const res = await fetch('/api/workbench/state');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          state.serverOnline = true;
+          state.servers = data.servers || FALLBACK_STATE.servers;
+          state.plans = data.plans?.length ? data.plans : FALLBACK_STATE.plans;
+          state.tools = data.tools || [];
+          state.relatedPages = data.relatedPages || [];
+          if (!localStorage.getItem('WB_SELECTED_PAGES_V1') && state.selectedPageIds.size === 0) {
+            state.relatedPages.filter((p) => p.defaultChecked).forEach((p) => state.selectedPageIds.add(p.id));
+          }
+        } catch {
+          state.serverOnline = false;
+        }
+        render();
+      }
+
+      function savePageSelection() {
+        try {
+          localStorage.setItem('WB_SELECTED_PAGES_V1', JSON.stringify(Array.from(state.selectedPageIds)));
+          localStorage.setItem('WB_AUTO_OPEN_V1', String(state.autoOpenAfterRun));
+        } catch {}
+      }
+
+      function openOrRefreshRelatedPages(fromUserClick = false) {
+        const chosen = state.relatedPages.filter((p) => state.selectedPageIds.has(p.id));
+        if (chosen.length === 0) {
+          if (fromUserClick) toast('Select at least one related page above to open/refresh.', 'warning');
+          return { opened: 0, blocked: 0 };
+        }
+        let opened = 0;
+        let blocked = 0;
+        chosen.forEach((p) => {
+          try {
+            const existing = state.openedWindowRefs[p.target];
+            let win = null;
+            if (existing && !existing.closed) {
+              win = window.open(p.url, p.target);
+            } else {
+              win = window.open(p.url, p.target);
+            }
+            if (win) {
+              state.openedWindowRefs[p.target] = win;
+              opened++;
+            } else {
+              blocked++;
+            }
+          } catch {
+            blocked++;
+          }
+        });
+        if (blocked > 0) {
+          toast(`Opened/refreshed ${opened} page(s); browser blocked ${blocked} popup(s). Click "↗ Open / Refresh All Selected" above.`, 'warning');
+        } else {
+          toast(`Opened / refreshed ${opened} related page(s) in browser!`, 'success');
+        }
+        return { opened, blocked };
+      }
+
+      function renderRelatedPagesBar() {
+        const listEl = document.getElementById('relatedPagesList');
+        const badgeEl = document.getElementById('relatedPagesCountBadge');
+        const chkEl = document.getElementById('autoRefreshAfterRunChk');
+        if (chkEl) chkEl.checked = state.autoOpenAfterRun;
+        const selectedCount = state.relatedPages.filter((p) => state.selectedPageIds.has(p.id)).length;
+        if (badgeEl) badgeEl.textContent = `${selectedCount} of ${state.relatedPages.length} selected`;
+        if (!listEl) return;
+        if (state.relatedPages.length === 0) {
+          listEl.innerHTML = `<span class="text-xs text-slate-400">Start Workbench Server to detect project &amp; runtime URLs.</span>`;
+          return;
+        }
+        listEl.innerHTML = state.relatedPages.map((p) => {
+          const checked = state.selectedPageIds.has(p.id);
+          const isOpen = state.openedWindowRefs[p.target] && !state.openedWindowRefs[p.target].closed;
+          return `
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs cursor-pointer transition ${checked ? 'border-emerald-300 bg-emerald-50/60 text-slate-900 font-semibold' : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-white'}">
+              <input type="checkbox" class="related-page-chk w-3.5 h-3.5 accent-[#009b4d]" data-page-id="${esc(p.id)}" ${checked ? 'checked' : ''} />
+              <span>${esc(p.label)}</span>
+              ${isOpen ? `<span class="px-1.5 py-0.2 rounded bg-emerald-600 text-white text-[9.5px] font-bold">Open</span>` : ''}
+            </label>
+          `;
+        }).join('');
+      }
+
+      function renderHeaderAndKpis() {
+        const badge = document.getElementById('wbModeBadge');
+        if (badge) {
+          badge.textContent = state.serverOnline ? '● Live Discovery (:3777)' : 'Static Mode (Run open-workbench.bat)';
+          badge.className = state.serverOnline
+            ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200'
+            : 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
+        }
+
+        const studioPill = document.getElementById('studioStatusPill');
+        const runtimePill = document.getElementById('runtimeStatusPill');
+        if (studioPill) {
+          const ok = state.servers?.studio?.online;
+          studioPill.textContent = ok ? '● Studio :3456 Online' : '○ Studio :3456 Offline';
+          studioPill.className = `px-3 py-1.5 rounded-full text-xs font-bold border ${ok ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'}`;
+        }
+        if (runtimePill) {
+          const ok = state.servers?.runtime?.online;
+          runtimePill.textContent = ok ? '● Runtime :3100 Online' : '○ Runtime :3100 Offline';
+          runtimePill.className = `px-3 py-1.5 rounded-full text-xs font-bold border ${ok ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'}`;
+        }
+
+        const planSel = document.getElementById('planSimSelect');
+        if (planSel && planSel.options.length <= 1) {
+          planSel.innerHTML = `<option value="owner">View As: Owner (All Unlocked)</option>` +
+            state.plans.map((p) => `<option value="${esc(p.id)}">Simulate: ${esc(p.name)} ($${p.monthlyPrice}/mo)</option>`).join('');
+        }
+
+        const total = state.tools.length;
+        const opsCount = state.tools.filter((t) => t.category === 'ops').length;
+        const htmlCount = state.tools.filter((t) => t.category === 'html').length;
+        const reactCount = state.tools.filter((t) => t.category === 'react').length;
+        const unregistered = state.tools.filter((t) => !t.registered).length;
+
+        const kpis = [
+          { label: 'Total Discovered Tools', val: total, tag: 'Dynamic', tone: 'bg-sky-50 text-sky-700' },
+          { label: 'Ops Automation', val: opsCount, tag: 'Internal', tone: 'bg-slate-100 text-slate-700' },
+          { label: 'Pure HTML Tools', val: htmlCount, tag: 'Zero-Build', tone: 'bg-emerald-50 text-emerald-700' },
+          { label: 'React TSX Tools', val: reactCount, tag: 'Modular', tone: 'bg-indigo-50 text-indigo-700' },
+          { label: 'New Unregistered', val: unregistered, tag: unregistered ? 'Auto-Found' : 'Synced', tone: unregistered ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700' }
+        ];
+        document.getElementById('kpiGrid').innerHTML = kpis.map((k) => `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${k.label}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${k.tone}">${k.tag}</span>
+            </div>
+            <div class="text-2xl font-black text-[#0d2847] mt-1">${k.val}</div>
+          </div>
+        `).join('');
+      }
+
+      function getFilteredTools() {
+        const q = state.filters.q.toLowerCase().trim();
+        return state.tools.filter((t) => {
+          const matchCat = state.filters.cat === 'all' || t.category === state.filters.cat;
+          const matchSize = state.filters.size === 'all' || t.size === state.filters.size;
+          const matchTier = state.filters.tier === 'all' || t.subscriptionTier === state.filters.tier;
+          const matchQ = !q || [t.name, t.id, t.description, t.entryPath].some((f) => String(f || '').toLowerCase().includes(q));
+          return matchCat && matchSize && matchTier && matchQ;
+        });
+      }
+
+      function renderTools() {
+        document.querySelectorAll('#categoryTabs button').forEach((b) => {
+          b.className = b.dataset.cat === state.filters.cat
+            ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0d2847] text-white cursor-pointer'
+            : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        });
+
+        const grid = document.getElementById('toolsGrid');
+        const list = getFilteredTools();
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div class="md:col-span-2 xl:col-span-3 bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center space-y-2">
+              <div class="text-sm font-bold text-slate-700">No tools match this filter yet.</div>
+              <p class="text-xs text-slate-500">Drop any HTML file in <code>.workbench/html-tools/{mini,standard,suite}</code> or React file in <code>.workbench/react-tools/{mini,standard,suite}</code>, or click <strong>+ New Tool</strong>.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const catBadge = {
+          ops: 'bg-slate-900 text-white',
+          html: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+          react: 'bg-sky-50 text-sky-800 border border-sky-200'
+        };
+        const sizeLabel = { mini: 'Mini', standard: 'Standard', suite: 'Suite' };
+
+        grid.innerHTML = list.map((t) => {
+          const unlocked = isToolUnlocked(t);
+          const disabled = t.status === 'disabled';
+          const runState = state.runsByToolId[t.id] || null;
+          const isRunning = runState && runState.status === 'running';
+          const relLaunchUrl = '/' + t.entryPath.replace(/^\.workbench\//, '');
+          const primaryBtn = t.category === 'ops'
+            ? `<button type="button" ${isRunning ? 'disabled' : ''} class="tool-act-btn px-3 py-1.5 rounded-lg ${isRunning ? 'bg-slate-400 cursor-wait' : 'bg-[#009b4d] hover:bg-[#007a3d] cursor-pointer'} text-white text-xs font-bold inline-flex items-center gap-1.5" data-action="run-ops" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}">${isRunning ? `⏳ ${runState.progress}%` : '▶ Run'}</button>`
+            : t.category === 'html'
+              ? `<a href="${esc(state.serverOnline ? relLaunchUrl : './' + t.entryPath.replace(/^\.workbench\//, ''))}" target="wb_html_${esc(t.id)}" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#009b4d] hover:bg-[#007a3d] text-white text-xs font-bold inline-flex items-center">↗ Launch</a>`
+              : `<button type="button" class="tool-act-btn px-3 py-1.5 rounded-lg bg-[#0d2847] hover:bg-slate-800 text-white text-xs font-bold cursor-pointer" data-action="read-code" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}">Inspect TSX</button>`;
+
+          const progressColor = !runState
+            ? 'bg-emerald-500'
+            : runState.status === 'failed'
+              ? 'bg-red-500'
+              : runState.status === 'completed'
+                ? 'bg-emerald-600'
+                : 'bg-[#009b4d]';
+
+          const progressBlock = runState ? `
+            <div class="rounded-xl border ${runState.status === 'failed' ? 'border-red-200 bg-red-50/50' : 'border-slate-200 bg-slate-50'} p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-bold ${runState.status === 'failed' ? 'text-red-700' : 'text-[#0d2847]'} truncate">${esc(runState.step || 'Running...')}</span>
+                <span class="font-mono font-extrabold shrink-0 ${runState.status === 'failed' ? 'text-red-700' : 'text-emerald-700'}">${Number(runState.progress || 0)}%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full ${progressColor} transition-all duration-300 ${isRunning ? 'animate-pulse' : ''}" style="width:${Number(runState.progress || 0)}%"></div>
+              </div>
+              ${runState.status !== 'running' ? `
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                  <button type="button" class="show-run-output-btn text-[11px] font-semibold text-slate-600 hover:text-slate-900 underline cursor-pointer" data-tool-id="${esc(t.id)}">View Run Output</button>
+                  ${runState.status === 'completed' && !t.entryPath.endsWith('stop-servers.bat') ? `
+                    <button type="button" class="card-refresh-pages-btn px-2.5 py-1 rounded-md bg-[#0d2847] hover:bg-slate-800 text-white text-[10.5px] font-bold cursor-pointer">
+                      ↗ Open / Refresh Pages
+                    </button>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+          ` : '';
+
+          return `
+            <article class="wb-card bg-white border ${unlocked ? 'border-slate-200' : 'border-amber-300 bg-amber-50/20'} rounded-2xl p-5 flex flex-col justify-between gap-4 ${disabled ? 'opacity-65' : ''}">
+              <div class="space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold uppercase ${catBadge[t.category] || 'bg-slate-100'}">${esc(t.category)}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-slate-100 text-slate-700">${esc(sizeLabel[t.size] || t.size)}</span>
+                    ${!t.registered ? `<span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-amber-100 text-amber-800">Auto-Discovered</span>` : ''}
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold ${unlocked ? (disabled ? 'bg-slate-100 text-slate-500' : 'bg-emerald-50 text-emerald-700') : 'bg-amber-100 text-amber-800'}">
+                    ${!unlocked ? '🔒 Upgrade Plan' : disabled ? 'Disabled' : '● Active'}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 class="text-sm font-extrabold text-[#0d2847]">${esc(t.name)}</h3>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">${esc(t.description)}</p>
+                </div>
+
+                <div class="font-mono text-[10.5px] text-slate-400 bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-1.5 truncate" title="${esc(t.entryPath)}">
+                  ${esc(t.entryPath)}
+                </div>
+
+                ${progressBlock}
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  ${primaryBtn}
+                  ${t.category === 'html' ? `<button type="button" class="tool-act-btn px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-semibold cursor-pointer" data-action="read-code" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}">Code</button>` : ''}
+                  ${!t.registered ? `<button type="button" class="tool-act-btn px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer" data-action="register" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}">Register</button>` : ''}
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <select class="tool-tier-select border border-slate-200 rounded-lg px-2 py-1 text-[11px] font-semibold bg-white" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}" aria-label="Subscription tier">
+                    <option value="internal" ${t.subscriptionTier === 'internal' ? 'selected' : ''}>Internal</option>
+                    <option value="free" ${t.subscriptionTier === 'free' ? 'selected' : ''}>Free</option>
+                    <option value="pro" ${t.subscriptionTier === 'pro' ? 'selected' : ''}>Pro</option>
+                    <option value="enterprise" ${t.subscriptionTier === 'enterprise' ? 'selected' : ''}>Enterprise</option>
+                  </select>
+                  <button type="button" class="tool-act-btn px-2 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-[11px] font-semibold cursor-pointer" data-action="toggle-status" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}" title="Toggle Active/Disabled">
+                    ${disabled ? 'Enable' : 'Pause'}
+                  </button>
+                  ${t.category !== 'ops' ? `<button type="button" class="tool-act-btn px-2 py-1 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-[11px] font-semibold cursor-pointer" data-action="delete" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}" title="Delete Tool">✕</button>` : ''}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function render() {
+        renderHeaderAndKpis();
+        renderRelatedPagesBar();
+        renderTools();
+      }
+
+      async function runToolWithProgress(toolId, entryPath) {
+        if (!state.serverOnline) {
+          toast('Start via .workbench/open-workbench.bat for live tool runs.', 'warning');
+          return;
+        }
+        const startRes = await fetch('/api/workbench/runs', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: toolId, entryPath })
+        });
+        const startData = await startRes.json();
+        if (!startRes.ok) throw new Error(startData.error || 'Failed to start run');
+
+        state.runsByToolId[toolId] = startData.job;
+        renderTools();
+
+        const jobId = startData.job.id;
+        const pollTimer = setInterval(async () => {
+          try {
+            const pollRes = await fetch(`/api/workbench/runs/${encodeURIComponent(jobId)}`);
+            if (!pollRes.ok) return;
+            const pollData = await pollRes.json();
+            state.runsByToolId[toolId] = pollData.job;
+            if (pollData.servers) state.servers = pollData.servers;
+
+            if (pollData.job.status === 'running') {
+              renderTools();
+              return;
+            }
+
+            clearInterval(pollTimer);
+            render();
+            if (pollData.job.status === 'completed') {
+              toast(`${toolId}: ${pollData.job.step}`, 'success');
+              if (state.autoOpenAfterRun && !entryPath.endsWith('stop-servers.bat')) {
+                openOrRefreshRelatedPages(false);
+              }
+            } else {
+              toast(`${toolId}: ${pollData.job.step}`, 'danger');
+            }
+          } catch {
+            clearInterval(pollTimer);
+          }
+        }, 350);
+      }
+
+      async function callToolAction(payload) {
+        if (!state.serverOnline) {
+          toast('Start via .workbench/open-workbench.bat for live tool actions.', 'warning');
+          return null;
+        }
+        const res = await fetch('/api/workbench/tools/action', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Action failed');
+        return data;
+      }
+
+      document.getElementById('categoryTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        state.filters.cat = btn.dataset.cat;
+        renderTools();
+      });
+      document.getElementById('searchInput').addEventListener('input', (e) => { state.filters.q = e.target.value; renderTools(); });
+      document.getElementById('sizeFilter').addEventListener('change', (e) => { state.filters.size = e.target.value; renderTools(); });
+      document.getElementById('tierFilter').addEventListener('change', (e) => { state.filters.tier = e.target.value; renderTools(); });
+      document.getElementById('planSimSelect').addEventListener('change', (e) => { state.filters.simPlan = e.target.value; renderTools(); });
+      document.getElementById('refreshBtn').addEventListener('click', () => { loadState(); toast('Rescanned .workbench directory'); });
+      document.getElementById('openAllRelatedBtn').addEventListener('click', () => openOrRefreshRelatedPages(true));
+      document.getElementById('launchPagesBarBtn').addEventListener('click', () => openOrRefreshRelatedPages(true));
+      document.getElementById('autoRefreshAfterRunChk').addEventListener('change', (e) => {
+        state.autoOpenAfterRun = Boolean(e.target.checked);
+        savePageSelection();
+      });
+      document.getElementById('relatedPagesList').addEventListener('change', (e) => {
+        const chk = e.target.closest('.related-page-chk');
+        if (!chk) return;
+        if (chk.checked) state.selectedPageIds.add(chk.dataset.pageId);
+        else state.selectedPageIds.delete(chk.dataset.pageId);
+        savePageSelection();
+        renderRelatedPagesBar();
+      });
+
+      document.getElementById('toolsGrid').addEventListener('click', async (e) => {
+        const outBtn = e.target.closest('.show-run-output-btn');
+        if (outBtn) {
+          const job = state.runsByToolId[outBtn.dataset.toolId];
+          if (job) {
+            document.getElementById('viewerTitle').textContent = `Run Output (${job.status} • ${job.progress}%)`;
+            document.getElementById('viewerBody').textContent = job.output || job.step;
+            document.getElementById('viewerModal').classList.remove('hidden');
+          }
+          return;
+        }
+        const refreshPagesBtn = e.target.closest('.card-refresh-pages-btn');
+        if (refreshPagesBtn) {
+          openOrRefreshRelatedPages(true);
+          return;
+        }
+        const btn = e.target.closest('.tool-act-btn');
+        if (!btn) return;
+        const { action, id, entry } = btn.dataset;
+        if (action === 'run-ops') {
+          try {
+            await runToolWithProgress(id, entry);
+          } catch (err) {
+            toast(err.message, 'danger');
+          }
+          return;
+        }
+        if (action === 'delete' && !window.confirm(`Delete tool (${entry})?`)) return;
+        try {
+          const res = await callToolAction({ action, id, entryPath: entry });
+          if (!res) return;
+          if (action === 'read-code') {
+            document.getElementById('viewerTitle').textContent = res.path;
+            document.getElementById('viewerBody').textContent = res.content;
+            document.getElementById('viewerModal').classList.remove('hidden');
+            return;
+          }
+          toast(res.message || 'Done', res.ok === false ? 'danger' : 'success');
+          await loadState();
+        } catch (err) {
+          toast(err.message, 'danger');
+        }
+      });
+
+      document.getElementById('toolsGrid').addEventListener('change', async (e) => {
+        const sel = e.target.closest('.tool-tier-select');
+        if (!sel) return;
+        try {
+          const res = await callToolAction({ action: 'set-tier', id: sel.dataset.id, entryPath: sel.dataset.entry, value: sel.value });
+          if (res) {
+            toast(res.message);
+            await loadState();
+          }
+        } catch (err) {
+          toast(err.message, 'danger');
+        }
+      });
+
+      document.getElementById('openLogsBtn').addEventListener('click', async () => {
+        if (!state.serverOnline) return toast('Start via .workbench/open-workbench.bat to read logs.', 'warning');
+        const res = await fetch('/api/workbench/logs');
+        const data = await res.json();
+        const combined = Object.entries(data.logs || {}).map(([k, v]) => `=== ${k} ===\n${v}`).join('\n\n') || 'No logs recorded yet.';
+        document.getElementById('viewerTitle').textContent = '.workbench/ops/logs';
+        document.getElementById('viewerBody').textContent = combined;
+        document.getElementById('viewerModal').classList.remove('hidden');
+      });
+
+      document.getElementById('openCreateModalBtn').addEventListener('click', () => document.getElementById('createModal').classList.remove('hidden'));
+      document.getElementById('closeCreateModalBtn').addEventListener('click', () => document.getElementById('createModal').classList.add('hidden'));
+      document.getElementById('cancelCreateModalBtn').addEventListener('click', () => document.getElementById('createModal').classList.add('hidden'));
+      document.getElementById('closeViewerModalBtn').addEventListener('click', () => document.getElementById('viewerModal').classList.add('hidden'));
+
+      document.getElementById('createToolForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.serverOnline) return toast('Start via .workbench/open-workbench.bat to create tools.', 'warning');
+        const payload = {
+          name: document.getElementById('newToolName').value.trim(),
+          category: document.getElementById('newToolCat').value,
+          size: document.getElementById('newToolSize').value,
+          subscriptionTier: document.getElementById('newToolTier').value,
+          description: document.getElementById('newToolDesc').value.trim()
+        };
+        const res = await fetch('/api/workbench/tools/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) return toast(data.error || 'Failed to create tool', 'danger');
+        document.getElementById('createToolForm').reset();
+        document.getElementById('createModal').classList.add('hidden');
+        toast(data.message);
+        await loadState();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (window.parent !== window && ((e.altKey && !e.ctrlKey && !e.metaKey && (e.code === 'KeyT' || e.key.toLowerCase() === 't')) || e.key === 'Escape')) {
+          e.preventDefault();
+          window.parent.postMessage({ type: 'WB_CLOSE_MODAL' }, '*');
+        }
+      });
+
+      if (new URLSearchParams(window.location.search).get('embed') === '1') {
+        document.querySelector('header')?.classList.add('shadow-xs');
+      }
+
+      loadState();
+    })();
+  </script>
+</body>
+</html>

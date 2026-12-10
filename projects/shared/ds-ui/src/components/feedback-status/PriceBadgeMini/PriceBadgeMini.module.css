@@ -1,0 +1,3 @@
+.badge { display: inline-flex; align-items: baseline; gap: 0.15rem; padding: 0.15rem 0.45rem; background: rgba(244, 121, 32, 0.1); border-radius: 4px; color: #f47920; }
+.p { font-size: 0.825rem; font-family: monospace; font-weight: 800; }
+.u { font-size: 0.65rem; font-weight: 600; opacity: 0.85; }

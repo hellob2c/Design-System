@@ -1,0 +1,34 @@
+.sky {
+  position: relative;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  height: 80px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  width: 100%;
+  box-sizing: border-box;
+}
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 4px #38bdf8;
+  animation: fallStar 3s infinite linear;
+}
+.s1 { top: 10px; left: 80%; animation-delay: 0s; }
+.s2 { top: 25px; left: 50%; animation-delay: 1.2s; }
+.s3 { top: 40px; left: 30%; animation-delay: 2.1s; }
+@keyframes fallStar {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  60% { transform: translate(-80px, 40px) scale(0.6); opacity: 0.8; }
+  100% { transform: translate(-120px, 60px) scale(0); opacity: 0; }
+}
+.centerText { z-index: 2; }

@@ -1,0 +1,3 @@
+.btn { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid #d1d5db; background: #ffffff; font-size: 0.775rem; font-weight: 600; color: #374151; cursor: pointer; transition: all 0.15s; }
+.btn:hover { border-color: #f47920; color: #f47920; }
+.following { background: #ecfdf5 !important; border-color: #a7f3d0 !important; color: #047857 !important; }

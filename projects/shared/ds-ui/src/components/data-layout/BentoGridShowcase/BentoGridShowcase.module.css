@@ -1,0 +1,12 @@
+.bento { display: flex; gap: 8px; width: 100%; }
+.cardA, .cardB {
+  flex: 1;
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.title { font-size: 11px; color: #a1a1aa; margin-bottom: 4px; }
+.metric { font-size: 16px; font-weight: 700; color: #38bdf8; }

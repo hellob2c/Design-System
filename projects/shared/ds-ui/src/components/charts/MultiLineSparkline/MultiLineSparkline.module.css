@@ -1,0 +1,5 @@
+.wrapper { display: inline-flex; flex-direction: column; gap: 0.35rem; }
+.svg { overflow: visible; }
+.legend { display: flex; gap: 0.5rem; font-size: 0.65rem; font-weight: 600; }
+.legA { color: #f47920; }
+.legB { color: #3b82f6; }

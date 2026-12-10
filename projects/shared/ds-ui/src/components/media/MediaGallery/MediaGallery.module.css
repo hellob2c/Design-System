@@ -1,0 +1,23 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #f3f4f6;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.item:hover .image {
+  transform: scale(1.08);
+}

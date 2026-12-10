@@ -1,0 +1,39 @@
+.box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.title { font-size: 12px; font-weight: 600; color: #0f172a; }
+.liveIndicator { font-size: 10px; color: #0284c7; font-weight: 600; }
+.stepList { display: flex; flex-direction: column; gap: 6px; }
+.stepRow {
+  display: flex;
+  align-items: center;
+  background: #f8fafc;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+.activeRow {
+  border-color: #0284c7;
+  background: rgba(2, 132, 199, 0.12);
+}
+.indexCol { margin-right: 8px; }
+.badgeDone { color: #10b981; font-weight: 700; font-size: 11px; }
+.badgeRun { font-size: 11px; }
+.badgeWait { color: #64748b; font-size: 11px; }
+.infoCol { flex: 1; }
+.stTitle { font-size: 11px; font-weight: 500; color: #0f172a; }
+.stTool { font-size: 10px; color: #475569; }
+.stTool code { color: #0284c7; font-family: monospace; }
+.msCol { font-size: 10px; color: #64748b; font-family: monospace; }

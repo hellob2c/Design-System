@@ -1,0 +1,3 @@
+.grid { display: grid; gap: 1rem; width: 100%; }
+.pane { min-width: 0; }
+@media (max-width: 768px) { .grid { grid-templateColumns: 1fr !important; } }

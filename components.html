@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Component Library — Enterprise Design System</title>
+  <link rel="stylesheet" href="./tokens/reset.css" />
+  <link rel="stylesheet" href="./tokens/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="components" class="bg-[#f4f7fb] text-[var(--ds-text-main)] min-h-screen antialiased">
+
+  <div id="dsHeaderMount"></div>
+
+  <main class="flex-1 min-w-0 max-w-[1520px] w-full mx-auto px-4 sm:px-5 py-2.5 space-y-2.5">
+
+    <!-- Compact Top Explorer Switcher & Filter Bar -->
+    <div id="componentTopBar" class="ds-card px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div id="componentExplorerHeading" class="flex items-center gap-2.5 flex-wrap min-w-0">
+        <h1 class="text-base font-extrabold text-[var(--ds-brand-navy)] tracking-tight">Component Explorer</h1>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200/80 text-slate-700">Phase 2, 3, 5 &amp; 6</span>
+        <span class="hidden xl:inline text-xs text-slate-400">Live UI primitives with copyable HTML + Tailwind, TSX &amp; CSS snippets.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="tplTargetTenantSelect" class="ds-select py-1 px-2.5 text-xs font-semibold w-auto bg-white border-slate-200 min-w-[180px]" aria-label="Target tenant website"></select>
+        <div class="inline-flex items-center gap-0.5">
+          <button id="tplPrevRouteBtn" type="button" title="Previous page" aria-label="Previous page" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-1.5 text-xs font-bold">‹</button>
+          <select id="tplTargetRouteSelect" class="ds-select py-1 px-2.5 text-xs font-semibold w-auto bg-white border-slate-200 min-w-[130px]" aria-label="Target route"></select>
+          <button id="tplNextRouteBtn" type="button" title="Next page" aria-label="Next page" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-1.5 text-xs font-bold">›</button>
+        </div>
+        <button id="tplAddRouteBtn" type="button" title="Create new page" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2.5 text-xs font-bold">+ New Page</button>
+        <div class="relative inline-block">
+          <button id="tplPageActionsBtn" type="button" title="Page actions" aria-label="Page actions" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2 text-xs font-bold">⋮</button>
+          <div id="tplPageActionsMenu" class="hidden absolute right-0 mt-1 w-40 bg-white border border-slate-200 rounded-xl shadow-lg py-1 z-50">
+            <button id="tplRenameRouteBtn" type="button" class="w-full text-left px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2"><span>✏️</span><span>Rename</span></button>
+            <button id="tplDuplicateRouteBtn" type="button" class="w-full text-left px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2"><span>📋</span><span>Duplicate</span></button>
+            <button id="tplCopyFromRouteBtn" type="button" class="w-full text-left px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2"><span>📥</span><span>Copy from page…</span></button>
+            <button id="tplSeoRouteBtn" type="button" class="w-full text-left px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2"><span>🔍</span><span>Page SEO…</span></button>
+            <button id="tplResetRouteBtn" type="button" class="w-full text-left px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2"><span>↺</span><span>Reset</span></button>
+            <div class="my-1 border-t border-slate-100"></div>
+            <button id="tplDeleteRouteBtn" type="button" class="w-full text-left px-3 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2"><span>🗑️</span><span>Delete</span></button>
+          </div>
+        </div>
+        <button id="tplOpenLivePageBtn" type="button" title="Open current page on live site" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2 text-xs font-bold">↗ Live</button>
+        <button id="tplUndoBtn" type="button" title="Undo last page change (Ctrl+Z)" disabled class="ds-btn ds-btn-ghost ds-btn-sm py-1 px-2 text-xs font-bold opacity-40">↶ Undo</button>
+        <button id="tplMenuToolBtn" type="button" class="ds-btn ds-btn-ghost ds-btn-sm py-1 px-2.5 text-xs font-bold">☰ Menus</button>
+        <button id="tplGalleryBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2.5 text-xs font-bold">📚 Templates</button>
+        <button id="tplSectionsBtn" type="button" title="Reorder &amp; edit page sections" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2.5 text-xs font-bold">🧩 Sections</button>
+        <button id="tplMediaBtn" type="button" title="Manage tenant logos, favicons &amp; videos" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2.5 text-xs font-bold">🖼️ Media</button>
+        <div id="tplNewRouteBox" class="hidden items-center gap-1">
+          <input id="tplNewRouteInput" type="text" placeholder="/about" class="ds-input py-1 px-2 text-xs w-28 bg-white" />
+          <button id="tplNewRouteSaveBtn" type="button" class="ds-btn ds-btn-primary ds-btn-sm py-1 px-2 text-xs">Add</button>
+          <button id="tplNewRouteCancelBtn" type="button" class="ds-btn ds-btn-ghost ds-btn-sm py-1 px-1.5 text-xs">✕</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 ml-auto">
+        <input id="componentSearchInput" type="text" class="ds-input w-44 text-xs py-1 px-2.5" placeholder="Search components..." />
+        <div class="relative inline-block">
+          <button id="compCatMenuBtn" type="button" title="Filter categories" aria-label="Filter categories" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2 text-xs font-bold">⋮</button>
+          <div id="compCatMenu" class="hidden absolute right-0 mt-1 w-44 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 z-50">
+            <div class="flex flex-col gap-1" id="componentCategoryPills">
+              <button type="button" class="ds-btn ds-btn-primary ds-btn-sm py-1 px-2.5 text-xs w-full justify-start" data-comp-cat="all">All</button>
+              <button type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2.5 text-xs w-full justify-start" data-comp-cat="Atoms">Atoms</button>
+              <button type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2.5 text-xs w-full justify-start" data-comp-cat="Forms">Forms</button>
+              <button type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2.5 text-xs w-full justify-start" data-comp-cat="Patterns">Patterns</button>
+              <button type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2.5 text-xs w-full justify-start" data-comp-cat="Overlays">Overlays</button>
+              <button type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2.5 text-xs w-full justify-start" data-comp-cat="Templates">Header &amp; Footer</button>
+            </div>
+            <div class="my-1.5 border-t border-slate-100"></div>
+            <div class="flex flex-col gap-1">
+              <a id="compOpenSiteLink" href="http://127.0.0.1:3100" target="_blank" rel="noopener noreferrer" class="ds-btn ds-btn-ghost ds-btn-sm py-1 px-2.5 text-xs w-full justify-start">
+                Open live site ↗
+              </a>
+              <button id="compRandomizeTplBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2.5 text-xs w-full justify-start">
+                🎲 Randomize &amp; Apply
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Header & Footer Templates Master-Detail Studio (Image 2 Design) -->
+    <section id="layoutTemplatesSection" class="space-y-2.5">
+
+      <!-- Canva-Style Slim Rail + Floating Flyout Popup + Full-Width Page Builder -->
+      <div class="flex flex-col xl:flex-row gap-3.5 items-start relative">
+
+        <!-- SLIM LEFT RAIL + FLOATING POPUP DRAWER -->
+        <div class="xl:w-14 w-full shrink-0 xl:sticky xl:top-14 relative z-30">
+          <!-- Slim Iconic Category Rail (Development Flow Order) -->
+          <div class="ds-card p-1.5 flex xl:flex-col gap-1.5" role="tablist" aria-label="Template kind">
+            <button id="tplKindLayoutsBtn" type="button" data-tpl-kind="layout" title="Layouts" aria-label="Layouts" class="relative p-2.5 rounded-lg transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-[var(--ds-brand-navy)] flex items-center justify-center" role="tab" aria-selected="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              <span class="tpl-count absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-slate-200 text-slate-700 text-[9px] font-bold flex items-center justify-center">0</span>
+            </button>
+            <button id="tplKindHeadersBtn" type="button" data-tpl-kind="header" title="Headers" aria-label="Headers" class="relative p-2.5 rounded-lg transition cursor-pointer bg-[var(--ds-brand-primary)] text-white shadow-sm flex items-center justify-center" role="tab" aria-selected="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18" stroke-width="2.5"/></svg>
+              <span class="tpl-count absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-white text-[var(--ds-brand-primary)] text-[9px] font-bold flex items-center justify-center shadow-xs">0</span>
+            </button>
+            <button id="tplKindSidebarsBtn" type="button" data-tpl-kind="sidebar" title="Sidebars" aria-label="Sidebars" class="relative p-2.5 rounded-lg transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-[var(--ds-brand-navy)] flex items-center justify-center" role="tab" aria-selected="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18" stroke-width="2.5"/></svg>
+              <span class="tpl-count absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-slate-200 text-slate-700 text-[9px] font-bold flex items-center justify-center">0</span>
+            </button>
+            <button id="tplKindSectionsBtn" type="button" data-tpl-kind="sections" title="Sections" aria-label="Sections" class="relative p-2.5 rounded-lg transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-[var(--ds-brand-navy)] flex items-center justify-center" role="tab" aria-selected="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg>
+              <span class="tpl-count absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-slate-200 text-slate-700 text-[9px] font-bold flex items-center justify-center">0</span>
+            </button>
+            <button id="tplKindElementsBtn" type="button" data-tpl-kind="elements" title="Elements" aria-label="Elements" class="relative p-2.5 rounded-lg transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-[var(--ds-brand-navy)] flex items-center justify-center" role="tab" aria-selected="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
+              <span class="tpl-count absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-slate-200 text-slate-700 text-[9px] font-bold flex items-center justify-center">0</span>
+            </button>
+            <button id="tplKindFootersBtn" type="button" data-tpl-kind="footer" title="Footers" aria-label="Footers" class="relative p-2.5 rounded-lg transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-[var(--ds-brand-navy)] flex items-center justify-center" role="tab" aria-selected="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16h18" stroke-width="2.5"/></svg>
+              <span class="tpl-count absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-slate-200 text-slate-700 text-[9px] font-bold flex items-center justify-center">0</span>
+            </button>
+          </div>
+
+          <!-- Floating Flyout Popup Drawer -->
+          <div id="tplFlyoutDrawer" class="hidden xl:absolute xl:left-full xl:top-0 xl:ml-2.5 mt-2 xl:mt-0 w-full xl:w-[calc(100vw-180px)] xl:max-w-[1100px] max-h-[calc(100vh-220px)] overflow-hidden flex flex-col ds-card p-4 shadow-2xl border border-slate-200 z-40 space-y-3 bg-white">
+            <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
+              <span id="tplFlyoutTitle" class="text-xs font-extrabold text-[var(--ds-brand-navy)]">Choose Template</span>
+              <button id="tplFlyoutCloseBtn" type="button" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center cursor-pointer" title="Close">✕</button>
+            </div>
+
+          <!-- Search & Style Filter -->
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1 min-w-0">
+              <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input id="tplListSearchInput" type="text" class="ds-input pl-8 pr-2.5 py-1.5 text-xs" placeholder="Search headers..." />
+            </div>
+            <select id="tplStyleFilterSelect" class="ds-select py-1.5 px-2.5 text-xs w-auto bg-slate-50 min-w-[120px]" aria-label="Filter template styles">
+              <option value="all">All styles</option>
+            </select>
+          </div>
+
+          <!-- Scrollable Radio Card List -->
+          <div id="tplMasterList" class="space-y-2 max-h-[500px] overflow-y-auto pr-1"></div>
+
+          <!-- Auto-select Random Action Row -->
+          <div class="pt-2 border-t border-slate-100">
+            <button id="tplAutoRandomSelectBtn" type="button" class="w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-xs font-bold text-[var(--ds-brand-primary)] hover:bg-emerald-50/70 transition cursor-pointer">
+              <span class="inline-flex items-center gap-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                <span id="tplAutoRandomText">Auto-select a random header</span>
+              </span>
+              <span class="text-slate-400">›</span>
+            </button>
+          </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (Full-Width Page Builder Canvas & About Bullets) -->
+        <div class="flex-1 min-w-0 ds-card p-4 space-y-3.5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-semibold text-slate-500">Template preview</div>
+              <div class="flex items-center gap-2 flex-wrap mt-0.5">
+                <h3 id="tplPreviewTitle" class="text-base font-extrabold text-[var(--ds-brand-navy)]">Frosted Enterprise Bar</h3>
+                <span id="tplPreviewBadge" class="ds-pill ds-pill-neutral text-[11px]">Sticky Glass</span>
+              </div>
+            </div>
+
+            <!-- Desktop / Mobile Viewport Toggle -->
+            <div class="ds-view-toggle" role="group" aria-label="Preview viewport">
+              <button id="tplViewportDesktopBtn" type="button" class="ds-view-toggle-btn active" data-tpl-viewport="desktop">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                Desktop
+              </button>
+              <button id="tplViewportMobileBtn" type="button" class="ds-view-toggle-btn" data-tpl-viewport="mobile">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                Mobile
+              </button>
+            </div>
+          </div>
+
+          <!-- Wireframe Stage -->
+          <div id="tplPreviewStage" class="rounded-xl border border-slate-200 bg-slate-100/75 p-4 flex justify-center min-h-[250px] items-center"></div>
+
+        </div>
+
+      </div>
+
+      <!-- Sticky Bottom Preview & Apply Action Bar -->
+    </section>
+
+    <div id="componentsCatalogGrid" class="space-y-4"></div>
+
+    <!-- Menu Developer Tool Modal -->
+    <div id="tplMenuModal" onclick="if(event.target===this) document.getElementById('tplMenuModalCloseBtn')?.click()" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="ds-card w-full max-w-3xl p-4 space-y-3 bg-white shadow-2xl">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-[var(--ds-brand-navy)]">Tenant Menu &amp; Page Builder</h3>
+            <p class="text-[11px] text-slate-500">Create/edit/delete pages, drag to reorder, indent for hierarchy, add section groups, and toggle Show/Hide.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700 cursor-pointer select-none" title="Automatically refresh the live preview on every change">
+              <input id="tplMenuLiveSync" type="checkbox" checked class="rounded border-emerald-300 text-emerald-600" />
+              <span>Live</span>
+            </label>
+            <button id="tplMenuModalCloseBtn" type="button" class="w-7 h-7 rounded-md bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer">✕</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+          <select id="tplMenuAddPageSelect" class="ds-select py-1 px-2 text-xs w-36 bg-white font-mono" aria-label="Select tenant page"></select>
+          <input id="tplMenuCustomRouteInput" type="text" placeholder="Or /new-page" class="ds-input py-1 px-2 text-xs w-28 bg-white font-mono" />
+          <input id="tplMenuAddLabelInput" type="text" placeholder="Label / Group Name" class="ds-input py-1 px-2 text-xs flex-1 min-w-[120px] bg-white" />
+          <button id="tplMenuAddBtn" type="button" class="ds-btn ds-btn-primary ds-btn-sm py-1 px-2.5 text-xs font-bold">+ Add Page</button>
+          <button id="tplMenuAddGroupBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2.5 text-xs font-bold">+ Add Group</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="tplMenuSearchInput" type="search" placeholder="Search pages or groups..." class="ds-input py-1 px-2.5 text-xs flex-1 min-w-[180px] bg-white" />
+          <div id="tplMenuBulkBar" class="hidden flex flex-wrap items-center gap-1.5 px-2.5 py-1 rounded-lg bg-violet-50 border border-violet-200 text-[11px]">
+            <span id="tplMenuBulkCount" class="font-bold text-violet-700 mr-1">0 selected</span>
+            <button type="button" data-bulk-act="header" class="px-1.5 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-50 font-semibold cursor-pointer">Header</button>
+            <button type="button" data-bulk-act="footer" class="px-1.5 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-50 font-semibold cursor-pointer">Footer</button>
+            <button type="button" data-bulk-act="sidebar" class="px-1.5 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-50 font-semibold cursor-pointer">Sidebar</button>
+            <button type="button" data-bulk-act="show" class="px-1.5 py-0.5 rounded bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-50 font-semibold cursor-pointer">Show</button>
+            <button type="button" data-bulk-act="hide" class="px-1.5 py-0.5 rounded bg-white border border-amber-200 text-amber-700 hover:bg-amber-50 font-semibold cursor-pointer">Hide</button>
+            <button type="button" data-bulk-act="delete" class="px-1.5 py-0.5 rounded bg-white border border-red-200 text-red-600 hover:bg-red-50 font-semibold cursor-pointer">Delete</button>
+            <button type="button" data-bulk-act="clear" class="px-1.5 py-0.5 text-slate-500 hover:text-slate-700 underline cursor-pointer">Clear</button>
+          </div>
+        </div>
+        <div id="tplMenuModalList" class="space-y-1.5 max-h-80 overflow-y-auto pr-1"></div>
+        <div class="flex flex-wrap items-center gap-3 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200/70 text-[10px] text-slate-500">
+          <span class="font-bold text-slate-600">Legend:</span>
+          <span class="inline-flex items-center gap-1"><span class="w-4 h-4 rounded border border-[#233B50]/30 bg-[#233B50]/10 text-[#233B50] inline-flex items-center justify-center font-bold">H</span> Header</span>
+          <span class="inline-flex items-center gap-1"><span class="w-4 h-4 rounded border border-[#233B50]/30 bg-[#233B50]/10 text-[#233B50] inline-flex items-center justify-center font-bold">F</span> Footer</span>
+          <span class="inline-flex items-center gap-1"><span class="w-4 h-4 rounded border border-[#233B50]/30 bg-[#233B50]/10 text-[#233B50] inline-flex items-center justify-center font-bold">S</span> Sidebar</span>
+          <span class="text-slate-400">• Click group H/F/S to toggle all pages in that group</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <div class="flex items-center gap-2">
+            <button id="tplMenuDownloadTplBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1.5 px-3 text-xs font-semibold">⬇ CSV Template</button>
+            <button id="tplMenuImportBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1.5 px-3 text-xs font-semibold">⬆ Bulk Import (CSV / Excel)</button>
+            <button id="tplMenuExportBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1.5 px-3 text-xs font-semibold">⬇ Export CSV</button>
+            <input id="tplMenuImportInput" type="file" accept=".csv,.xlsx,.xls" class="hidden" />
+          </div>
+          <button id="tplMenuSaveBtn" type="button" class="ds-btn ds-btn-primary ds-btn-sm py-1.5 px-4 text-xs font-bold">✓ Save Menu</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/components-data.js"></script>
+  <script src="./js/templates-data.js?v=8"></script>
+  <div id="tplGalleryModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold text-[var(--ds-brand-navy)]">Global Page Template Gallery</h3>
+          <p class="text-[11px] text-slate-500">Pick a complete page layout to apply to the currently selected page.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="tplSaveAsGlobalBtn" type="button" class="ds-btn ds-btn-primary ds-btn-sm text-xs">💾 Save Current Page as Template</button>
+          <button id="tplGalleryCloseBtn" type="button" class="ds-btn ds-btn-ghost ds-btn-sm text-xs">✕</button>
+        </div>
+      </div>
+      <div id="tplGalleryGrid" class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <div id="tplSectionsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold text-[var(--ds-brand-navy)]">Page Sections Inspector</h3>
+          <p class="text-[11px] text-slate-500">Reorder, edit properties, or remove sections on the current page.</p>
+        </div>
+        <button id="tplSectionsCloseBtn" type="button" class="ds-btn ds-btn-ghost ds-btn-sm text-xs">✕</button>
+      </div>
+      <div id="tplSectionsList" class="p-5 space-y-3 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <div id="tplMediaModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-sm font-extrabold text-[var(--ds-brand-navy)]">Tenant Media &amp; Asset Manager</h3>
+          <p class="text-[11px] text-slate-500">Upload logos, favicons, images, or videos directly to this tenant's public folder.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="tplMediaSearchInput" type="text" placeholder="Search media..." class="ds-input py-1 px-2.5 text-xs w-44 bg-white" />
+          <label class="ds-btn ds-btn-primary ds-btn-sm text-xs cursor-pointer">
+            ⬆ Upload File
+            <input id="tplMediaUploadInput" type="file" class="hidden" accept="image/*,video/*,.html,.svg" />
+          </label>
+          <button id="tplMediaCloseBtn" type="button" class="ds-btn ds-btn-ghost ds-btn-sm text-xs">✕</button>
+        </div>
+      </div>
+      <div id="tplMediaGrid" class="p-5 columns-2 sm:columns-3 gap-3 space-y-3 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script src="./js/components.js?v=23"></script>
+</body>
+</html>

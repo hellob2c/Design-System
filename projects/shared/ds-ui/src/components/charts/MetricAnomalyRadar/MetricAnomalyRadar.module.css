@@ -1,0 +1,33 @@
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.title { font-size: 12px; font-weight: 600; color: #e4e4e7; }
+.badge { background: #f8fafc; color: #0284c7; font-size: 9px; padding: 1px 6px; border-radius: 4px; }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.info { display: flex; flex-direction: column; }
+.name { font-size: 11px; font-weight: 500; color: #0f172a; }
+.time { font-size: 9px; color: #475569; }
+.scoreWrap { text-align: right; }
+.zCrit { font-size: 11px; font-weight: 700; color: #ef4444; font-family: monospace; display: block; }
+.zWarn { font-size: 11px; font-weight: 700; color: #f59e0b; font-family: monospace; display: block; }
+.sev { font-size: 9px; color: #475569; }

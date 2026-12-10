@@ -1,0 +1,49 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #022c22;
+  border: 1px solid #065f46;
+  border-radius: 10px;
+  padding: 8px 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.radarCircle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #059669;
+  background: radial-gradient(circle, #064e3b, #022c22);
+  overflow: hidden;
+}
+.beamSweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 320deg, rgba(52, 211, 153, 0.4) 360deg);
+  animation: radarSpin 2.5s linear infinite;
+}
+@keyframes radarSpin {
+  to { transform: rotate(360deg); }
+}
+.blip {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #34d399;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #34d399;
+  animation: blipFade 1.5s infinite;
+}
+.blip1 { top: 12px; left: 16px; }
+.blip2 { top: 28px; left: 26px; animation-delay: 0.8s; }
+@keyframes blipFade {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+.status { font-size: 11px; color: #6ee7b7; font-weight: 600; }

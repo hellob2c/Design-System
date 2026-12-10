@@ -1,0 +1,5 @@
+.wrapper { position: relative; display: flex; align-items: center; width: 100%; }
+.icon { position: absolute; left: 0.75rem; color: #9ca3af; pointer-events: none; }
+.input { width: 100%; padding: 0.5rem 2.2rem 0.5rem 2.25rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.875rem; outline: none; }
+.input:focus { border-color: #f47920; }
+.clearBtn { position: absolute; right: 0.65rem; background: #e5e7eb; border: none; border-radius: 50%; width: 16px; height: 16px; font-size: 10px; color: #4b5563; cursor: pointer; display: flex; align-items: center; justify-content: center; }

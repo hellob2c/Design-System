@@ -1,0 +1,41 @@
+.wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.ribbon {
+  position: absolute;
+  top: 18px;
+  right: -32px;
+  transform: rotate(45deg);
+  padding: 0.25rem 2.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  z-index: 10;
+  user-select: none;
+}
+
+.primary {
+  background: #f47920;
+  color: #ffffff;
+}
+
+.accent {
+  background: #6366f1;
+  color: #ffffff;
+}
+
+.dark {
+  background: #111827;
+  color: #ffffff;
+}
+
+.success {
+  background: #10b981;
+  color: #ffffff;
+}

@@ -1,0 +1,5 @@
+.card { display: flex; align-items: center; gap: 0.65rem; padding: 0.5rem 0.75rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; width: 100%; }
+.badge { background: #eff6ff; color: #1d4ed8; font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.45rem; border-radius: 4px; text-transform: uppercase; }
+.info { display: flex; flex-direction: column; gap: 0.1rem; }
+.name { font-size: 0.8rem; color: #0f172a; }
+.size { font-size: 0.675rem; color: #64748b; }

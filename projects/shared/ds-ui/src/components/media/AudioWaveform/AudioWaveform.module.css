@@ -1,0 +1,6 @@
+.wrapper { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.85rem; background: #111827; border-radius: 8px; color: #ffffff; }
+.playBtn { background: #f47920; border: none; border-radius: 50%; width: 28px; height: 28px; color: #ffffff; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.barsWrap { display: flex; align-items: center; gap: 3px; height: 28px; }
+.bar { width: 3px; background: #6b7280; border-radius: 2px; }
+.activeBar { background: #f47920; animation: bounce 0.6s infinite alternate ease-in-out; }
+@keyframes bounce { 0% { transform: scaleY(0.4); } 100% { transform: scaleY(1.1); } }

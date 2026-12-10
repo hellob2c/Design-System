@@ -1,0 +1,94 @@
+.container {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.title { margin: 0; font-size: 13px; font-weight: 600; color: #0f172a; }
+.subtitle { margin: 0; font-size: 11px; color: #475569; }
+.batchBadge {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #0284c7;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 12px;
+}
+.sliderRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.sliderGroup {
+  flex: 1;
+}
+.sliderLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #475569;
+  margin-bottom: 4px;
+}
+.sliderLabel strong {
+  color: #0284c7;
+  font-family: monospace;
+}
+.slider {
+  width: 100%;
+  accent-color: #0284c7;
+}
+.tableWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.modelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+.modelMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modelName {
+  font-size: 12px;
+  font-weight: 500;
+  color: #0f172a;
+}
+.modelSpeed {
+  background: #ffffff;
+  color: #10b981;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.costWrap {
+  text-align: right;
+}
+.costVal {
+  font-size: 13px;
+  font-weight: 700;
+  color: #d97706;
+  font-family: monospace;
+}
+.perRun {
+  font-size: 10px;
+  color: #475569;
+  margin-left: 4px;
+}

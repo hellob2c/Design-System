@@ -1,0 +1,5 @@
+.wrapper { position: relative; width: 100%; }
+.input { width: 100%; padding: 1.25rem 0.75rem 0.35rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.875rem; outline: none; }
+.input:focus { border-color: #f47920; }
+.label { position: absolute; left: 0.75rem; top: 0.85rem; font-size: 0.85rem; color: #9ca3af; transition: all 0.15s ease; pointer-events: none; }
+.input:focus + .label, .hasVal .label { top: 0.3rem; font-size: 0.65rem; color: #f47920; font-weight: 600; }

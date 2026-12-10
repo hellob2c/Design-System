@@ -1,0 +1,18 @@
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+.top { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 8px; }
+.title { font-weight: 600; color: #0f172a; }
+.pct { color: #059669; font-weight: 600; }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.item { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.boxWait { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #52525b; }
+.boxDone { width: 14px; height: 14px; border-radius: 4px; background: #10b981; color: #0f172a; font-size: 9px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.label { font-size: 11px; color: #d4d4d8; }
+.labelDone { font-size: 11px; color: #475569; text-decoration: line-through; }

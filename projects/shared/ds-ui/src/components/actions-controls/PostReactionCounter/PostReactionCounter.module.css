@@ -1,0 +1,34 @@
+.wrap {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #18181b;
+  border: 1px solid #27272a;
+  color: #d4d4d8;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pillActive {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: #0284c7;
+  color: #38bdf8;
+}
+.cnt { font-weight: 700; font-family: monospace; font-size: 10px; }
+.addBtn {
+  background: #18181b;
+  border: 1px solid #27272a;
+  color: #71717a;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 12px;
+}

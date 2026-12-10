@@ -1,0 +1,42 @@
+.wrap {
+  position: relative;
+  background: #030712;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 18px;
+  overflow: hidden;
+  color: #f9fafb;
+  width: 100%;
+  box-sizing: border-box;
+}
+.auroraA, .auroraB {
+  position: absolute;
+  width: 180%;
+  height: 180%;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+.auroraA {
+  top: -50%;
+  left: -40%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 70%);
+  animation: auroraWave1 6s infinite ease-in-out alternate;
+}
+.auroraB {
+  bottom: -50%;
+  right: -40%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.25), transparent 70%);
+  animation: auroraWave2 8s infinite ease-in-out alternate;
+}
+@keyframes auroraWave1 {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.3) translate(30px, 20px); }
+}
+@keyframes auroraWave2 {
+  0% { transform: scale(1.2) translate(0, 0); }
+  100% { transform: scale(0.9) translate(-25px, -15px); }
+}
+.content { position: relative; z-index: 2; text-align: center; }
+.badge { font-size: 9px; font-weight: 800; color: #38bdf8; letter-spacing: 1px; }
+.title { font-size: 14px; font-weight: 700; margin-top: 4px; }

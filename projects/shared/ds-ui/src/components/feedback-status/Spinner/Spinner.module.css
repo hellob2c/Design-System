@@ -1,0 +1,37 @@
+.spinner {
+  display: inline-block;
+  border-radius: 9999px;
+  border: 2px solid #e5e7eb;
+  border-top-color: var(--color-brand-primary, #f47920);
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sizeSm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+.sizeMd {
+  width: 24px;
+  height: 24px;
+  border-width: 2.5px;
+}
+
+.sizeLg {
+  width: 36px;
+  height: 36px;
+  border-width: 3px;
+}
+
+.colorWhite {
+  border-color: rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+}
+

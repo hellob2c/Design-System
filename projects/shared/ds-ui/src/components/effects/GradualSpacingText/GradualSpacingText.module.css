@@ -1,0 +1,18 @@
+.wrap {
+  display: inline-block;
+  padding: 6px 12px;
+}
+.animatedText {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #f8fafc;
+  animation: breatheSpacing 3.5s infinite ease-in-out;
+  background: linear-gradient(90deg, #60a5fa, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@keyframes breatheSpacing {
+  0%, 100% { letter-spacing: 2px; }
+  50% { letter-spacing: 8px; }
+}

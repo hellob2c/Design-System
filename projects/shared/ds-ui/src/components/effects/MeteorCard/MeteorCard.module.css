@@ -1,0 +1,40 @@
+.card {
+  position: relative;
+  background: #09090b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 16px;
+  overflow: hidden;
+  color: #f4f4f5;
+  width: 100%;
+  box-sizing: border-box;
+}
+.meteor {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.1);
+  transform: rotate(215deg);
+  animation: meteorFall 4s linear infinite;
+  opacity: 0;
+}
+.meteor::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 1px;
+  background: linear-gradient(90deg, #fff, transparent);
+}
+@keyframes meteorFall {
+  0% { transform: rotate(215deg) translateX(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: rotate(215deg) translateX(-300px); opacity: 0; }
+}
+.content { position: relative; z-index: 2; }
+.spark { font-size: 18px; display: block; margin-bottom: 6px; }
+.title { font-size: 13px; font-weight: 700; margin: 0 0 4px 0; }
+.text { font-size: 11px; color: #a1a1aa; margin: 0; line-height: 1.4; }

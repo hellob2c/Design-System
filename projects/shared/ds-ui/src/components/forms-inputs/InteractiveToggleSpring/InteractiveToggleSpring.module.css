@@ -1,0 +1,29 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.track {
+  width: 36px;
+  height: 20px;
+  background: #3f3f46;
+  border-radius: 10px;
+  padding: 2px;
+  transition: background 0.25s;
+  box-sizing: border-box;
+}
+.trackOn {
+  background: #10b981;
+}
+.thumb {
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.thumbOn {
+  transform: translateX(16px);
+}
+.label { font-size: 11px; color: #a1a1aa; font-weight: 500; }

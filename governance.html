@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Governance, Quality Gate &amp; API — Enterprise Design System</title>
+  <link rel="stylesheet" href="./tokens/reset.css" />
+  <link rel="stylesheet" href="./tokens/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="governance" class="bg-[#f4f7fb] text-[var(--ds-text-main)] min-h-screen antialiased">
+
+  <div id="dsHeaderMount"></div>
+
+  <main class="flex-1 min-w-0 max-w-[1520px] w-full mx-auto px-4 sm:px-5 py-3 space-y-3">
+
+    <!-- 28-Point Quality Gate Checklist -->
+    <section class="space-y-4">
+      <div class="ds-card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--ds-brand-primary)]">Phase 5, 6 &amp; 7</span>
+            <h1 class="text-xl font-bold text-[var(--ds-brand-navy)]">28-Point Design System Quality Gate</h1>
+            <p class="text-xs text-slate-500">Synced with the Node.js backend (<code>PATCH /api/checklist/:id</code>).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="checklistMarkAllBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm">Verify All</button>
+            <button id="checklistResetBtn" type="button" class="ds-btn ds-btn-ghost ds-btn-sm">Reset Baseline</button>
+            <a href="./generic-design-system-checklist.html" class="ds-btn ds-btn-primary ds-btn-sm">Standalone Tracker ↗</a>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 mb-4">
+          <div class="flex-1 h-3 bg-slate-200 rounded-full overflow-hidden">
+            <div id="checklistProgressBar" class="h-full bg-[var(--ds-brand-primary)] transition-all duration-300" style="width:0%;"></div>
+          </div>
+          <span id="checklistProgressText" class="ds-pill ds-pill-success">0 / 28 Verified (0%)</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5" id="checklistCategoryPills"></div>
+          <input id="checklistSearchInput" type="text" class="ds-input max-w-xs text-sm" placeholder="Filter standards..." />
+        </div>
+      </div>
+
+      <div class="ds-table-wrap shadow-sm">
+        <table class="ds-table">
+          <thead>
+            <tr>
+              <th class="w-10">Done</th>
+              <th>ID</th>
+              <th>Category</th>
+              <th>Priority</th>
+              <th>Standard &amp; Engineering Rule</th>
+              <th class="text-right">Status</th>
+            </tr>
+          </thead>
+          <tbody id="checklistTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Backend API Explorer & Audit Logs -->
+    <section id="api-explorer" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="ds-card p-6">
+        <h2 class="text-lg font-bold text-[var(--ds-brand-navy)] mb-1">REST API Endpoint Tester</h2>
+        <p class="text-xs text-slate-500 mb-4">Probe live Node.js JavaScript backend endpoints directly from the UI.</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm api-probe-btn" data-endpoint="/api/health">GET /api/health</button>
+          <button type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm api-probe-btn" data-endpoint="/api/tokens">GET /api/tokens</button>
+          <button type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm api-probe-btn" data-endpoint="/api/records">GET /api/records</button>
+          <button type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm api-probe-btn" data-endpoint="/api/checklist">GET /api/checklist</button>
+          <button type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm api-probe-btn" data-endpoint="/api/audit-logs">GET /api/audit-logs</button>
+        </div>
+        <pre id="apiProbeOutput" class="ds-code-block max-h-96 overflow-y-auto">Click any endpoint button above to inspect live JSON response...</pre>
+      </div>
+
+      <div class="ds-card p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-[var(--ds-brand-navy)]">Backend Audit Activity</h2>
+            <p class="text-xs text-slate-500">Persisted server-side events in <code>data/db.json</code></p>
+          </div>
+          <button id="refreshAuditBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm">Refresh</button>
+        </div>
+        <div id="auditLogsList" class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/governance.js"></script>
+</body>
+</html>

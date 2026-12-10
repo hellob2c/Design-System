@@ -1,0 +1,4 @@
+.pills { display: inline-flex; gap: 0.35rem; flex-wrap: wrap; }
+.pill { padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid #e5e7eb; background: #ffffff; color: #4b5563; font-size: 0.775rem; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+.pill:hover { border-color: #f47920; color: #f47920; }
+.active { background: #f47920 !important; color: #ffffff !important; border-color: #f47920 !important; font-weight: 700; }

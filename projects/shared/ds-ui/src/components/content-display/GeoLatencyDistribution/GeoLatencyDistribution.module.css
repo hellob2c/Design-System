@@ -1,0 +1,32 @@
+.wrap {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.title { font-weight: 600; color: #0f172a; }
+.avg { color: #10b981; font-family: monospace; font-size: 10px; }
+.list { display: flex; flex-direction: column; gap: 4px; }
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+}
+.regMeta { display: flex; gap: 6px; }
+.code { font-weight: 600; color: #0284c7; font-family: monospace; }
+.city { color: #475569; }
+.msGood { color: #059669; font-weight: 600; font-family: monospace; }
+.msHigh { color: #f59e0b; font-weight: 600; font-family: monospace; }

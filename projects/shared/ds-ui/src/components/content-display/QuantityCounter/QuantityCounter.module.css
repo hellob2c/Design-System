@@ -1,0 +1,4 @@
+.wrapper { display: inline-flex; align-items: center; border: 1px solid #d1d5db; border-radius: 6px; background: #ffffff; }
+.btn { width: 32px; height: 32px; border: none; background: none; font-size: 1.1rem; font-weight: 600; cursor: pointer; color: #374151; display: flex; align-items: center; justify-content: center; }
+.btn:hover { background: #f3f4f6; color: #f47920; }
+.val { padding: 0 0.75rem; font-size: 0.85rem; font-weight: 700; font-family: monospace; color: #111827; }

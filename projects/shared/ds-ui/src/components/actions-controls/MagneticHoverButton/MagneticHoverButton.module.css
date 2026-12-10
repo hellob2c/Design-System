@@ -1,0 +1,15 @@
+.btn {
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  color: #f4f4f5;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease-out, border-color 0.2s;
+}
+.btn:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}

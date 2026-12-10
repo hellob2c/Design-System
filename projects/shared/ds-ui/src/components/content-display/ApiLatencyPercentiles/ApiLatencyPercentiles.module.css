@@ -1,0 +1,16 @@
+.box {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 14px;
+  width: 100%;
+}
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.title { font-size: 13px; font-weight: 600; color: #f3f4f6; }
+.sub { font-size: 11px; color: #6b7280; }
+.list { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; align-items: center; gap: 8px; font-size: 11px; }
+.pLabel { width: 30px; font-weight: 600; color: #9ca3af; font-family: monospace; }
+.barTrack { flex: 1; height: 8px; background: #1f2937; border-radius: 4px; overflow: hidden; }
+.barFill { height: 100%; border-radius: 4px; transition: width 0.3s; }
+.msVal { width: 45px; text-align: right; font-family: monospace; color: #e5e7eb; }

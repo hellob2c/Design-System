@@ -1,0 +1,6 @@
+.group { display: flex; border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden; width: 100%; }
+.group:focus-within { border-color: #f47920; }
+.addon { background: #f3f4f6; color: #4b5563; font-size: 0.8rem; font-weight: 500; display: flex; align-items: center; padding: 0 0.75rem; border-right: 1px solid #e5e7eb; }
+.addon:last-child { border-right: none; border-left: 1px solid #e5e7eb; }
+.control { flex: 1; display: flex; }
+.control input { border: none; width: 100%; padding: 0.5rem 0.75rem; outline: none; font-size: 0.875rem; }

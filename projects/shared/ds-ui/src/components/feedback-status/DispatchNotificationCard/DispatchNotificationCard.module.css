@@ -1,0 +1,6 @@
+.card { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.6rem 0.8rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff; width: 100%; font-size: 0.775rem; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.trailer { color: #0f172a; font-family: monospace; }
+.status { color: #047857; background: #ecfdf5; font-size: 0.65rem; font-weight: 700; padding: 0.1rem 0.35rem; border-radius: 4px; }
+.sub { display: flex; justify-content: space-between; color: #64748b; font-size: 0.725rem; }
+.wt { font-weight: 700; color: #f47920; font-family: monospace; }

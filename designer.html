@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Page Designer — Enterprise Design System</title>
+  <link rel="stylesheet" href="./tokens/reset.css" />
+  <link rel="stylesheet" href="./tokens/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="designer" class="bg-[#f4f7fb] text-[var(--ds-text-main)] min-h-screen antialiased">
+
+  <div id="dsHeaderMount"></div>
+
+  <main class="flex-1 min-w-0 max-w-[1560px] w-full mx-auto px-4 sm:px-5 py-3 space-y-3">
+
+    <!-- Top Designer Header Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 flex-wrap min-w-0">
+        <div>
+          <h1 class="text-xl font-extrabold text-[var(--ds-brand-navy)] tracking-tight leading-tight">Visual Page Designer</h1>
+          <p class="text-xs text-slate-500 mt-0.5">Compose, reorder, and customize tenant home page sections safely with live preview</p>
+        </div>
+
+        <select id="designerTenantSelect" class="ds-select py-1.5 px-3 text-xs font-semibold w-auto bg-white border-slate-200 rounded-xl max-w-[240px]" aria-label="Select tenant project"></select>
+        <span id="designerDirtyBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Unsaved changes</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1 text-xs">
+          <span class="px-2 text-[11px] font-bold text-slate-400">Starter:</span>
+          <button type="button" class="designer-preset-btn px-2.5 py-1 rounded-lg hover:bg-slate-100 font-semibold text-slate-700 cursor-pointer" data-preset="saas-landing">SaaS Landing</button>
+          <button type="button" class="designer-preset-btn px-2.5 py-1 rounded-lg hover:bg-slate-100 font-semibold text-slate-700 cursor-pointer" data-preset="enterprise-portal">Enterprise Portal</button>
+          <button type="button" class="designer-preset-btn px-2.5 py-1 rounded-lg hover:bg-slate-100 font-semibold text-slate-700 cursor-pointer" data-preset="product-launch">Product Launch</button>
+        </div>
+
+        <a id="designerOpenLiveBtn" href="http://127.0.0.1:3100" target="_blank" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1.5 px-3 text-xs">
+          Open live site ↗
+        </a>
+        <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1">
+          <button id="designerUndoBtn" type="button" title="Undo (Ctrl+Z)" class="px-2 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 disabled:opacity-35 cursor-pointer" disabled>↶ Undo</button>
+          <button id="designerRedoBtn" type="button" title="Redo (Ctrl+Y)" class="px-2 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 disabled:opacity-35 cursor-pointer" disabled>↷ Redo</button>
+        </div>
+        <button id="designerResetBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1.5 px-3 text-xs">Reset</button>
+        <button id="designerSaveBtn" type="button" title="Save & Publish (Ctrl+S)" class="ds-btn ds-btn-primary ds-btn-sm py-1.5 px-4 text-xs">Save &amp; Publish</button>
+      </div>
+    </div>
+
+    <!-- 3-Pane Visual Designer Workspace -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-start">
+
+      <!-- LEFT PANE: Chrome + Section Library + Page Layers -->
+      <aside class="xl:col-span-3 space-y-3">
+        <!-- Page Chrome Card -->
+        <div class="ds-card p-3.5 space-y-2.5">
+          <h2 class="ds-section-heading">Page Chrome</h2>
+          <div class="space-y-2 text-xs">
+            <div>
+              <label for="designerHeaderSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Header Template</label>
+              <select id="designerHeaderSelect" class="ds-select py-1.5 px-2.5 text-xs bg-white"></select>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <div class="col-span-2">
+                <label for="designerSidebarSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Sidebar</label>
+                <select id="designerSidebarSelect" class="ds-select py-1.5 px-2.5 text-xs bg-white"></select>
+              </div>
+              <div>
+                <label for="designerSidebarPosSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Side</label>
+                <select id="designerSidebarPosSelect" class="ds-select py-1.5 px-2 text-xs bg-white">
+                  <option value="left">Left</option>
+                  <option value="right">Right</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="designerFooterSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Footer Template</label>
+              <select id="designerFooterSelect" class="ds-select py-1.5 px-2.5 text-xs bg-white"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page Layers Stack -->
+        <div class="ds-card p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="ds-section-heading">Page Sections</h2>
+            <span id="designerSectionCount" class="text-[11px] font-mono font-bold text-slate-400">0 blocks</span>
+          </div>
+          <div id="designerLayersList" class="space-y-1.5 max-h-[260px] overflow-y-auto pr-0.5"></div>
+        </div>
+
+        <!-- Add Section Palette -->
+        <div class="ds-card p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="ds-section-heading">Add Section Block</h2>
+            <span class="text-[10px] font-mono text-slate-400">Drag or +</span>
+          </div>
+          <input id="designerPaletteSearch" type="search" placeholder="Filter blocks (hero, stats, faq...)" class="ds-input py-1.5 px-2.5 text-xs bg-white" />
+          <div id="designerSectionPalette" class="grid grid-cols-1 gap-1.5 max-h-[260px] overflow-y-auto pr-0.5"></div>
+        </div>
+      </aside>
+
+      <!-- CENTER PANE: Interactive Live Canvas & Config JSON -->
+      <section class="xl:col-span-6 ds-card p-3.5 space-y-3 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1 bg-slate-100 rounded-lg p-0.5" role="tablist" aria-label="Center view mode">
+              <button type="button" id="viewCanvasBtn" class="ds-preview-mode-btn active">Canvas</button>
+              <button type="button" id="viewJsonBtn" class="ds-preview-mode-btn">Config JSON</button>
+            </div>
+            <span class="text-[11px] text-slate-400">Click to edit · Drag layers to reorder</span>
+          </div>
+          <div id="canvasViewportGroup" class="flex items-center gap-1.5" role="group" aria-label="Canvas viewport">
+            <button type="button" id="canvasDesktopBtn" class="ds-preview-mode-btn active">Desktop</button>
+            <button type="button" id="canvasMobileBtn" class="ds-preview-mode-btn">Mobile</button>
+          </div>
+        </div>
+
+        <div id="designerCanvas" class="rounded-xl border border-slate-200 bg-[#f3f6fa] overflow-hidden transition-all"></div>
+
+        <div id="designerJsonPane" class="hidden space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-600">Live <code>tenant.config.json</code> layout &amp; sections payload</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="copyJsonBtn" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2.5 text-[11px]">Copy JSON</button>
+              <button type="button" id="applyJsonBtn" class="ds-btn ds-btn-primary ds-btn-sm py-1 px-2.5 text-[11px]">Apply JSON</button>
+            </div>
+          </div>
+          <textarea id="designerJsonEditor" spellcheck="false" class="w-full h-[520px] rounded-xl border border-slate-200 bg-[#0b1730] text-emerald-200 font-mono text-xs p-3.5 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--ds-brand-primary)]"></textarea>
+        </div>
+      </section>
+
+      <!-- RIGHT PANE: Selected Section Properties Inspector -->
+      <aside class="xl:col-span-3 ds-card p-3.5 space-y-3 xl:sticky xl:top-16">
+        <div class="flex items-center justify-between">
+          <h2 class="ds-section-heading">Section Inspector</h2>
+          <span id="inspectorSectionBadge" class="ds-pill ds-pill-info text-[10px]">None</span>
+        </div>
+        <div id="designerInspectorBody" class="space-y-3 text-xs"></div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/templates-data.js"></script>
+  <script src="./js/designer.js"></script>
+</body>
+</html>

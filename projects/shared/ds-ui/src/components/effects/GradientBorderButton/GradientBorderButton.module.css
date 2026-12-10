@@ -1,0 +1,32 @@
+.btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 2px;
+  border-radius: 8px;
+  cursor: pointer;
+  overflow: hidden;
+  display: inline-block;
+}
+.gradientBorder {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, #f43f5e, #8b5cf6, #3b82f6, #10b981);
+  animation: spinGradient 4s linear infinite;
+}
+.text {
+  position: relative;
+  display: block;
+  background: #18181b;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+@keyframes spinGradient {
+  to { transform: rotate(360deg); }
+}

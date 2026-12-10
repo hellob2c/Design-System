@@ -1,0 +1,67 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  position: relative;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 2px solid #d1d5db;
+  color: #6b7280;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.circleCompleted {
+  background-color: var(--color-brand-primary, #f47920);
+  border-color: var(--color-brand-primary, #f47920);
+  color: #ffffff;
+}
+
+.circleActive {
+  border-color: var(--color-brand-primary, #f47920);
+  color: var(--color-brand-primary, #f47920);
+  box-shadow: 0 0 0 3px rgba(244, 121, 32, 0.15);
+}
+
+.label {
+  font-size: 0.775rem;
+  font-weight: 500;
+  color: var(--color-text-secondary, #6b7280);
+  margin-top: 0.35rem;
+  white-space: nowrap;
+}
+
+.labelActive {
+  color: var(--color-text-primary, #111827);
+  font-weight: 600;
+}
+
+.line {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #e5e7eb;
+  z-index: 0;
+}
+

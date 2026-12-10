@@ -1,0 +1,32 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+  padding: 6px;
+}
+.bell {
+  font-size: 20px;
+  display: inline-block;
+  transform-origin: top center;
+}
+.bellJiggle {
+  animation: ringBell 0.6s ease-in-out;
+}
+@keyframes ringBell {
+  0% { transform: rotate(0); }
+  20% { transform: rotate(15deg); }
+  40% { transform: rotate(-15deg); }
+  60% { transform: rotate(8deg); }
+  80% { transform: rotate(-8deg); }
+  100% { transform: rotate(0); }
+}
+.dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  background: #ef4444;
+  border-radius: 50%;
+  border: 1px solid #09090b;
+}

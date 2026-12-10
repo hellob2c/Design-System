@@ -1,0 +1,13 @@
+.card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  padding: 10px 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.title { font-size: 11px; color: #9ca3af; font-weight: 600; display: block; margin-bottom: 4px; }
+.tickerVal { display: flex; align-items: baseline; gap: 6px; }
+.pulse { font-size: 14px; color: #facc15; }
+.num { font-size: 20px; font-weight: 800; color: #38bdf8; font-family: ui-monospace, monospace; }
+.unit { font-size: 11px; color: #6b7280; }

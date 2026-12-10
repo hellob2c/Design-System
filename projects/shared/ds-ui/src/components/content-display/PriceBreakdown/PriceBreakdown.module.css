@@ -1,0 +1,6 @@
+.box { display: flex; flex-direction: column; gap: 0.35rem; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.75rem 1rem; background: #ffffff; width: 100%; font-size: 0.8rem; }
+.row { display: flex; justify-content: space-between; color: #6b7280; }
+.amt { font-family: monospace; font-weight: 500; }
+.totalRow { border-top: 1px dashed #e5e7eb; padding-top: 0.4rem; margin-top: 0.2rem; color: #111827; }
+.totalLabel { font-weight: 700; }
+.totalAmt { font-weight: 800; font-size: 0.95rem; color: #f47920; font-family: monospace; }

@@ -1,0 +1,3 @@
+.thumb { position: relative; overflow: hidden; border-radius: 6px; border: 1px solid #e5e7eb; background: #f3f4f6; flex-shrink: 0; }
+.rounded { border-radius: 50%; }
+.img { object-fit: cover; }

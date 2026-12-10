@@ -1,0 +1,14 @@
+{
+  "name": "enterprise-design-system",
+  "version": "2.0.0",
+  "description": "Complete Enterprise Design System website with HTML, CSS, Tailwind, and JavaScript frontend and Node.js backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

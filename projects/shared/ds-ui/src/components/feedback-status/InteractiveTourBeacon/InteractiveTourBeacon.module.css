@@ -1,0 +1,52 @@
+.wrap {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+.beacon {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #38bdf8;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+}
+.ring {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.4);
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.popover {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px;
+  color: #0f172a;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+.pTitle { font-size: 11px; font-weight: 600; color: #0284c7; margin-bottom: 4px; }
+.pText { font-size: 10px; color: #475569; line-height: 1.4; margin: 0 0 8px 0; }
+.pBtn {
+  background: #0284c7;
+  color: #0f172a;
+  border: none;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  cursor: pointer;
+}

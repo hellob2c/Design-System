@@ -1,0 +1,192 @@
+.root {
+  width: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  border-width: 1px;
+  border-style: solid;
+}
+
+/* Light Mode */
+.light {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+
+.light .headerContainer {
+  border-bottom: 1px solid #f1f5f9;
+  background-color: #ffffff;
+}
+
+.light .titleText {
+  color: #0f172a;
+}
+
+.light .descText {
+  color: #64748b;
+}
+
+.light .searchInput {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.light .searchInput::placeholder {
+  color: #94a3b8;
+}
+
+.light .btnDefault {
+  background-color: #ffffff;
+  border-color: #e2e8f0;
+  color: #334155;
+}
+
+.light .btnDefault:hover {
+  background-color: #f8fafc;
+}
+
+.light .filterPanel {
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.light .filterInput {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.light thead {
+  background-color: var(--shell-sidebar-bg, #f1f5f9);
+  border-bottom: 1px solid var(--shell-sidebar-border, #cbd5e1);
+}
+
+.light th {
+  color: #334155;
+  font-weight: 600;
+}
+
+.light th:hover {
+  background-color: var(--shell-nav-hover-bg, #e2e8f0);
+}
+
+.light tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+}
+
+.light tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.light tbody tr.striped {
+  background-color: #fafbfd;
+}
+
+.light .paginationBar {
+  border-top: 1px solid #f1f5f9;
+  background-color: #fafbfd;
+  color: #64748b;
+}
+
+.light .pageSelect {
+  background-color: #ffffff;
+  border-color: #e2e8f0;
+  color: #1e293b;
+}
+
+/* Dark Mode */
+.dark {
+  background-color: #090d16 !important;
+  color: #f1f5f9 !important;
+  border-color: #1e293b !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+}
+
+.dark .headerContainer {
+  border-bottom: 1px solid #1e293b;
+  background-color: #090d16;
+}
+
+.dark .titleText {
+  color: #f8fafc;
+}
+
+.dark .descText {
+  color: #94a3b8;
+}
+
+.dark .searchInput {
+  background-color: #111827;
+  border-color: #1f2937;
+  color: #f1f5f9;
+}
+
+.dark .searchInput::placeholder {
+  color: #64748b;
+}
+
+.dark .btnDefault {
+  background-color: #111827;
+  border-color: #1f2937;
+  color: #cbd5e1;
+}
+
+.dark .btnDefault:hover {
+  background-color: #1f2937;
+}
+
+.dark .filterPanel {
+  background-color: #0b1120;
+  border-bottom: 1px solid #1e293b;
+}
+
+.dark .filterInput {
+  background-color: #111827;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+.dark thead {
+  background-color: #0d1527;
+  border-bottom: 1px solid #1e293b;
+}
+
+.dark th {
+  color: #cbd5e1;
+}
+
+.dark th:hover {
+  background-color: #172033;
+}
+
+.dark tbody tr {
+  border-bottom: 1px solid #1e293b;
+  color: #e2e8f0;
+}
+
+.dark tbody tr:hover {
+  background-color: #111827;
+}
+
+.dark tbody tr.striped {
+  background-color: #0d1527;
+}
+
+.dark .paginationBar {
+  border-top: 1px solid #1e293b;
+  background-color: #0d1527;
+  color: #94a3b8;
+}
+
+.dark .pageSelect {
+  background-color: #111827;
+  border-color: #334155;
+  color: #f1f5f9;
+}

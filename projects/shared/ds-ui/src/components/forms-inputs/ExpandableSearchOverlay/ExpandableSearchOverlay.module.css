@@ -1,0 +1,38 @@
+.box {
+  width: 100%;
+}
+.openBtn {
+  background: #18181b;
+  border: 1px solid #27272a;
+  color: #71717a;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.openBtn:hover { border-color: #38bdf8; color: #f4f4f5; }
+.overlay {
+  display: flex;
+  align-items: center;
+  background: #09090b;
+  border: 1px solid #38bdf8;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+.input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 11px;
+}
+.close {
+  background: transparent;
+  border: none;
+  color: #a1a1aa;
+  cursor: pointer;
+  font-size: 10px;
+}

@@ -1,0 +1,49 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.label {
+  font-weight: 500;
+  color: var(--color-text-secondary, #4b5563);
+}
+
+.val {
+  font-weight: 600;
+  font-family: var(--font-ibm-plex-mono, monospace);
+  color: var(--color-text-primary, #111827);
+}
+
+.track {
+  height: 8px;
+  background: #f3f4f6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.normal {
+  background: #10b981;
+}
+
+.low {
+  background: #f59e0b;
+}
+
+.high {
+  background: #ef4444;
+}

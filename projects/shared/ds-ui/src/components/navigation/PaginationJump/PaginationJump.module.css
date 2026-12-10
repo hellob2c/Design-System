@@ -1,0 +1,6 @@
+.wrapper { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: #4b5563; }
+.text { font-weight: 500; }
+.sep { color: #d1d5db; }
+.jumpLabel { display: inline-flex; align-items: center; gap: 0.35rem; }
+.input { width: 44px; padding: 0.2rem 0.35rem; border: 1px solid #d1d5db; border-radius: 4px; font-size: 0.8rem; text-align: center; outline: none; }
+.input:focus { border-color: #f47920; }

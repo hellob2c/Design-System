@@ -1,0 +1,138 @@
+/**
+ * Enterprise Design System - Universal Design Tokens
+ * 100% Generic & Drop-in Ready for Any React / Next.js / Web Project
+ */
+
+html {
+  font-size: 18px; /* Single control: scales all rem-based typography & spacing proportionally */
+}
+
+:root {
+  /* ==========================================================================
+     1. BRAND & ACCENT COLORS
+     ========================================================================== */
+  --ds-brand-primary: #009b4d;
+  --ds-brand-primary-hover: #007a3d;
+  --ds-brand-primary-light: #eaf8f0;
+  --ds-brand-primary-border: #bbf7d0;
+
+  --ds-brand-navy: #0d2847;
+  --ds-brand-navy-light: #173b64;
+  --ds-brand-navy-subtle: #eaf0f6;
+  --ds-brand-navy-border: #d4e0ec;
+
+  --ds-accent-blue: #2563eb;
+  --ds-accent-blue-light: #eff6ff;
+  --ds-accent-blue-border: #bfdbfe;
+
+  /* ==========================================================================
+     2. NEUTRALS & SURFACES
+     ========================================================================== */
+  --ds-bg-page: #f8fafc;
+  --ds-bg-surface: #ffffff;
+  --ds-bg-subtle: #f1f5f9;
+  --ds-bg-hover: #f8fafc;
+
+  --ds-border-default: #e2e8f0;
+  --ds-border-strong: #cbd5e1;
+  --ds-border-focus: var(--ds-brand-primary);
+
+  --ds-text-main: #0f172a;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #64748b;
+  --ds-text-inverse: #ffffff;
+
+  /* ==========================================================================
+     3. STATE INTENTS (Feedback & Status Badges)
+     ========================================================================== */
+  --ds-state-success: #16a34a;
+  --ds-state-success-bg: #ecfdf5;
+  --ds-state-success-border: #a7f3d0;
+  --ds-state-success-text: #065f46;
+
+  --ds-state-warning: #d97706;
+  --ds-state-warning-bg: #fffbeb;
+  --ds-state-warning-border: #fde68a;
+  --ds-state-warning-text: #92400e;
+
+  --ds-state-danger: #dc2626;
+  --ds-state-danger-bg: #fef2f2;
+  --ds-state-danger-border: #fecaca;
+  --ds-state-danger-text: #991b1b;
+
+  --ds-state-info: #0284c7;
+  --ds-state-info-bg: #f0f9ff;
+  --ds-state-info-border: #bae6fd;
+  --ds-state-info-text: #075985;
+
+  /* ==========================================================================
+     4. TYPOGRAPHY SCALE (WCAG AA Compliant)
+     ========================================================================== */
+  --ds-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ds-font-heading: var(--ds-font-family);
+  --ds-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ds-letter-spacing-heading: -0.02em;
+
+  --ds-font-size-xs: 11px;
+  --ds-font-size-sm: 12.5px;
+  --ds-font-size-base: 14px;
+  --ds-font-size-md: 16px;
+  --ds-font-size-lg: 18px;
+  --ds-font-size-xl: 22px;
+  --ds-font-size-2xl: 28px;
+
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold: 700;
+  --ds-font-weight-extrabold: 800;
+
+  --ds-line-height-tight: 1.25;
+  --ds-line-height-base: 1.5;
+  --ds-line-height-relaxed: 1.65;
+
+  /* ==========================================================================
+     5. SPACING & LAYOUT GRID (4px / 8px Basis)
+     ========================================================================== */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-space-10: 40px;
+
+  /* ==========================================================================
+     6. CORNER RADIUS SCALE
+     ========================================================================== */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-xl: 16px;
+  --ds-radius-pill: 9999px;
+
+  /* ==========================================================================
+     7. ELEVATION & SHADOWS
+     ========================================================================== */
+  --ds-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --ds-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --ds-shadow-hover: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --ds-shadow-modal: 0 12px 30px rgba(13, 40, 71, 0.16);
+
+  /* ==========================================================================
+     8. TRANSITIONS & TIMING
+     ========================================================================== */
+  --ds-transition-fast: 0.15s ease;
+  --ds-transition-base: 0.2s ease;
+  --ds-transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ==========================================================================
+     9. Z-INDEX LAYERING
+     ========================================================================== */
+  --ds-z-dropdown: 1000;
+  --ds-z-sticky: 1100;
+  --ds-z-backdrop: 1200;
+  --ds-z-modal: 1300;
+  --ds-z-toast: 1400;
+}

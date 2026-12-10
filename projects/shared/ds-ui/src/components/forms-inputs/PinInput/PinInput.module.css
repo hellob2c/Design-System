@@ -1,0 +1,31 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+.pinsRow {
+  display: flex;
+  gap: 8px;
+}
+.pinBox {
+  width: 42px;
+  height: 46px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  outline: none;
+  transition: all 0.15s;
+}
+.pinBox:focus {
+  border-color: #f47920;
+  box-shadow: 0 0 0 2px rgba(244, 121, 32, 0.15);
+}

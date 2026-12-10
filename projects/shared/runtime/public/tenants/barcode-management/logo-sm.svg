@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254 44" width="254" height="44">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0d2847"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="36" height="36" rx="10" fill="url(#lg)"/>
+  <text x="20" y="28" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" fill="#ffffff">BM</text>
+  <text x="48" y="28" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" fill="#0d2847" letter-spacing="-0.3">Barcode Management</text>
+</svg>

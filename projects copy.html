@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>React + Next.js Projects — Enterprise Design System</title>
+  <link rel="stylesheet" href="./tokens/reset.css" />
+  <link rel="stylesheet" href="./tokens/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="projects" class="bg-[#f3f6fa] text-[var(--ds-text-main)] min-h-screen">
+
+  <div id="dsHeaderMount"></div>
+
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--ds-brand-primary)]">Multi-Tenant Workspace Architecture</span>
+        <h1 class="text-xl font-bold text-[var(--ds-brand-navy)]">React + Next.js Multi-Tenant Projects</h1>
+        <p class="text-xs text-slate-500">Common dependencies, <code>@enterprise/ds-ui</code>, and runtime live once in <code>/projects/shared</code>; tenant-specific code lives in <code>/projects/tenants/&lt;slug&gt;</code>.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="openSharedCoreBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm">Inspect Common Core (/shared)</button>
+        <button id="newProjectBtn" type="button" class="ds-btn ds-btn-primary ds-btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          Create Tenant Project
+        </button>
+      </div>
+    </div>
+
+    <!-- Common Multi-Tenant Environment Banner -->
+    <div id="sharedWorkspaceBanner" class="ds-card p-4 bg-gradient-to-r from-[#eaf0f6]/70 to-emerald-50/50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <span class="ds-pill ds-pill-success">● Common Core Ready</span>
+        <span><strong>Workspace Root:</strong> <code>/projects/package.json</code></span>
+        <span><strong>Shared Deps:</strong> <code>/projects/node_modules</code></span>
+        <span><strong>Shared UI:</strong> <code>@enterprise/ds-ui</code></span>
+        <span><strong>Shared Runtime:</strong> <code>/projects/shared/runtime</code></span>
+      </div>
+      <span id="sharedFileCountBadge" class="text-xs font-bold text-[var(--ds-brand-navy)]">Loading shared files...</span>
+    </div>
+
+    <!-- KPI Row -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" id="projectsKpiRow"></div>
+
+    <!-- Sticky Frosted Filter Bar -->
+    <div class="ds-card ds-frosted-bar p-4 sticky top-16 z-20">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1">
+          <div class="relative">
+            <input id="projectSearchInput" type="text" class="ds-input pr-10 text-sm" placeholder="Search project name, slug, owner..." />
+            <button id="projectSearchClear" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-700">✕</button>
+          </div>
+          <select id="projectRouterFilter" class="ds-select text-sm">
+            <option value="all">All Next.js Routers</option>
+            <option value="App Router">App Router</option>
+            <option value="Pages Router">Pages Router</option>
+          </select>
+          <select id="projectStatusFilter" class="ds-select text-sm">
+            <option value="all">All Statuses</option>
+            <option value="Active">Active</option>
+            <option value="In Review">In Review</option>
+            <option value="Draft">Draft</option>
+            <option value="Archived">Archived</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="projectResetFiltersBtn" type="button" class="ds-btn ds-btn-ghost ds-btn-sm">Reset Filters</button>
+          <div class="ds-view-toggle" role="group" aria-label="View layout toggle">
+            <button id="viewModeRowsBtn" type="button" class="ds-view-toggle-btn active" data-view-mode="rows" title="Show as Table Rows">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              Rows
+            </button>
+            <button id="viewModeCardsBtn" type="button" class="ds-view-toggle-btn" data-view-mode="cards" title="Show as Masonry Cards">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              Cards
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table Rows View -->
+    <div id="projectsTableWrap" class="ds-table-wrap shadow-sm">
+      <table class="ds-table">
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Architecture &amp; Stack</th>
+            <th>Owner &amp; Version</th>
+            <th>Routes &amp; Files</th>
+            <th>Status</th>
+            <th>DS Compliance</th>
+            <th class="text-right">Lifecycle Actions</th>
+          </tr>
+        </thead>
+        <tbody id="projectsTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Masonry Cards Grid View -->
+    <div id="projectsMasonryGrid" class="ds-masonry-grid hidden"></div>
+  </main>
+
+  <!-- Create / Quick-Edit Project Modal -->
+  <div id="projectModalBackdrop" class="ds-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="ds-modal ds-modal-lg" onclick="event.stopPropagation()">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-[var(--ds-brand-navy-subtle)]">
+        <div>
+          <h3 id="projectModalTitle" class="text-base font-bold text-[var(--ds-brand-navy)]">Create React + Next.js Project</h3>
+          <p class="text-xs text-slate-500">Choose your architecture pattern first, configure metadata, and select Design System components</p>
+        </div>
+        <button id="closeProjectModalBtn" type="button" class="ds-btn ds-btn-ghost ds-btn-sm" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="projectForm" class="p-6 space-y-5 overflow-y-auto flex-1">
+        <input type="hidden" id="projectIdInput" />
+        <input type="hidden" id="projectArchInput" value="hybrid" />
+
+        <!-- STEP 1: ARCHITECTURE SELECTION FIRST -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-xs font-extrabold uppercase tracking-wider text-[var(--ds-brand-navy)]">
+              1. Choose Project Architecture <span class="text-red-600">*</span>
+            </label>
+            <span class="text-[11px] text-slate-500">Determines the scaffolded folder &amp; module structure</span>
+          </div>
+
+          <div id="archCardsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+
+          <div class="rounded-xl bg-slate-900 text-slate-200 px-4 py-3 text-xs font-mono">
+            <div class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold mb-1">Generated Folder Structure Preview</div>
+            <div id="archTreePreview" class="space-y-0.5 leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- STEP 2: PROJECT DETAILS -->
+        <div class="space-y-3 pt-2 border-t border-slate-100">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--ds-brand-navy)]">2. Project Details &amp; Runtime</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="projectNameInput" class="block text-xs font-bold uppercase text-slate-600 mb-1">Project Name <span class="text-red-600">*</span></label>
+              <input id="projectNameInput" type="text" class="ds-input" required placeholder="e.g. Restaurant Hub" />
+            </div>
+            <div>
+              <label for="projectSlugInput" class="block text-xs font-bold uppercase text-slate-600 mb-1">Workspace Slug</label>
+              <input id="projectSlugInput" type="text" class="ds-input font-mono text-xs" placeholder="restaurant-hub" />
+            </div>
+            <div>
+              <label for="projectOwnerInput" class="block text-xs font-bold uppercase text-slate-600 mb-1">Owner <span class="text-red-600">*</span></label>
+              <input id="projectOwnerInput" type="text" class="ds-input" required placeholder="Platform Engineering" />
+            </div>
+            <div>
+              <label for="projectRouterInput" class="block text-xs font-bold uppercase text-slate-600 mb-1">Next.js Router</label>
+              <select id="projectRouterInput" class="ds-select">
+                <option value="App Router">App Router (src/app)</option>
+                <option value="Pages Router">Pages Router (src/pages)</option>
+              </select>
+            </div>
+            <div>
+              <label for="projectStatusInput" class="block text-xs font-bold uppercase text-slate-600 mb-1">Status</label>
+              <select id="projectStatusInput" class="ds-select">
+                <option value="Active">Active</option>
+                <option value="In Review">In Review</option>
+                <option value="Draft">Draft</option>
+                <option value="Archived">Archived</option>
+              </select>
+            </div>
+            <div>
+              <label for="projectVersionInput" class="block text-xs font-bold uppercase text-slate-600 mb-1">Version</label>
+              <input id="projectVersionInput" type="text" class="ds-input font-mono" value="0.1.0" />
+            </div>
+            <div>
+              <label for="projectThemePreset" class="block text-xs font-bold uppercase text-slate-600 mb-1">Tenant Theme</label>
+              <select id="projectThemePreset" class="ds-select">
+                <option value="#009b4d|#007a3d|#0d2847">Emerald Green (#009b4d)</option>
+                <option value="#ea580c|#c2410c|#431407">Vibrant Orange (#ea580c)</option>
+                <option value="#2563eb|#1d4ed8|#0f172a">Enterprise Blue (#2563eb)</option>
+                <option value="#7c3aed|#6d28d9|#1e1b4b">Royal Purple (#7c3aed)</option>
+              </select>
+            </div>
+            <div>
+              <label for="projectPrimaryColorInput" class="block text-xs font-bold uppercase text-slate-600 mb-1">Primary Brand Color</label>
+              <div class="flex items-center gap-2">
+                <input id="projectPrimaryColorInput" type="color" value="#009b4d" class="w-11 h-9 rounded cursor-pointer border border-slate-300 bg-white p-0.5 shrink-0" />
+                <input id="projectPrimaryColorText" type="text" value="#009b4d" class="ds-input font-mono text-xs" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="projectDescInput" class="block text-xs font-bold uppercase text-slate-600 mb-1">Description</label>
+            <textarea id="projectDescInput" rows="2" class="ds-textarea" placeholder="Describe the React + Next.js application scope..."></textarea>
+          </div>
+        </div>
+
+        <!-- STEP 3: COMMON DS LINK + PROJECT-SPECIFIC STARTER ROUTES -->
+        <div class="space-y-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--ds-brand-navy)]">3. Starter Routes &amp; Shared Library</span>
+            <span class="ds-pill ds-pill-success">● Linked to @enterprise/ds-ui (25 shared components)</span>
+          </div>
+
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 px-3.5 py-2.5 text-xs text-emerald-950 flex flex-wrap items-center justify-between gap-2">
+            <span>All common components, hooks &amp; utils are imported directly from <code>@enterprise/ds-ui</code> in <code>/projects/shared/ds-ui</code>.</span>
+            <span class="font-mono text-[11px] font-bold text-emerald-700">Zero duplication</span>
+          </div>
+
+          <div>
+            <span class="block text-xs font-bold uppercase text-slate-600 mb-2">Initial Project-Specific Routes</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <label class="flex items-start gap-2 p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <input type="checkbox" class="proj-route-chk mt-0.5 accent-[var(--ds-brand-primary)]" value="/" checked disabled />
+                <div>
+                  <div class="text-xs font-bold font-mono text-slate-800">/ (Home)</div>
+                  <div class="text-[10.5px] text-slate-500">Required root entry page</div>
+                </div>
+              </label>
+              <label class="flex items-start gap-2 p-2.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-300 cursor-pointer">
+                <input type="checkbox" class="proj-route-chk mt-0.5 accent-[var(--ds-brand-primary)]" value="/dashboard" checked />
+                <div>
+                  <div class="text-xs font-bold font-mono text-slate-800">/dashboard</div>
+                  <div class="text-[10.5px] text-slate-500">KPIs &amp; overview workspace</div>
+                </div>
+              </label>
+              <label class="flex items-start gap-2 p-2.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-300 cursor-pointer">
+                <input type="checkbox" class="proj-route-chk mt-0.5 accent-[var(--ds-brand-primary)]" value="/users" />
+                <div>
+                  <div class="text-xs font-bold font-mono text-slate-800">/users</div>
+                  <div class="text-[10.5px] text-slate-500">Directory &amp; DataTable view</div>
+                </div>
+              </label>
+              <label class="flex items-start gap-2 p-2.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-300 cursor-pointer">
+                <input type="checkbox" class="proj-route-chk mt-0.5 accent-[var(--ds-brand-primary)]" value="/settings" />
+                <div>
+                  <div class="text-xs font-bold font-mono text-slate-800">/settings</div>
+                  <div class="text-[10.5px] text-slate-500">Tenant profile &amp; theme config</div>
+                </div>
+              </label>
+              <label class="flex items-start gap-2 p-2.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-300 cursor-pointer">
+                <input type="checkbox" class="proj-route-chk mt-0.5 accent-[var(--ds-brand-primary)]" value="/login" />
+                <div>
+                  <div class="text-xs font-bold font-mono text-slate-800">/login</div>
+                  <div class="text-[10.5px] text-slate-500">Tenant authentication page</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: HEADER & FOOTER TEMPLATES -->
+        <div class="space-y-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--ds-brand-navy)]">4. Dynamic Header &amp; Footer Templates</span>
+              <p class="text-[11px] text-slate-500">Templates automatically pull project name, routes, owner, version &amp; colors dynamically.</p>
+            </div>
+            <button id="modalRandomizeLayoutBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm">🎲 Random Pick</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="projectHeaderTemplateInput" class="block text-xs font-bold uppercase text-slate-600 mb-1">Header Template</label>
+              <select id="projectHeaderTemplateInput" class="ds-select text-sm">
+                <option value="random">🎲 Random from Collection (Auto)</option>
+              </select>
+            </div>
+            <div>
+              <label for="projectFooterTemplateInput" class="block text-xs font-bold uppercase text-slate-600 mb-1">Footer Template</label>
+              <select id="projectFooterTemplateInput" class="ds-select text-sm">
+                <option value="random">🎲 Random from Collection (Auto)</option>
+              </select>
+            </div>
+          </div>
+          <div id="modalTemplateLivePreview" class="rounded-xl border border-slate-200 bg-[#f3f6fa] p-3 space-y-2.5"></div>
+        </div>
+
+        <div id="projectFormError" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></div>
+      </form>
+
+      <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2.5 shrink-0">
+        <button id="cancelProjectModalBtn" type="button" class="ds-btn ds-btn-neutral-hover ds-btn-sm">Cancel</button>
+        <button id="projectSubmitBtn" type="submit" form="projectForm" class="ds-btn ds-btn-primary ds-btn-sm">Create &amp; Scaffold Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Common Core Explorer Modal (/projects/shared/*) -->
+  <div id="sharedCoreModalBackdrop" class="ds-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sharedCoreTitle">
+    <div class="ds-modal ds-modal-lg" onclick="event.stopPropagation()">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-[var(--ds-brand-navy-subtle)]">
+        <div>
+          <h3 id="sharedCoreTitle" class="text-base font-bold text-[var(--ds-brand-navy)]">Common Multi-Tenant Core (/projects/shared)</h3>
+          <p class="text-xs text-slate-500">Edits here apply across ALL tenant projects using @enterprise/ds-ui, shared presets, and runtime</p>
+        </div>
+        <button id="closeSharedCoreBtn" type="button" class="ds-btn ds-btn-ghost ds-btn-sm">✕</button>
+      </div>
+      <div class="p-5 grid grid-cols-1 md:grid-cols-12 gap-4 overflow-y-auto">
+        <div id="sharedFilesList" class="md:col-span-5 space-y-1 max-h-[420px] overflow-y-auto border border-slate-200 rounded-xl p-2 bg-slate-50"></div>
+        <div class="md:col-span-7 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span id="sharedActiveFilePath" class="font-mono text-xs font-bold text-[var(--ds-brand-navy)]">Select a shared file</span>
+            <button id="saveSharedFileBtn" type="button" class="ds-btn ds-btn-primary ds-btn-sm" disabled>Save Common File</button>
+          </div>
+          <textarea id="sharedFileEditor" rows="16" class="w-full font-mono text-xs bg-slate-900 text-slate-100 rounded-xl p-3.5 outline-none"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/components-data.js"></script>
+  <script src="./js/templates-data.js"></script>
+  <script src="./js/projects.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+}
+
+.sizeSm {
+  padding: 0.15rem 0.5rem;
+  font-size: 0.725rem;
+}
+
+.sizeMd {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.sizeLg {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.875rem;
+}
+
+.variantDefault {
+  background-color: var(--color-background-secondary, #f3f4f6);
+  color: var(--color-text-secondary, #4b5563);
+  border-color: var(--color-border-subtle, #e5e7eb);
+}
+
+.variantPrimary {
+  background-color: rgba(244, 121, 32, 0.12);
+  color: var(--color-brand-primary, #f47920);
+  border-color: rgba(244, 121, 32, 0.25);
+}
+
+.variantSuccess {
+  background-color: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.variantWarning {
+  background-color: #fffbeb;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.variantDanger {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+

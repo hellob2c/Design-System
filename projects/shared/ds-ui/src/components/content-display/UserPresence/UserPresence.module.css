@@ -1,0 +1,7 @@
+.wrapper { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.online { background: #10b981; }
+.busy { background: #ef4444; }
+.away { background: #f59e0b; }
+.offline { background: #9ca3af; }
+.label { color: #4b5563; text-transform: capitalize; }

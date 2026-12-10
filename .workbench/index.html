@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Workbench — Dynamic Tools &amp; Subscription Console</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .wb-row { transition: background-color 140ms ease, border-color 140ms ease; }
+    .wb-row:hover { background-color: #f8fafc; }
+    .wb-row.selected { background-color: #f1efff; box-shadow: inset 3px 0 0 #6366f1; }
+    .wb-switch { position: relative; display: inline-flex; align-items: center; width: 38px; height: 22px; flex-shrink: 0; }
+    .wb-switch input { opacity: 0; width: 0; height: 0; }
+    .wb-switch-slider { position: absolute; inset: 0; background: #cbd5e1; border-radius: 9999px; transition: 160ms; cursor: pointer; }
+    .wb-switch-slider::before { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 9999px; background: #fff; transition: 160ms; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+    .wb-switch input:checked + .wb-switch-slider { background: #009b4d; }
+    .wb-switch input:checked + .wb-switch-slider::before { transform: translateX(16px); }
+  </style>
+</head>
+<body class="bg-[#f4f7fb] text-slate-900 min-h-screen antialiased">
+
+  <div class="min-h-screen flex">
+    <!-- Left Slim Icon Rail -->
+    <aside id="wbIconRail" class="hidden sm:flex w-14 bg-white border-r border-slate-200 flex-col items-center py-3.5 justify-between shrink-0 sticky top-0 h-screen z-30">
+      <div class="flex flex-col items-center gap-2.5">
+        <button type="button" data-rail-cat="all" title="Private Workbench Home" class="w-9 h-9 rounded-xl bg-[#0d2847] text-white flex items-center justify-center font-black text-xs shadow-sm cursor-pointer mb-2">
+          WB
+        </button>
+
+        <button type="button" data-rail-cat="all" title="All Tools" class="rail-nav-btn w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 cursor-pointer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </button>
+
+        <button type="button" id="railOpenStudioBtn" title="Open Projects Studio (:3456)" class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#eaf8f0] text-[#009b4d] hover:bg-[#dcf5e7] border border-emerald-200/70 transition cursor-pointer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </button>
+
+        <button type="button" data-rail-cat="html" title="Pure HTML Tools" class="rail-nav-btn w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 cursor-pointer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </button>
+
+        <button type="button" data-rail-cat="ops" title="Ops Automation" class="rail-nav-btn w-9 h-9 rounded-xl flex items-center justify-center bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-pointer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        </button>
+
+        <button type="button" data-rail-cat="react" title="React Tools" class="rail-nav-btn w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 cursor-pointer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg>
+        </button>
+
+        <button type="button" id="railCreateToolBtn" title="Create New Tool" class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 cursor-pointer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+
+      <button type="button" id="railLogsBtn" title="View Server Logs" class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </button>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Compact Single-Row Header Bar (Img2 Style) -->
+      <header class="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <h1 class="text-[15px] font-extrabold text-[#0d2847] tracking-tight whitespace-nowrap">Private Workbench</h1>
+          <span id="wbModeBadge" class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">Connecting...</span>
+          <span class="hidden 2xl:inline text-[11px] text-slate-400 truncate">Auto-discovers Ops, Pure HTML &amp; React tools in <code>.workbench/</code></span>
+        </div>
+
+        <div class="relative flex-1 min-w-[200px] max-w-md">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="text" placeholder="Search tools, paths, descriptions..." class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs outline-none focus:bg-white focus:border-[#009b4d]" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <a href="http://127.0.0.1:3456/projects.html" target="wb_studio_projects" rel="noopener noreferrer" id="studioStatusPill" class="px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-white whitespace-nowrap">
+            Studio :3456
+          </a>
+          <a href="http://127.0.0.1:3100" target="wb_runtime_root" rel="noopener noreferrer" id="runtimeStatusPill" class="px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-white whitespace-nowrap">
+            Runtime :3100
+          </a>
+          <button id="openAllRelatedBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#0d2847] hover:bg-slate-800 text-white text-[11.5px] font-bold shadow-xs cursor-pointer inline-flex items-center gap-1 whitespace-nowrap">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Pages
+          </button>
+          <button id="openLogsBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11.5px] font-semibold text-slate-700 cursor-pointer whitespace-nowrap">
+            Logs
+          </button>
+          <button id="refreshBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11.5px] font-semibold text-slate-700 cursor-pointer whitespace-nowrap">
+            ↻ Rescan
+          </button>
+          <button id="openCreateModalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#009b4d] hover:bg-[#007a3d] text-white text-[11.5px] font-bold shadow-xs cursor-pointer whitespace-nowrap">
+            + New Tool
+          </button>
+        </div>
+      </header>
+
+      <main class="px-4 sm:px-5 py-3 space-y-3 max-w-[1600px] w-full mx-auto">
+        <!-- Compact Single-Line 4 KPI Cards Row (Img2 Style) -->
+        <section id="kpiGrid" class="grid grid-cols-4 gap-3"></section>
+
+        <!-- Main Split Workspace: Left Table (8 cols) + Right Launch Targets & Selected Tool (4 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+          <!-- Left Panel: Single-Line Filter Toolbar + Compact Tool Table -->
+          <section class="lg:col-span-8 bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
+            <!-- Single-Line Filter Toolbar -->
+            <div class="px-4 py-2 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1" id="categoryTabs">
+                <button type="button" data-cat="all" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0d2847] text-white cursor-pointer">All Tools</button>
+                <button type="button" data-cat="ops" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Ops Automation</button>
+                <button type="button" data-cat="html" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">HTML Tools</button>
+                <button type="button" data-cat="react" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">React Tools</button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <select id="sizeFilter" class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-medium text-slate-700">
+                  <option value="all">All Sizes</option>
+                  <option value="mini">Mini</option>
+                  <option value="standard">Standard</option>
+                  <option value="suite">Suite</option>
+                </select>
+                <select id="tierFilter" class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-medium text-slate-700">
+                  <option value="all">All Tiers</option>
+                  <option value="internal">Internal</option>
+                  <option value="free">Free</option>
+                  <option value="pro">Pro</option>
+                  <option value="enterprise">Enterprise</option>
+                </select>
+                <select id="planSimSelect" class="bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold rounded-lg px-2 py-1 text-xs" title="Simulate subscription access">
+                  <option value="owner">Owner Mode</option>
+                </select>
+                <button id="resetFiltersBtn" type="button" class="px-2 py-1 text-xs font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Reset</button>
+              </div>
+            </div>
+
+            <!-- Table Column Headers -->
+            <div class="hidden md:grid grid-cols-12 gap-2 px-4 py-2 text-[10.5px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 bg-slate-50/50">
+              <div class="col-span-6">Tool</div>
+              <div class="col-span-1 text-center">Type</div>
+              <div class="col-span-1 text-center">Access</div>
+              <div class="col-span-2 text-center">Status</div>
+              <div class="col-span-2 text-right">Actions</div>
+            </div>
+
+            <!-- Dynamic Tool Rows -->
+            <div id="toolsListBody" class="divide-y divide-slate-100"></div>
+          </section>
+
+          <!-- Right Sidebar: Browser Launch Targets + Selected Tool Inspector -->
+          <aside class="lg:col-span-4 space-y-3">
+            <!-- Card 1: Browser Launch Targets -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-xs space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#0d2847]">Browser Launch Targets</h2>
+                <span id="relatedPagesCountBadge" class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">0 of 0 selected</span>
+              </div>
+
+              <label class="flex items-center gap-2 cursor-pointer">
+                <span class="wb-switch">
+                  <input id="autoRefreshAfterRunChk" type="checkbox" checked />
+                  <span class="wb-switch-slider"></span>
+                </span>
+                <span class="text-xs font-bold text-[#0d2847]">Auto-open / refresh after run completes</span>
+              </label>
+
+              <div id="relatedPagesList" class="space-y-2 max-h-[210px] overflow-y-auto pr-1"></div>
+
+              <button id="launchPagesBarBtn" type="button" class="w-full py-2 rounded-xl bg-[#009b4d] hover:bg-[#007a3d] text-white text-xs font-bold cursor-pointer shadow-xs inline-flex items-center justify-center gap-1.5">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Open / Refresh Selected
+              </button>
+            </div>
+
+            <!-- Card 2: Selected Tool Inspector -->
+            <div id="selectedToolPanel" class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-xs space-y-2.5"></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create New HTML / React Tool Modal -->
+  <div id="createModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="px-5 py-4 bg-[#eaf0f6] border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-extrabold text-[#0d2847]">Create New Workbench Tool</h2>
+          <p class="text-[11px] text-slate-600">Scaffolds inside <code>.workbench/html-tools</code> or <code>.workbench/react-tools</code> &amp; registers automatically.</p>
+        </div>
+        <button id="closeCreateModalBtn" type="button" class="text-slate-500 hover:text-slate-900 font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <form id="createToolForm" class="p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Tool Name *</label>
+            <input id="newToolName" type="text" required placeholder="e.g. Color Contrast Checker" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#009b4d]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Stack Category</label>
+            <select id="newToolCat" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs">
+              <option value="html">Pure HTML Tool</option>
+              <option value="react">React TSX Tool</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Tool Size</label>
+            <select id="newToolSize" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs">
+              <option value="mini">Mini (Small Utility)</option>
+              <option value="standard">Standard (Medium App)</option>
+              <option value="suite">Suite (Large SaaS)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Subscription Tier</label>
+            <select id="newToolTier" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs">
+              <option value="free">Starter (Free)</option>
+              <option value="pro" selected>Pro ($19/mo)</option>
+              <option value="enterprise">Enterprise ($79/mo)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Description</label>
+          <textarea id="newToolDesc" rows="2" placeholder="What problem does this tool solve?" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#009b4d]"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" id="cancelCreateModalBtn" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-[#009b4d] hover:bg-[#007a3d] text-white text-xs font-bold cursor-pointer">Create &amp; Register Tool</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Code / Logs / Output Viewer Modal -->
+  <div id="viewerModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-[#0d2847] text-white flex items-center justify-between">
+        <h3 id="viewerTitle" class="text-xs font-bold font-mono truncate">Output</h3>
+        <button id="closeViewerModalBtn" type="button" class="text-white/80 hover:text-white font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <pre id="viewerBody" class="p-4 bg-slate-900 text-slate-100 text-xs font-mono max-h-[70vh] overflow-auto whitespace-pre-wrap leading-relaxed"></pre>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm"></div>
+
+  <script>
+    (function () {
+      const FALLBACK_STATE = {
+        servers: { studio: { online: false }, runtime: { online: false } },
+        plans: [
+          { id: 'free', name: 'Starter', monthlyPrice: 0, allowedStacks: ['html'], allowedSizes: ['mini'] },
+          { id: 'pro', name: 'Pro Creator', monthlyPrice: 19, allowedStacks: ['html', 'react'], allowedSizes: ['mini', 'standard'] },
+          { id: 'enterprise', name: 'Enterprise Suite', monthlyPrice: 79, allowedStacks: ['html', 'react'], allowedSizes: ['mini', 'standard', 'suite'] }
+        ],
+        tools: [
+          { id: 'ops-start-servers', name: 'Start Servers (:3456 & :3100)', category: 'ops', size: 'mini', subscriptionTier: 'internal', entryPath: '.workbench/ops/start-servers.bat', status: 'active', registered: true, existsOnDisk: true, description: 'Stops stale ports, ensures Next.js runtime build exists, starts Studio (:3456) and Runtime (:3100), and verifies health.' },
+          { id: 'ops-start-dev-mode', name: 'Start Dev Mode (:3100 HMR)', category: 'ops', size: 'mini', subscriptionTier: 'internal', entryPath: '.workbench/ops/start-dev-mode.bat', status: 'active', registered: true, existsOnDisk: true, description: 'Starts Studio (:3456) and Next.js Runtime (:3100) in Hot Reload (next dev) mode so code changes appear instantly without rebuilding.' },
+          { id: 'ops-rebuild-and-start', name: 'Rebuild Runtime & Restart All', category: 'ops', size: 'mini', subscriptionTier: 'internal', entryPath: '.workbench/ops/rebuild-and-start.bat', status: 'active', registered: true, existsOnDisk: true, description: 'Runs a fresh @enterprise/runtime Next.js production build and restarts both servers.' },
+          { id: 'ops-stop-servers', name: 'Stop All App Servers', category: 'ops', size: 'mini', subscriptionTier: 'internal', entryPath: '.workbench/ops/stop-servers.bat', status: 'active', registered: true, existsOnDisk: true, description: 'Stops active listeners on ports 3456 and 3100 cleanly.' }
+        ]
+      };
+
+      const state = {
+        serverOnline: false,
+        servers: FALLBACK_STATE.servers,
+        plans: FALLBACK_STATE.plans,
+        tools: FALLBACK_STATE.tools,
+        relatedPages: [],
+        selectedToolId: null,
+        openMenuToolId: null,
+        selectedPageIds: new Set(JSON.parse(localStorage.getItem('WB_SELECTED_PAGES_V1') || 'null') || []),
+        autoOpenAfterRun: localStorage.getItem('WB_AUTO_OPEN_V1') !== 'false',
+        runsByToolId: {},
+        openedWindowRefs: {},
+        filters: { cat: 'all', q: '', size: 'all', tier: 'all', simPlan: 'owner' }
+      };
+
+      function esc(v) {
+        return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function toast(msg, tone = 'success') {
+        const stack = document.getElementById('toastStack');
+        const el = document.createElement('div');
+        const border = tone === 'danger' ? 'border-l-red-500' : tone === 'warning' ? 'border-l-amber-400' : 'border-l-emerald-400';
+        el.className = `bg-[#0d2847] text-white px-4 py-3 rounded-xl shadow-lg text-xs font-medium border-l-4 ${border} flex items-center justify-between gap-3`;
+        el.innerHTML = `<span>${esc(msg)}</span><button type="button" class="text-slate-300 hover:text-white cursor-pointer">✕</button>`;
+        el.querySelector('button').onclick = () => el.remove();
+        stack.appendChild(el);
+        setTimeout(() => el.remove(), 3400);
+      }
+
+      function getToolIconSvg(tool) {
+        const ep = String(tool.entryPath || '');
+        if (ep.includes('rebuild')) {
+          return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`;
+        }
+        if (ep.includes('stop')) {
+          return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`;
+        }
+        if (ep.includes('hotkey')) {
+          return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>`;
+        }
+        if (tool.category === 'html') {
+          return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`;
+        }
+        if (tool.category === 'react') {
+          return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`;
+        }
+        return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="6" rx="1"/><rect x="2" y="13" width="20" height="6" rx="1"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="16" x2="6.01" y2="16"/></svg>`;
+      }
+
+      function isToolUnlocked(tool) {
+        if (state.filters.simPlan === 'owner') return true;
+        if (tool.subscriptionTier === 'internal') return false;
+        const plan = state.plans.find((p) => p.id === state.filters.simPlan);
+        if (!plan) return true;
+        const order = { free: 0, pro: 1, enterprise: 2 };
+        const planRank = order[plan.id] ?? 0;
+        const toolRank = order[tool.subscriptionTier] ?? 1;
+        return planRank >= toolRank && plan.allowedStacks.includes(tool.category) && plan.allowedSizes.includes(tool.size);
+      }
+
+      function savePageSelection() {
+        try {
+          localStorage.setItem('WB_SELECTED_PAGES_V1', JSON.stringify(Array.from(state.selectedPageIds)));
+          localStorage.setItem('WB_AUTO_OPEN_V1', String(state.autoOpenAfterRun));
+        } catch {}
+      }
+
+      function openOrRefreshRelatedPages(fromUserClick = false) {
+        const chosen = state.relatedPages.filter((p) => state.selectedPageIds.has(p.id));
+        if (chosen.length === 0) {
+          if (fromUserClick) toast('Select at least one target page on the right.', 'warning');
+          return;
+        }
+        let opened = 0;
+        let blocked = 0;
+        chosen.forEach((p) => {
+          try {
+            const win = window.open(p.url, p.target);
+            if (win) {
+              state.openedWindowRefs[p.target] = win;
+              opened++;
+            } else {
+              blocked++;
+            }
+          } catch {
+            blocked++;
+          }
+        });
+        if (blocked > 0) {
+          toast(`Opened/refreshed ${opened}; browser blocked ${blocked} popup(s). Click "Open / Refresh Selected".`, 'warning');
+        } else {
+          toast(`Opened / refreshed ${opened} related page(s)!`, 'success');
+        }
+        renderRelatedPagesBar();
+      }
+
+      async function loadState() {
+        try {
+          const res = await fetch('/api/workbench/state');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          state.serverOnline = true;
+          state.servers = data.servers || FALLBACK_STATE.servers;
+          state.plans = data.plans?.length ? data.plans : FALLBACK_STATE.plans;
+          state.tools = data.tools || [];
+          state.relatedPages = data.relatedPages || [];
+          if (!localStorage.getItem('WB_SELECTED_PAGES_V1') && state.selectedPageIds.size === 0) {
+            state.relatedPages.filter((p) => p.defaultChecked).forEach((p) => state.selectedPageIds.add(p.id));
+          }
+        } catch {
+          state.serverOnline = false;
+        }
+        if (!state.selectedToolId && state.tools.length > 0) {
+          state.selectedToolId = state.tools[0].id;
+        }
+        render();
+      }
+
+      function renderHeaderAndKpis() {
+        const badge = document.getElementById('wbModeBadge');
+        if (badge) {
+          badge.textContent = state.serverOnline ? '● Live discovery :3777' : 'Static Mode (Run open-workbench.bat)';
+          badge.className = state.serverOnline
+            ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200'
+            : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
+        }
+
+        const studioPill = document.getElementById('studioStatusPill');
+        const runtimePill = document.getElementById('runtimeStatusPill');
+        if (studioPill) {
+          const ok = state.servers?.studio?.online;
+          studioPill.textContent = ok ? '● Studio :3456 Online' : '○ Studio :3456 Offline';
+          studioPill.className = `px-3 py-1.5 rounded-full text-[11.5px] font-bold border ${ok ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'}`;
+        }
+        if (runtimePill) {
+          const ok = state.servers?.runtime?.online;
+          runtimePill.textContent = ok ? '● Runtime :3100 Online' : '○ Runtime :3100 Offline';
+          runtimePill.className = `px-3 py-1.5 rounded-full text-[11.5px] font-bold border ${ok ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'}`;
+        }
+
+        const planSel = document.getElementById('planSimSelect');
+        if (planSel && planSel.options.length <= 1) {
+          planSel.innerHTML = `<option value="owner">Owner Mode</option>` +
+            state.plans.map((p) => `<option value="${esc(p.id)}">${esc(p.name)} ($${p.monthlyPrice})</option>`).join('');
+        }
+
+        const total = state.tools.length;
+        const opsCount = state.tools.filter((t) => t.category === 'ops').length;
+        const htmlReactCount = state.tools.filter((t) => t.category === 'html' || t.category === 'react').length;
+        const unregistered = state.tools.filter((t) => !t.registered).length;
+
+        const kpis = [
+          {
+            label: 'Discovered Tools',
+            val: total,
+            tag: 'Dynamic',
+            tone: 'bg-sky-50 text-sky-700 border border-sky-100',
+            icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`
+          },
+          {
+            label: 'Ops Automation',
+            val: opsCount,
+            tag: 'Internal',
+            tone: 'bg-slate-100 text-slate-700 border border-slate-200',
+            icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`
+          },
+          {
+            label: 'HTML / React Tools',
+            val: htmlReactCount,
+            tag: 'Zero-Build + TSX',
+            tone: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+            icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`
+          },
+          {
+            label: 'New Unregistered',
+            val: unregistered,
+            tag: unregistered ? 'Auto-Found' : 'All Synced',
+            tone: unregistered ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+            icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`
+          }
+        ];
+
+        document.getElementById('kpiGrid').innerHTML = kpis.map((k) => `
+          <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 shadow-xs flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-[#009b4d] shrink-0">
+                ${k.icon}
+              </div>
+              <span class="text-xs font-semibold text-slate-600 truncate">${k.label}</span>
+            </div>
+            <span class="text-lg font-extrabold text-[#0d2847] leading-none shrink-0">${k.val}</span>
+          </div>
+        `).join('');
+      }
+
+      function renderRelatedPagesBar() {
+        const listEl = document.getElementById('relatedPagesList');
+        const badgeEl = document.getElementById('relatedPagesCountBadge');
+        const chkEl = document.getElementById('autoRefreshAfterRunChk');
+        if (chkEl) chkEl.checked = state.autoOpenAfterRun;
+        const selectedCount = state.relatedPages.filter((p) => state.selectedPageIds.has(p.id)).length;
+        if (badgeEl) badgeEl.textContent = `${selectedCount} of ${state.relatedPages.length} selected`;
+        if (!listEl) return;
+
+        if (state.relatedPages.length === 0) {
+          listEl.innerHTML = `<div class="text-xs text-slate-400">Start Workbench Server to detect project &amp; runtime URLs.</div>`;
+          return;
+        }
+
+        const groups = [
+          { title: 'Studio', match: (p) => p.group === 'Studio (:3456)', icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>` },
+          { title: 'Runtime', match: (p) => p.group === 'Runtime (:3100)', icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>` },
+          { title: 'Project Pages', match: (p) => p.group !== 'Studio (:3456)' && p.group !== 'Runtime (:3100)', icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>` }
+        ];
+
+        listEl.innerHTML = groups.map((g) => {
+          const items = state.relatedPages.filter(g.match);
+          if (items.length === 0) return '';
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-[#0d2847]">
+                <span class="text-slate-500">${g.icon}</span>
+                <span>${g.title}</span>
+              </div>
+              <div class="space-y-1">
+                ${items.map((p) => {
+                  const checked = state.selectedPageIds.has(p.id);
+                  const isOpen = state.openedWindowRefs[p.target] && !state.openedWindowRefs[p.target].closed;
+                  return `
+                    <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs cursor-pointer transition ${checked ? 'bg-emerald-50/80 border border-emerald-200 text-slate-900 font-semibold' : 'border border-transparent hover:bg-slate-50 text-slate-600'}">
+                      <span class="inline-flex items-center gap-2 min-w-0">
+                        <input type="checkbox" class="related-page-chk w-3.5 h-3.5 accent-[#009b4d] rounded shrink-0" data-page-id="${esc(p.id)}" ${checked ? 'checked' : ''} />
+                        <span class="truncate">${esc(p.label)}</span>
+                      </span>
+                      ${isOpen ? `<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-bold shrink-0">Open</span>` : ''}
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function getFilteredTools() {
+        const q = state.filters.q.toLowerCase().trim();
+        return state.tools.filter((t) => {
+          const matchCat = state.filters.cat === 'all' || t.category === state.filters.cat;
+          const matchSize = state.filters.size === 'all' || t.size === state.filters.size;
+          const matchTier = state.filters.tier === 'all' || t.subscriptionTier === state.filters.tier;
+          const matchQ = !q || [t.name, t.id, t.description, t.entryPath].some((f) => String(f || '').toLowerCase().includes(q));
+          return matchCat && matchSize && matchTier && matchQ;
+        });
+      }
+
+      function renderToolsList() {
+        document.querySelectorAll('#categoryTabs button').forEach((b) => {
+          b.className = b.dataset.cat === state.filters.cat
+            ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0d2847] text-white cursor-pointer'
+            : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        });
+        document.querySelectorAll('.rail-nav-btn').forEach((b) => {
+          const active = b.dataset.railCat === state.filters.cat;
+          b.className = active
+            ? 'rail-nav-btn w-9 h-9 rounded-xl flex items-center justify-center bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-pointer'
+            : 'rail-nav-btn w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 cursor-pointer';
+        });
+
+        const body = document.getElementById('toolsListBody');
+        const list = getFilteredTools();
+        if (list.length === 0) {
+          body.innerHTML = `
+            <div class="p-10 text-center space-y-2">
+              <div class="text-sm font-bold text-slate-700">No tools match this filter yet.</div>
+              <p class="text-xs text-slate-500">Drop any HTML file in <code>.workbench/html-tools/{mini,standard,suite}</code> or React file in <code>.workbench/react-tools/{mini,standard,suite}</code>, or click <strong>+ New Tool</strong>.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (!list.some((t) => t.id === state.selectedToolId)) {
+          state.selectedToolId = list[0].id;
+        }
+
+        const catBadge = {
+          ops: 'bg-[#0d2847] text-white',
+          html: 'bg-emerald-600 text-white',
+          react: 'bg-sky-600 text-white'
+        };
+        const tierLabel = { internal: 'Internal', free: 'Free', pro: 'Pro', enterprise: 'Enterprise' };
+
+        body.innerHTML = list.map((t) => {
+          const isSelected = t.id === state.selectedToolId;
+          const unlocked = isToolUnlocked(t);
+          const disabled = t.status === 'disabled';
+          const runState = state.runsByToolId[t.id] || null;
+          const isRunning = runState && runState.status === 'running';
+          const relLaunchUrl = '/' + t.entryPath.replace(/^\.workbench\//, '');
+          const menuOpen = state.openMenuToolId === t.id;
+
+          const primaryAction = t.category === 'ops'
+            ? `<button type="button" ${isRunning ? 'disabled' : ''} class="tool-act-btn px-3 py-1.5 rounded-lg ${isRunning ? 'bg-slate-400 cursor-wait' : 'bg-[#009b4d] hover:bg-[#007a3d] cursor-pointer'} text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap" data-action="run-ops" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}">${isRunning ? `⏳ ${runState.progress}%` : '▶ Run'}</button>`
+            : t.category === 'html'
+              ? `<a href="${esc(state.serverOnline ? relLaunchUrl : './' + t.entryPath.replace(/^\.workbench\//, ''))}" target="wb_html_${esc(t.id)}" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#009b4d] hover:bg-[#007a3d] text-white text-xs font-bold inline-flex items-center whitespace-nowrap">↗ Launch</a>`
+              : `<button type="button" class="tool-act-btn px-3 py-1.5 rounded-lg bg-[#0d2847] hover:bg-slate-800 text-white text-xs font-bold cursor-pointer whitespace-nowrap" data-action="read-code" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}">Inspect TSX</button>`;
+
+          const buildProgressHtml = (tool, rs) => {
+            if (!rs) return '';
+            const running = rs.status === 'running';
+            return `
+              <div class="mt-2.5 rounded-lg border ${rs.status === 'failed' ? 'border-red-200 bg-red-50/70' : 'border-slate-200 bg-white'} p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span class="font-bold ${rs.status === 'failed' ? 'text-red-700' : 'text-[#0d2847]'} truncate">${esc(rs.step || 'Running...')}</span>
+                  <span class="font-mono font-extrabold shrink-0 ${rs.status === 'failed' ? 'text-red-700' : 'text-[#009b4d]'}">${Number(rs.progress || 0)}%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full ${rs.status === 'failed' ? 'bg-red-500' : 'bg-[#009b4d]'} transition-all duration-300 ${running ? 'animate-pulse' : ''}" style="width:${Number(rs.progress || 0)}%"></div>
+                </div>
+                ${!running ? `
+                  <div class="flex items-center justify-between gap-2 pt-0.5">
+                    <button type="button" class="show-run-output-btn text-[10.5px] font-semibold text-slate-600 hover:text-slate-900 underline cursor-pointer" data-tool-id="${esc(tool.id)}">View Run Output</button>
+                    ${rs.status === 'completed' && !tool.entryPath.endsWith('stop-servers.bat') ? `
+                      <button type="button" class="card-refresh-pages-btn px-2 py-0.5 rounded bg-[#0d2847] hover:bg-slate-800 text-white text-[10px] font-bold cursor-pointer">↗ Open / Refresh Pages</button>
+                    ` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          };
+          const progressRow = buildProgressHtml(t, runState);
+
+          return `
+            <div class="wb-row ${isSelected ? 'selected' : ''} px-4 py-2.5 grid grid-cols-1 md:grid-cols-12 gap-2 items-center cursor-pointer ${disabled ? 'opacity-65' : ''}" data-select-tool="${esc(t.id)}">
+              <!-- Tool Info -->
+              <div class="md:col-span-6 flex items-center gap-3 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[#009b4d] flex items-center justify-center shrink-0">
+                  ${getToolIconSvg(t)}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[13px] font-bold text-[#0d2847] truncate">${esc(t.name)}</span>
+                    ${(() => {
+                      const ep = String(t.entryPath || '');
+                      const sc = ep.endsWith('start-servers.bat') ? 'Ctrl+Alt+S'
+                        : ep.endsWith('start-dev-mode.bat') ? 'Ctrl+Alt+D'
+                        : ep.endsWith('rebuild-and-start.bat') ? 'Ctrl+Alt+R'
+                        : ep.endsWith('stop-servers.bat') ? 'Ctrl+Alt+X'
+                        : ep.endsWith('install-alt-t-hotkey.ps1') ? 'Alt+T' : '';
+                      return sc ? `<kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] font-bold text-slate-600" title="Shortcut: ${sc}">${sc}</kbd>` : '';
+                    })()}
+                    ${!t.registered ? `<span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Unregistered</span>` : ''}
+                    ${t.size && t.size !== 'mini' ? `<span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-slate-100 text-slate-600 uppercase">${esc(t.size)}</span>` : ''}
+                  </div>
+                  <div class="text-[11px] font-mono text-slate-400 truncate">${esc(t.entryPath)}</div>
+                  ${progressRow}
+                </div>
+              </div>
+
+              <!-- Type -->
+              <div class="md:col-span-1 flex md:justify-center">
+                <span class="px-2.5 py-0.5 rounded-md text-[10.5px] font-extrabold uppercase ${catBadge[t.category] || 'bg-slate-700 text-white'}">${esc(t.category)}</span>
+              </div>
+
+              <!-- Access -->
+              <div class="md:col-span-1 flex md:justify-center">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-white border border-slate-200 text-slate-700">${esc(tierLabel[t.subscriptionTier] || t.subscriptionTier)}</span>
+              </div>
+
+              <!-- Status -->
+              <div class="md:col-span-2 flex md:justify-center">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${unlocked ? (disabled ? 'bg-slate-100 text-slate-500' : 'bg-emerald-50 text-emerald-700 border border-emerald-200') : 'bg-amber-100 text-amber-800 border border-amber-200'}">
+                  ${!unlocked ? '🔒 Upgrade' : disabled ? 'Paused' : '● Active'}
+                </span>
+              </div>
+
+              <!-- Actions -->
+              <div class="md:col-span-2 flex items-center md:justify-end gap-1.5 relative">
+                ${primaryAction}
+                ${!t.registered ? `<button type="button" class="tool-act-btn px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer" data-action="register" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}">Register</button>` : ''}
+                <button type="button" class="toggle-row-menu-btn w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center cursor-pointer" data-menu-id="${esc(t.id)}" aria-label="More actions">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                ${menuOpen ? `
+                  <div class="absolute right-0 top-10 z-30 w-44 bg-white border border-slate-200 rounded-xl shadow-xl p-1.5 text-xs space-y-0.5">
+                    <button type="button" class="tool-act-btn w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium text-slate-700 cursor-pointer" data-action="read-code" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}">Inspect Source</button>
+                    <button type="button" class="tool-act-btn w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium text-slate-700 cursor-pointer" data-action="toggle-status" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}">${disabled ? 'Enable Tool' : 'Pause Tool'}</button>
+                    ${t.category !== 'ops' ? `<button type="button" class="tool-act-btn w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-red-50 font-semibold text-red-600 cursor-pointer" data-action="delete" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}">Delete Tool</button>` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderSelectedToolPanel() {
+        const panel = document.getElementById('selectedToolPanel');
+        if (!panel) return;
+        const t = state.tools.find((x) => x.id === state.selectedToolId) || state.tools[0];
+        if (!t) {
+          panel.innerHTML = `<div class="text-xs text-slate-400">Select a tool from the list to inspect or run it.</div>`;
+          return;
+        }
+        const runState = state.runsByToolId[t.id] || null;
+        const isRunning = runState && runState.status === 'running';
+        const disabled = t.status === 'disabled';
+        const relLaunchUrl = '/' + t.entryPath.replace(/^\.workbench\//, '');
+
+        const ctaHtml = t.category === 'ops'
+          ? `<button type="button" ${isRunning ? 'disabled' : ''} class="tool-act-btn w-full py-2.5 rounded-xl ${isRunning ? 'bg-slate-400 cursor-wait' : 'bg-[#009b4d] hover:bg-[#007a3d] cursor-pointer'} text-white text-xs font-bold shadow-xs" data-action="run-ops" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}">${isRunning ? `⏳ Running (${runState.progress}%)` : '▶ Run tool'}</button>`
+          : t.category === 'html'
+            ? `<a href="${esc(state.serverOnline ? relLaunchUrl : './' + t.entryPath.replace(/^\.workbench\//, ''))}" target="wb_html_${esc(t.id)}" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-[#009b4d] hover:bg-[#007a3d] text-white text-xs font-bold shadow-xs inline-flex items-center justify-center">↗ Launch HTML tool</a>`
+            : `<button type="button" class="tool-act-btn w-full py-2.5 rounded-xl bg-[#0d2847] hover:bg-slate-800 text-white text-xs font-bold cursor-pointer shadow-xs" data-action="read-code" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}">Inspect React TSX</button>`;
+
+        panel.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-[#0d2847]">Selected Tool</h2>
+            <span class="text-[11px] font-mono text-slate-400 uppercase">${esc(t.category)} • ${esc(t.size)}</span>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-[#009b4d] flex items-center justify-center shrink-0">
+              ${getToolIconSvg(t)}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-[#0d2847] truncate">${esc(t.name)}</h3>
+                <span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold shrink-0 ${disabled ? 'bg-slate-100 text-slate-500' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">
+                  ${disabled ? 'Paused' : '● Active'}
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1 leading-snug">${esc(t.description)}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <span class="font-mono text-[11px] text-slate-600 truncate">${esc(t.entryPath)}</span>
+            <button type="button" id="copySelectedPathBtn" class="text-slate-400 hover:text-[#0d2847] shrink-0 cursor-pointer" title="Copy path" data-copy-path="${esc(t.entryPath)}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Subscription Tier</label>
+              <select class="tool-tier-select w-full border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-white" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}">
+                <option value="internal" ${t.subscriptionTier === 'internal' ? 'selected' : ''}>Internal</option>
+                <option value="free" ${t.subscriptionTier === 'free' ? 'selected' : ''}>Starter (Free)</option>
+                <option value="pro" ${t.subscriptionTier === 'pro' ? 'selected' : ''}>Pro</option>
+                <option value="enterprise" ${t.subscriptionTier === 'enterprise' ? 'selected' : ''}>Enterprise</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Tool State</label>
+              <button type="button" class="tool-act-btn w-full py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer" data-action="toggle-status" data-id="${esc(t.id)}" data-entry="${esc(t.entryPath)}">
+                ${disabled ? 'Enable Tool' : 'Pause Tool'}
+              </button>
+            </div>
+          </div>
+
+          ${ctaHtml}
+          ${runState ? `
+            <div class="rounded-lg border ${runState.status === 'failed' ? 'border-red-200 bg-red-50/70' : 'border-slate-200 bg-slate-50'} p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-bold ${runState.status === 'failed' ? 'text-red-700' : 'text-[#0d2847]'} truncate">${esc(runState.step || 'Running...')}</span>
+                <span class="font-mono font-extrabold shrink-0 ${runState.status === 'failed' ? 'text-red-700' : 'text-[#009b4d]'}">${Number(runState.progress || 0)}%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full ${runState.status === 'failed' ? 'bg-red-500' : 'bg-[#009b4d]'} transition-all duration-300 ${isRunning ? 'animate-pulse' : ''}" style="width:${Number(runState.progress || 0)}%"></div>
+              </div>
+              ${!isRunning ? `
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                  <button type="button" class="show-run-output-btn text-[10.5px] font-semibold text-slate-600 hover:text-slate-900 underline cursor-pointer" data-tool-id="${esc(t.id)}">View Run Output</button>
+                  ${runState.status === 'completed' && !t.entryPath.endsWith('stop-servers.bat') ? `
+                    <button type="button" class="card-refresh-pages-btn px-2 py-0.5 rounded bg-[#0d2847] hover:bg-slate-800 text-white text-[10px] font-bold cursor-pointer">↗ Refresh Pages</button>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+        `;
+      }
+
+      function render() {
+        renderHeaderAndKpis();
+        renderRelatedPagesBar();
+        renderToolsList();
+        renderSelectedToolPanel();
+      }
+
+      async function callToolAction(payload) {
+        if (!state.serverOnline) {
+          toast('Start via .workbench/open-workbench.bat for live tool actions.', 'warning');
+          return null;
+        }
+        const res = await fetch('/api/workbench/tools/action', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Action failed');
+        return data;
+      }
+
+      async function runToolWithProgress(toolId, entryPath) {
+        if (!state.serverOnline) {
+          toast('Start via .workbench/open-workbench.bat for live tool runs.', 'warning');
+          return;
+        }
+        state.selectedToolId = toolId;
+        state.runsByToolId[toolId] = {
+          id: 'pending',
+          toolId,
+          entryPath,
+          status: 'running',
+          progress: 6,
+          step: 'Starting runner...'
+        };
+        renderToolsList();
+        renderSelectedToolPanel();
+
+        let startData;
+        try {
+          const startRes = await fetch('/api/workbench/runs', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: toolId, entryPath })
+          });
+          startData = await startRes.json();
+          if (!startRes.ok) throw new Error(startData.error || 'Failed to start run');
+        } catch (err) {
+          state.runsByToolId[toolId] = {
+            status: 'failed',
+            progress: 100,
+            step: err.message || 'Failed to start run',
+            output: err.message || 'Failed to start run'
+          };
+          renderToolsList();
+          renderSelectedToolPanel();
+          throw err;
+        }
+
+        state.runsByToolId[toolId] = startData.job;
+        renderToolsList();
+        renderSelectedToolPanel();
+
+        const jobId = startData.job.id;
+        const pollTimer = setInterval(async () => {
+          try {
+            const pollRes = await fetch(`/api/workbench/runs/${encodeURIComponent(jobId)}`);
+            if (!pollRes.ok) return;
+            const pollData = await pollRes.json();
+            state.runsByToolId[toolId] = pollData.job;
+            if (pollData.servers) state.servers = pollData.servers;
+
+            if (pollData.job.status === 'running') {
+              renderToolsList();
+              renderSelectedToolPanel();
+              return;
+            }
+
+            clearInterval(pollTimer);
+            render();
+            if (pollData.job.status === 'completed') {
+              toast(`${toolId}: ${pollData.job.step}`, 'success');
+              if (state.autoOpenAfterRun && !entryPath.endsWith('stop-servers.bat')) {
+                openOrRefreshRelatedPages(false);
+              }
+            } else {
+              toast(`${toolId}: ${pollData.job.step}`, 'danger');
+            }
+          } catch {
+            clearInterval(pollTimer);
+          }
+        }, 350);
+      }
+
+      async function handleActionEvent(e) {
+        const outBtn = e.target.closest('.show-run-output-btn');
+        if (outBtn) {
+          const job = state.runsByToolId[outBtn.dataset.toolId];
+          if (job) {
+            document.getElementById('viewerTitle').textContent = `Run Output (${job.status} • ${job.progress}%)`;
+            document.getElementById('viewerBody').textContent = job.output || job.step;
+            document.getElementById('viewerModal').classList.remove('hidden');
+          }
+          return;
+        }
+        const refreshPagesBtn = e.target.closest('.card-refresh-pages-btn');
+        if (refreshPagesBtn) {
+          openOrRefreshRelatedPages(true);
+          return;
+        }
+        const menuBtn = e.target.closest('.toggle-row-menu-btn');
+        if (menuBtn) {
+          const mid = menuBtn.dataset.menuId;
+          state.openMenuToolId = state.openMenuToolId === mid ? null : mid;
+          renderToolsList();
+          return;
+        }
+        const copyBtn = e.target.closest('#copySelectedPathBtn');
+        if (copyBtn) {
+          navigator.clipboard?.writeText(copyBtn.dataset.copyPath).catch(() => {});
+          toast(`Copied ${copyBtn.dataset.copyPath}`);
+          return;
+        }
+
+        const btn = e.target.closest('.tool-act-btn');
+        if (btn) {
+          state.openMenuToolId = null;
+          const { action, id, entry } = btn.dataset;
+          if (action === 'run-ops') {
+            try {
+              await runToolWithProgress(id, entry);
+            } catch (err) {
+              toast(err.message, 'danger');
+            }
+            return;
+          }
+          if (action === 'delete' && !window.confirm(`Delete tool (${entry})?`)) return;
+          try {
+            const res = await callToolAction({ action, id, entryPath: entry });
+            if (!res) return;
+            if (action === 'read-code') {
+              document.getElementById('viewerTitle').textContent = res.path;
+              document.getElementById('viewerBody').textContent = res.content;
+              document.getElementById('viewerModal').classList.remove('hidden');
+              return;
+            }
+            toast(res.message || 'Done', res.ok === false ? 'danger' : 'success');
+            await loadState();
+          } catch (err) {
+            toast(err.message, 'danger');
+          }
+          return;
+        }
+
+        if (e.target.closest('a, select, input')) return;
+        const row = e.target.closest('[data-select-tool]');
+        if (row) {
+          state.selectedToolId = row.dataset.selectTool;
+          state.openMenuToolId = null;
+          renderToolsList();
+          renderSelectedToolPanel();
+        }
+      }
+
+      document.getElementById('categoryTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        state.filters.cat = btn.dataset.cat;
+        renderToolsList();
+        renderSelectedToolPanel();
+      });
+
+      document.getElementById('wbIconRail').addEventListener('click', (e) => {
+        const catBtn = e.target.closest('[data-rail-cat]');
+        if (catBtn) {
+          state.filters.cat = catBtn.dataset.railCat;
+          renderToolsList();
+          renderSelectedToolPanel();
+        }
+      });
+      document.getElementById('railOpenStudioBtn').addEventListener('click', () => {
+        (window.top || window).location.href = 'http://127.0.0.1:3456/projects.html';
+      });
+      document.getElementById('railCreateToolBtn').addEventListener('click', () => document.getElementById('createModal').classList.remove('hidden'));
+      document.getElementById('railLogsBtn').addEventListener('click', () => document.getElementById('openLogsBtn').click());
+
+      document.getElementById('searchInput').addEventListener('input', (e) => { state.filters.q = e.target.value; renderToolsList(); });
+      document.getElementById('sizeFilter').addEventListener('change', (e) => { state.filters.size = e.target.value; renderToolsList(); });
+      document.getElementById('tierFilter').addEventListener('change', (e) => { state.filters.tier = e.target.value; renderToolsList(); });
+      document.getElementById('planSimSelect').addEventListener('change', (e) => { state.filters.simPlan = e.target.value; renderToolsList(); });
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.filters = { cat: 'all', q: '', size: 'all', tier: 'all', simPlan: 'owner' };
+        document.getElementById('searchInput').value = '';
+        document.getElementById('sizeFilter').value = 'all';
+        document.getElementById('tierFilter').value = 'all';
+        document.getElementById('planSimSelect').value = 'owner';
+        renderToolsList();
+        renderSelectedToolPanel();
+      });
+      document.getElementById('refreshBtn').addEventListener('click', () => { loadState(); toast('Rescanned .workbench directory'); });
+      document.getElementById('openAllRelatedBtn').addEventListener('click', () => openOrRefreshRelatedPages(true));
+      document.getElementById('launchPagesBarBtn').addEventListener('click', () => openOrRefreshRelatedPages(true));
+      document.getElementById('autoRefreshAfterRunChk').addEventListener('change', (e) => {
+        state.autoOpenAfterRun = Boolean(e.target.checked);
+        savePageSelection();
+      });
+      document.getElementById('relatedPagesList').addEventListener('change', (e) => {
+        const chk = e.target.closest('.related-page-chk');
+        if (!chk) return;
+        if (chk.checked) state.selectedPageIds.add(chk.dataset.pageId);
+        else state.selectedPageIds.delete(chk.dataset.pageId);
+        savePageSelection();
+        renderRelatedPagesBar();
+      });
+
+      document.getElementById('toolsListBody').addEventListener('click', handleActionEvent);
+      document.getElementById('selectedToolPanel').addEventListener('click', handleActionEvent);
+      document.getElementById('selectedToolPanel').addEventListener('change', async (e) => {
+        const sel = e.target.closest('.tool-tier-select');
+        if (!sel) return;
+        try {
+          const res = await callToolAction({ action: 'set-tier', id: sel.dataset.id, entryPath: sel.dataset.entry, value: sel.value });
+          if (res) {
+            toast(res.message);
+            await loadState();
+          }
+        } catch (err) {
+          toast(err.message, 'danger');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.toggle-row-menu-btn') && state.openMenuToolId) {
+          state.openMenuToolId = null;
+          renderToolsList();
+        }
+      });
+
+      document.getElementById('openLogsBtn').addEventListener('click', async () => {
+        if (!state.serverOnline) return toast('Start via .workbench/open-workbench.bat to read logs.', 'warning');
+        const res = await fetch('/api/workbench/logs');
+        const data = await res.json();
+        const combined = Object.entries(data.logs || {}).map(([k, v]) => `=== ${k} ===\n${v}`).join('\n\n') || 'No logs recorded yet.';
+        document.getElementById('viewerTitle').textContent = '.workbench/ops/logs';
+        document.getElementById('viewerBody').textContent = combined;
+        document.getElementById('viewerModal').classList.remove('hidden');
+      });
+
+      document.getElementById('openCreateModalBtn').addEventListener('click', () => document.getElementById('createModal').classList.remove('hidden'));
+      document.getElementById('closeCreateModalBtn').addEventListener('click', () => document.getElementById('createModal').classList.add('hidden'));
+      document.getElementById('cancelCreateModalBtn').addEventListener('click', () => document.getElementById('createModal').classList.add('hidden'));
+      document.getElementById('closeViewerModalBtn').addEventListener('click', () => document.getElementById('viewerModal').classList.add('hidden'));
+
+      document.getElementById('createToolForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.serverOnline) return toast('Start via .workbench/open-workbench.bat to create tools.', 'warning');
+        const payload = {
+          name: document.getElementById('newToolName').value.trim(),
+          category: document.getElementById('newToolCat').value,
+          size: document.getElementById('newToolSize').value,
+          subscriptionTier: document.getElementById('newToolTier').value,
+          description: document.getElementById('newToolDesc').value.trim()
+        };
+        const res = await fetch('/api/workbench/tools/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) return toast(data.error || 'Failed to create tool', 'danger');
+        document.getElementById('createToolForm').reset();
+        document.getElementById('createModal').classList.add('hidden');
+        state.selectedToolId = data.tool?.id || state.selectedToolId;
+        toast(data.message);
+        await loadState();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (window.parent !== window && ((e.altKey && !e.ctrlKey && !e.metaKey && (e.code === 'KeyT' || e.key.toLowerCase() === 't')) || e.key === 'Escape')) {
+          e.preventDefault();
+          window.parent.postMessage({ type: 'WB_CLOSE_MODAL' }, '*');
+          return;
+        }
+        if ((e.ctrlKey || e.metaKey) && e.altKey && !e.shiftKey) {
+          const k = (e.key || '').toLowerCase();
+          const targetSuffix = k === 's' ? 'start-servers.bat' : k === 'd' ? 'start-dev-mode.bat' : k === 'r' ? 'rebuild-and-start.bat' : k === 'x' ? 'stop-servers.bat' : '';
+          if (targetSuffix) {
+            const tool = (state.tools || []).find((t) => String(t.entryPath || '').endsWith(targetSuffix));
+            if (tool) {
+              e.preventDefault();
+              runToolWithProgress(tool.id, tool.entryPath);
+            }
+          }
+        }
+      });
+
+      loadState();
+    })();
+  </script>
+</body>
+</html>

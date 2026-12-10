@@ -1,0 +1,30 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.beaker {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #0284c7;
+  overflow: hidden;
+  background: #09090b;
+}
+.liquidWave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 70%;
+  background: #38bdf8;
+  border-radius: 40%;
+  animation: slosh 2s infinite linear;
+}
+@keyframes slosh {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(0%) rotate(360deg); }
+}
+.pct { font-size: 11px; color: #cbd5e1; font-weight: 500; }

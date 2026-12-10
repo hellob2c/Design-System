@@ -1,0 +1,49 @@
+.dropzone {
+  border: 2px dashed var(--color-border-subtle, #d1d5db);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background-color: #fafafa;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropzone:hover,
+.dropzoneActive {
+  border-color: var(--color-brand-primary, #f47920);
+  background-color: rgba(244, 121, 32, 0.04);
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: #f3f4f6;
+  color: var(--color-text-secondary, #6b7280);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #111827);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary, #6b7280);
+  margin: 0.25rem 0 0 0;
+}
+
+.hiddenInput {
+  display: none;
+}
+

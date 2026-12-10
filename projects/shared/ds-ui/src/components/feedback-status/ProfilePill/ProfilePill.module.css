@@ -1,0 +1,5 @@
+.pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.65rem 0.25rem 0.35rem; border: 1px solid #e2e8f0; border-radius: 999px; background: #ffffff; }
+.avatar { width: 24px; height: 24px; border-radius: 50%; background: #f47920; color: #ffffff; font-size: 0.65rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.info { display: flex; flex-direction: column; line-height: 1.1; }
+.name { font-size: 0.775rem; font-weight: 600; color: #1e293b; }
+.role { font-size: 0.65rem; color: #64748b; }

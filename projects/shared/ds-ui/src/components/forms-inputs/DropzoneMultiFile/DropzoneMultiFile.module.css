@@ -1,0 +1,24 @@
+.dropArea {
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 16px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  width: 100%;
+}
+.icon {
+  font-size: 20px;
+}
+.text {
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+}
+.hint {
+  font-size: 10px;
+  color: #94a3b8;
+}

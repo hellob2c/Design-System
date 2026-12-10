@@ -1,0 +1,4 @@
+.wrapper { display: inline-flex; align-items: center; gap: 0.5rem; color: #4b5563; font-size: 0.825rem; font-weight: 500; }
+.spinner { animation: spin 1s linear infinite; color: #f47920; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+.text { line-height: 1; }

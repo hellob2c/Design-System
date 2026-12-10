@@ -1,0 +1,42 @@
+.container {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #e4e4e7;
+  width: 100%;
+  box-sizing: border-box;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.title { font-weight: 600; color: #0f172a; }
+.fraction { font-family: monospace; color: #0284c7; font-weight: 600; }
+.barStack {
+  display: flex;
+  height: 8px;
+  background: #f8fafc;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.segSystem { background: #3b82f6; }
+.segHistory { background: #a855f7; }
+.segTools { background: #10b981; }
+.legend {
+  display: flex;
+  gap: 12px;
+  font-size: 10px;
+  color: #475569;
+}
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dotSys { width: 6px; height: 6px; border-radius: 50%; background: #3b82f6; }
+.dotHist { width: 6px; height: 6px; border-radius: 50%; background: #a855f7; }
+.dotTools { width: 6px; height: 6px; border-radius: 50%; background: #10b981; }

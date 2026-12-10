@@ -1,0 +1,33 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.meterBox {
+  width: 140px;
+}
+.arcSvg {
+  width: 100%;
+  height: auto;
+}
+.readout {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  margin-top: -6px;
+}
+.val {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.unit {
+  font-size: 11px;
+  color: #64748b;
+}
+.label {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+}

@@ -1,0 +1,337 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--tm-surface, #ffffff);
+  border: 1px solid var(--tm-border, #edf2f7);
+  border-radius: 14px;
+  padding: 1.25rem 1.15rem 1.15rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  min-height: 145px;
+  box-sizing: border-box;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--tm-border-strong, #cbd5e1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+.interactive {
+  cursor: pointer;
+}
+
+.interactive:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-color: var(--tm-border-strong, #cbd5e1);
+  transform: translateY(-1px);
+}
+
+.interactive:active {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* Top Row: Icon badge + Title */
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.iconBox {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: #ffffff;
+  color: #94a3b8;
+  border: 1px solid #e2e8f0;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.iconBox svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), stroke 0.2s ease, color 0.2s ease;
+}
+
+/* On hover: turns primary color with slightly bigger size */
+.card:hover .iconBox,
+.iconBox:hover {
+  background-color: var(--tm-primary-soft, #effcf4) !important;
+  color: var(--tm-primary, #16a34a) !important;
+  border-color: var(--tm-success-border, #bbf7d0) !important;
+}
+
+.card:hover .iconBox svg,
+.iconBox:hover svg {
+  transform: scale(1.18);
+  color: var(--tm-primary, #16a34a) !important;
+  stroke: var(--tm-primary, #16a34a) !important;
+}
+
+.title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tm-text-primary, #1e293b);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Middle: Big metric value */
+.valueContainer {
+  margin-bottom: 0.75rem;
+}
+
+.value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--tm-text-primary, #0f172a);
+  letter-spacing: -0.025em;
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bottom: Trend indicator and comparison caption */
+.trendFooter {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.785rem;
+  line-height: 1.3;
+  margin-top: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trendIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.trendIcon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.5;
+}
+
+.trendUp {
+  color: var(--tm-primary, #16a34a); /* Emerald green */
+}
+
+.trendDown {
+  color: var(--tm-danger, #dc2626); /* Crimson red */
+}
+
+.trendNeutral {
+  color: var(--tm-text-secondary, #64748b); /* Slate */
+}
+
+.trendLabel {
+  color: var(--tm-text-muted, #94a3b8);
+  font-weight: 500;
+  font-size: 0.76rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.caption {
+  font-size: 0.76rem;
+  color: var(--tm-text-muted, #94a3b8);
+  font-weight: 500;
+  margin-top: auto;
+}
+
+/* Variant Presets for Icon Badge: default to white with grey icons, hover turns primary */
+.variant-submitted,
+.variant-review,
+.variant-shortlisted,
+.variant-rejected,
+.variant-saved,
+.variant-neutral,
+.variant-success,
+.variant-warning,
+.variant-danger,
+.variant-info {
+  background-color: #ffffff;
+  color: #94a3b8;
+  border: 1px solid #e2e8f0;
+}
+
+.card:hover .variant-submitted,
+.card:hover .variant-review,
+.card:hover .variant-shortlisted,
+.card:hover .variant-rejected,
+.card:hover .variant-saved,
+.card:hover .variant-neutral,
+.card:hover .variant-success,
+.card:hover .variant-warning,
+.card:hover .variant-danger,
+.card:hover .variant-info {
+  background-color: var(--tm-primary-soft, #effcf4);
+  color: var(--tm-primary, #16a34a);
+  border-color: var(--tm-success-border, #bbf7d0);
+}
+
+/* Loading Skeleton */
+.skeleton {
+  pointer-events: none;
+}
+
+.skeletonPulse {
+  background: linear-gradient(90deg, var(--tm-surface-hover, #f1f5f9) 25%, var(--tm-border, #e2e8f0) 50%, var(--tm-surface-hover, #f1f5f9) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeletonIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+}
+
+.skeletonTitle {
+  height: 16px;
+  width: 100px;
+}
+
+.skeletonValue {
+  height: 32px;
+  width: 50px;
+  margin-bottom: 0.5rem;
+}
+
+.skeletonTrend {
+  height: 14px;
+  width: 130px;
+}
+
+/* ApplicationStatusGrid Container */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.gridCol2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gridCol3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gridCol4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.gridCol5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.gridColAuto {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+@media (max-width: 1200px) {
+  .gridCol5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .grid,
+  .gridCol5,
+  .gridCol4,
+  .gridCol3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .grid,
+  .gridCol5,
+  .gridCol4,
+  .gridCol3,
+  .gridCol2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Metric layout: icon on left matching employee dashboard, soft icon box, title beside icon, value below, caption at bottom */
+.metric {
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: var(--tm-shadow-card, 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02));
+}
+
+.metric .headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.metric .title {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tm-text-primary, #102a43);
+}
+
+.metric .iconBox {
+  order: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border-color: #e2e8f0;
+  background-color: #ffffff;
+  color: #94a3b8;
+}
+
+.metric .value {
+  font-size: 2.25rem;
+  font-weight: 800;
+}
+
+.metric .caption {
+  font-weight: 500;
+}

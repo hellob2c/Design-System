@@ -1,0 +1,5 @@
+.bubble { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.65rem 0.85rem; background: #f8fafc; display: flex; flex-direction: column; gap: 0.25rem; width: 100%; }
+.head { display: flex; justify-content: space-between; font-size: 0.75rem; }
+.author { color: #1e293b; }
+.time { color: #94a3b8; }
+.text { margin: 0; font-size: 0.8rem; color: #475569; }

@@ -1,0 +1,5 @@
+.item { display: flex; align-items: center; gap: 0.5rem; width: 100%; font-size: 0.775rem; }
+.avatar { width: 26px; height: 26px; border-radius: 50%; background: #1e293b; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; flex-shrink: 0; }
+.info { display: flex; flex-direction: column; }
+.title { color: #0f172a; font-weight: 500; }
+.time { color: #94a3b8; font-size: 0.675rem; }

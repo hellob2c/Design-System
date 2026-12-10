@@ -1,0 +1,48 @@
+.dropzone {
+  border: 2px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: #fafafa;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.dropzone:hover,
+.dragOver {
+  border-color: var(--color-brand-primary, #f47920);
+  background: rgba(244, 121, 32, 0.04);
+}
+
+.iconCircle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-brand-primary, #f47920);
+}
+
+.textWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mainText {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #111827);
+}
+
+.subText {
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary, #9ca3af);
+}

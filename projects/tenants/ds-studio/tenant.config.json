@@ -1,0 +1,53 @@
+{
+  "id": "PRJ-STUDIO",
+  "name": "DS Studio",
+  "slug": "ds-studio",
+  "description": "Shared UI component catalog, section designer, and design system tooling.",
+  "owner": "Design System Team",
+  "architecture": "hybrid",
+  "router": "App Router",
+  "status": "Active",
+  "version": "0.1.0",
+  "complianceScore": 100,
+  "headerTemplate": "frosted-enterprise",
+  "footerTemplate": "enterprise-columns",
+  "sidebarTemplate": "dark-rail",
+  "rightSidebarTemplate": "none",
+  "sidebarPosition": "left",
+  "sections": [],
+  "routeSections": {},
+  "components": [
+    "@enterprise/ds-ui"
+  ],
+  "routes": [
+    "/",
+    "/catalog"
+  ],
+  "menuMeta": {},
+  "theme": {
+    "brandPrimary": "#009b4d",
+    "brandPrimaryHover": "#007a3d",
+    "brandPrimaryLight": "#eaf8f0",
+    "brandPrimaryBorder": "#bbf7d0",
+    "brandNavy": "#0d2847",
+    "brandNavySubtle": "#eaf0f6",
+    "accentBlue": "#2563eb",
+    "borderFocus": "#009b4d",
+    "bgPage": "#f8fafc",
+    "bgSurface": "#ffffff",
+    "bgSubtle": "#f1f5f9",
+    "borderDefault": "#e2e8f0",
+    "textMain": "#0f172a",
+    "textMuted": "#64748b",
+    "stateSuccess": "#16a34a",
+    "stateWarning": "#d97706",
+    "stateDanger": "#dc2626",
+    "stateInfo": "#0284c7",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "fontBase": "14px",
+    "radiusMd": "8px",
+    "radiusLg": "12px",
+    "shadowStyle": "subtle",
+    "density": "standard"
+  }
+}

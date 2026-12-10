@@ -1,0 +1,7 @@
+.card { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.65rem 0.85rem; border: 1px solid #e5e7eb; border-radius: 8px; background: #ffffff; width: 100%; font-size: 0.8rem; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.num { font-weight: 700; color: #111827; font-family: monospace; }
+.status { background: #ecfdf5; color: #047857; font-size: 0.65rem; font-weight: 800; padding: 0.1rem 0.4rem; border-radius: 4px; }
+.bottom { display: flex; justify-content: space-between; align-items: baseline; }
+.date { font-size: 0.725rem; color: #6b7280; }
+.amt { font-size: 0.95rem; font-weight: 800; color: #0f172a; font-family: monospace; }

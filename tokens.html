@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foundation &amp; Design Tokens — Enterprise Design System</title>
+  <link rel="stylesheet" href="./tokens/reset.css" />
+  <link rel="stylesheet" href="./tokens/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=Fira+Code:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Jost:wght@400;500;600;700&family=Karla:wght@400;500;600;700&family=Lato:wght@400;700&family=Lexend:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Lora:wght@400;600;700&family=Manrope:wght@400;500;600;700;800&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Mulish:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&family=Rubik:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Urbanist:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="tokens" class="bg-[#f4f7fb] text-[var(--ds-text-main)] min-h-screen antialiased">
+
+  <div id="dsHeaderMount"></div>
+
+  <main class="flex-1 min-w-0 max-w-[1520px] w-full mx-auto px-4 sm:px-6 py-4 space-y-3.5">
+
+    <!-- Page Header Row (Matches img2 layout) -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4 flex-wrap min-w-0">
+        <div>
+          <h1 class="text-xl font-extrabold text-[var(--ds-brand-navy)] tracking-tight leading-tight">Design Tokens</h1>
+          <p class="text-xs text-slate-500 mt-0.5">Manage and preview the visual foundations of your tenant</p>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="targetScopeSelect" class="sr-only">Target scope to edit and save</label>
+          <select id="targetScopeSelect" data-search-placeholder="Search project or Global..." data-min-width="215" class="ds-select py-1.5 px-3 text-xs font-semibold w-auto bg-white border-slate-200 rounded-xl max-w-[235px]" title="Choose whether edits save to Global Design System or a specific Tenant">
+            <option value="global">Global Design System</option>
+          </select>
+
+          <div class="relative ds-dropdown-wrap">
+            <button type="button" id="presetsImportBtn" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1.5 px-3 text-xs rounded-xl">
+              <span>Presets &amp; Import</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="dd-presets-import" class="ds-dropdown-panel hidden p-3 space-y-2.5" style="min-width:290px;">
+              <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Quick Theme Presets</div>
+              <div class="flex flex-wrap gap-1.5" id="themePresetsRow"></div>
+              <div class="pt-2 border-t border-slate-100 space-y-1">
+                <label for="importTenantSelect" class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Import from Tenant</label>
+                <select id="importTenantSelect" class="ds-select py-1.5 px-2.5 text-xs bg-slate-50">
+                  <option value="">Import settings from...</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="exportCssBtn" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1.5 px-3 text-xs" title="Copy full :root CSS variables block">Copy CSS</button>
+        <button type="button" id="exportJsonBtn" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1.5 px-3 text-xs" title="Download W3C Design Tokens JSON">Export JSON</button>
+        <button type="button" id="resetTokensBtn" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1.5 px-3 text-xs">Reset</button>
+        <button type="button" id="saveTokensBtn" class="ds-btn ds-btn-primary ds-btn-sm py-1.5 px-4 text-xs">Save changes</button>
+      </div>
+    </div>
+
+    <!-- 4 Compact Summary Metric Cards -->
+    <div class="grid grid-cols-2 xl:grid-cols-4 gap-3" id="tokensKpiRow"></div>
+
+    <!-- Split-Pane Token Editor + Live Tenant Preview -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+      <!-- LEFT COLUMN: Tabbed Token Controls + Semantic Color Tokens -->
+      <div class="xl:col-span-7 min-w-0 ds-card p-5 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200">
+          <div class="flex items-center gap-1" role="tablist" aria-label="Token categories">
+            <button type="button" class="ds-token-tab active" data-token-tab="brand" role="tab" aria-selected="true">Brand &amp; States</button>
+            <button type="button" class="ds-token-tab" data-token-tab="surfaces" role="tab" aria-selected="false">Surfaces &amp; Text</button>
+            <button type="button" class="ds-token-tab" data-token-tab="shape" role="tab" aria-selected="false">Type, Shape &amp; Density</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: Brand & Semantic States -->
+        <div id="panelBrandStates" class="space-y-4">
+          <h3 class="ds-section-heading">Brand &amp; Focus Colors</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="tokenPrimaryText" class="block text-xs font-semibold text-slate-700 mb-1">Primary Brand</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenPrimaryInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenPrimaryText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+            <div>
+              <label for="tokenNavyText" class="block text-xs font-semibold text-slate-700 mb-1">Anchor Navy</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenNavyInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenNavyText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+            <div>
+              <label for="tokenAccentText" class="block text-xs font-semibold text-slate-700 mb-1">Accent Color</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenAccentInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenAccentText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+            <div>
+              <label for="tokenFocusText" class="block text-xs font-semibold text-slate-700 mb-1">Focus Ring</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenFocusInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenFocusText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+          </div>
+
+          <h3 class="ds-section-heading pt-1">Semantic Status Colors</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="tokenSuccessText" class="block text-xs font-semibold text-slate-700 mb-1">Success State</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenSuccessInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenSuccessText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+            <div>
+              <label for="tokenWarningText" class="block text-xs font-semibold text-slate-700 mb-1">Warning State</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenWarningInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenWarningText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+            <div>
+              <label for="tokenDangerText" class="block text-xs font-semibold text-slate-700 mb-1">Danger State</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenDangerInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenDangerText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+            <div>
+              <label for="tokenInfoText" class="block text-xs font-semibold text-slate-700 mb-1">Info State</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenInfoInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenInfoText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Surfaces, Text & Borders -->
+        <div id="panelSurfacesText" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="ds-section-heading">Surfaces &amp; Borders</h3>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="applyLightSurfaceBtn" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2.5 text-[11px]">Light Surface</button>
+              <button type="button" id="applyDarkSurfaceBtn" class="ds-btn ds-btn-neutral-hover ds-btn-sm py-1 px-2.5 text-[11px]">Dark Surface</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="tokenBgPageText" class="block text-xs font-semibold text-slate-700 mb-1">Page Canvas</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenBgPageInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenBgPageText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+            <div>
+              <label for="tokenBgSurfaceText" class="block text-xs font-semibold text-slate-700 mb-1">Card Surface</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenBgSurfaceInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenBgSurfaceText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+            <div>
+              <label for="tokenBgSubtleText" class="block text-xs font-semibold text-slate-700 mb-1">Subtle Fill</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenBgSubtleInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenBgSubtleText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+            <div>
+              <label for="tokenBorderText" class="block text-xs font-semibold text-slate-700 mb-1">Default Border</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenBorderInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenBorderText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+          </div>
+
+          <h3 class="ds-section-heading pt-1">Text &amp; Contrast</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="tokenTextMainText" class="block text-xs font-semibold text-slate-700 mb-1">Main Text</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenTextMainInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenTextMainText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+            <div>
+              <label for="tokenTextMutedText" class="block text-xs font-semibold text-slate-700 mb-1">Muted Text</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenTextMutedInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenTextMutedText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+            <div>
+              <label for="tokenNavySubtleText" class="block text-xs font-semibold text-slate-700 mb-1">Table Header Tint</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="tokenNavySubtleInput" class="w-9 h-9 rounded-lg cursor-pointer border border-slate-200 bg-white p-0.5 shrink-0" />
+                <input type="text" id="tokenNavySubtleText" class="ds-input h-9 px-3 text-xs font-mono" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Typography, Shape & Density (Matches img2) -->
+        <div id="panelShapeDensity" class="hidden space-y-5">
+          <div class="space-y-3">
+            <h3 class="ds-section-heading">Typography</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3">
+              <div>
+                <label for="tokenFontFamilySelect" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5">
+                  Body font
+                  <span class="text-slate-400 cursor-help" title="Primary typeface used for body copy, form controls, and data tables"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+                </label>
+                <select id="tokenFontFamilySelect" class="ds-select h-9 px-3 text-xs bg-white border-slate-200">
+                  <option value='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'>System Sans</option>
+                  <option value='"Inter", -apple-system, BlinkMacSystemFont, sans-serif'>Inter</option>
+                  <option value='"Plus Jakarta Sans", -apple-system, sans-serif'>Plus Jakarta Sans</option>
+                  <option value='"IBM Plex Sans", -apple-system, sans-serif'>IBM Plex Sans</option>
+                  <option value='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace'>JetBrains Mono</option>
+                </select>
+              </div>
+              <div>
+                <label for="tokenFontHeadingSelect" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5">
+                  Heading font
+                  <span class="text-slate-400 cursor-help" title="Optional display typeface for headings and page titles"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+                </label>
+                <select id="tokenFontHeadingSelect" class="ds-select h-9 px-3 text-xs bg-white border-slate-200">
+                  <option value="inherit">Same as Body</option>
+                  <option value='"Plus Jakarta Sans", -apple-system, sans-serif'>Plus Jakarta Sans</option>
+                  <option value='"Inter", -apple-system, BlinkMacSystemFont, sans-serif'>Inter</option>
+                  <option value='"IBM Plex Sans", -apple-system, sans-serif'>IBM Plex Sans</option>
+                  <option value='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'>System Sans</option>
+                </select>
+              </div>
+              <div>
+                <label for="tokenFontBaseSelect" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5">
+                  Base size
+                  <span class="text-slate-400 cursor-help" title="Base root font size used to derive the typographic scale"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+                </label>
+                <select id="tokenFontBaseSelect" class="ds-select h-9 px-3 text-xs bg-white border-slate-200">
+                  <option value="13px">Compact (13px)</option>
+                  <option value="14px">Standard (14px)</option>
+                  <option value="15px">Readable (15px)</option>
+                  <option value="16px">Large (16px)</option>
+                </select>
+              </div>
+              <div>
+                <label for="tokenLineHeightSelect" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5">
+                  Line height
+                  <span class="text-slate-400 cursor-help" title="Vertical line height multiplier for readable multi-line text"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+                </label>
+                <select id="tokenLineHeightSelect" class="ds-select h-9 px-3 text-xs bg-white border-slate-200">
+                  <option value="1.35">Tight (1.35)</option>
+                  <option value="1.5">Standard (1.5)</option>
+                  <option value="1.65">Relaxed (1.65)</option>
+                </select>
+              </div>
+              <div>
+                <label for="tokenTrackingSelect" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5">
+                  Heading tracking
+                  <span class="text-slate-400 cursor-help" title="Letter spacing applied to headings and KPI readouts"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+                </label>
+                <select id="tokenTrackingSelect" class="ds-select h-9 px-3 text-xs bg-white border-slate-200">
+                  <option value="-0.03em">Tight (-0.03em)</option>
+                  <option value="-0.02em">Balanced (-0.02em)</option>
+                  <option value="0em">Normal (0em)</option>
+                  <option value="0.02em">Wide (+0.02em)</option>
+                </select>
+              </div>
+              <div>
+                <label for="tokenDensitySelect" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5">
+                  UI density
+                  <span class="text-slate-400 cursor-help" title="Controls card padding, control spacing, and scale rhythm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+                </label>
+                <select id="tokenDensitySelect" class="ds-select h-9 px-3 text-xs bg-white border-slate-200">
+                  <option value="compact">Compact (ERP / Data)</option>
+                  <option value="standard">Standard (Balanced)</option>
+                  <option value="comfortable">Comfortable (Airy)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 space-y-3">
+            <h3 class="ds-section-heading">Shape &amp; Density</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3">
+              <div>
+                <label for="tokenRadiusSelect" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5">
+                  Radius (MD / LG)
+                  <span class="text-slate-400 cursor-help" title="Corner radius for buttons/inputs (MD) and cards/modals (LG)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+                </label>
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="tokenRadiusSelect" class="ds-select h-9 px-3 text-xs bg-white border-slate-200" title="Control Radius MD">
+                    <option value="4px">4px</option>
+                    <option value="6px">6px</option>
+                    <option value="8px">8px</option>
+                    <option value="12px">12px</option>
+                    <option value="16px">16px</option>
+                  </select>
+                  <select id="tokenRadiusLgSelect" class="ds-select h-9 px-3 text-xs bg-white border-slate-200" title="Card Radius LG">
+                    <option value="6px">6px</option>
+                    <option value="8px">8px</option>
+                    <option value="12px">12px</option>
+                    <option value="16px">16px</option>
+                    <option value="20px">20px</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="tokenShadowSelect" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5">
+                  Elevation / shadow
+                  <span class="text-slate-400 cursor-help" title="Surface depth style for cards, dropdowns, and elevated layers"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+                </label>
+                <select id="tokenShadowSelect" class="ds-select h-9 px-3 text-xs bg-white border-slate-200">
+                  <option value="flat">Flat (Border)</option>
+                  <option value="subtle">Subtle</option>
+                  <option value="elevated">Elevated</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Semantic Color Tokens Grid -->
+        <div class="pt-4 border-t border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="ds-section-heading">Semantic color tokens</h3>
+            <button type="button" id="copyAllColorsBtn" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#009b4d] hover:text-[#007a3d] cursor-pointer">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy all colors as CSS vars
+            </button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="tokenSwatchesGrid"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Live Tenant Preview (Desktop / Mobile) + Unified Typography & Spacing Scale -->
+      <div class="xl:col-span-5 min-w-0 space-y-3.5">
+        <div class="ds-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="ds-section-heading">Live tenant preview</h2>
+            <div class="flex items-center gap-1.5" role="group" aria-label="Preview viewport">
+              <button type="button" id="previewModeDesktopBtn" class="ds-preview-mode-btn active">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                Desktop
+              </button>
+              <button type="button" id="previewModeMobileBtn" class="ds-preview-mode-btn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                Mobile
+              </button>
+            </div>
+          </div>
+          <div id="tokenLivePreview"></div>
+        </div>
+
+        <div class="ds-card p-4 space-y-4">
+          <div class="space-y-2">
+            <h2 class="ds-section-heading">Typography scale</h2>
+            <div class="divide-y divide-slate-100" id="typographyScaleList"></div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 space-y-2.5">
+            <h2 class="ds-section-heading">Spacing scale</h2>
+            <div id="spacingScaleList"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/tokens.js"></script>
+</body>
+</html>
